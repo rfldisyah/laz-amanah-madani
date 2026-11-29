@@ -349,8 +349,8 @@ export default function DashboardLayout({ title, children }: DashboardLayoutProp
 
             {/* Main Content Column */}
             <div className="flex-1 flex flex-col min-w-0">
-                <header className="sticky top-0 z-30 bg-laz-surface/95 backdrop-blur-xs border-b border-laz-gold/30 px-4 sm:px-8 py-3 sm:py-3.5 flex items-center justify-between gap-3 sm:gap-4">
-                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <header className="sticky top-0 z-30 bg-laz-surface/90 backdrop-blur-md border-b border-laz-gold/35 shadow-[0_1px_12px_-4px_rgba(30,59,47,0.08)] px-4 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-3 sm:gap-4">
+                    <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
                         <motion.button
                             ref={menuButtonRef}
                             type="button"
@@ -367,14 +367,23 @@ export default function DashboardLayout({ title, children }: DashboardLayoutProp
                                 <span className="block h-0.5 w-full rounded-full bg-current" />
                             </span>
                         </motion.button>
-                        <h2 className="text-base sm:text-xl font-semibold text-laz-forest truncate">
-                            {title}
-                        </h2>
+                        <span
+                            className="hidden sm:block h-7 w-1 rounded-full bg-gradient-to-b from-laz-gold to-laz-forest shrink-0"
+                            aria-hidden="true"
+                        />
+                        <div className="min-w-0">
+                            <p className="hidden sm:block text-[10px] font-semibold uppercase tracking-widest text-laz-sage truncate">
+                                Portal Operasional &bull; ZISWAF
+                            </p>
+                            <h2 className="text-base sm:text-lg font-bold text-laz-forest truncate leading-tight">
+                                {title}
+                            </h2>
+                        </div>
                     </div>
 
                     {user && (
-                        <div className="flex items-center gap-3 shrink-0">
-                            <span className="hidden xl:inline-flex items-center gap-1.5 text-xs font-medium text-laz-muted">
+                        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                            <span className="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-laz-gold/35 bg-laz-cream/70 px-3 py-1.5 text-xs font-medium text-laz-forest">
                                 <Calendar className="w-3.5 h-3.5 text-laz-sage" aria-hidden="true" />
                                 <span>
                                     {new Intl.DateTimeFormat('id-ID', {
@@ -385,22 +394,18 @@ export default function DashboardLayout({ title, children }: DashboardLayoutProp
                                 </span>
                             </span>
 
-                            <span className="hidden xl:block h-5 w-px bg-laz-gold/35" aria-hidden="true" />
-
                             <Link
                                 href="/dashboard/panduan"
                                 aria-label="Panduan Sistem"
                                 title="Panduan Sistem"
-                                className="inline-flex h-10 items-center gap-1.5 px-3 rounded-[var(--radius-button)] border border-laz-gold/40 bg-laz-cream/60 hover:bg-laz-cream text-xs font-semibold text-laz-forest transition-colors"
+                                className="group inline-flex h-9 sm:h-10 items-center gap-1.5 px-3 sm:px-3.5 rounded-full border border-laz-gold/50 bg-laz-gold/15 hover:bg-laz-forest hover:border-laz-forest text-xs font-semibold text-laz-forest hover:text-laz-surface transition-all"
                             >
-                                <HelpCircle className="w-4 h-4 text-laz-sage" aria-hidden="true" />
+                                <HelpCircle className="w-4 h-4 text-laz-sage group-hover:text-laz-gold transition-colors" aria-hidden="true" />
                                 <span className="hidden md:inline">Panduan</span>
                             </Link>
 
-                            <span className="hidden sm:block h-6 w-px bg-laz-gold/35" aria-hidden="true" />
-
-                            <div className="hidden sm:flex items-center gap-3">
-                                <div className="w-9 h-9 rounded-full bg-laz-forest text-laz-gold flex items-center justify-center shrink-0">
+                            <div className="hidden sm:flex items-center gap-2.5 rounded-full border border-laz-gold/40 bg-laz-cream/75 pl-1.5 pr-3.5 py-1">
+                                <div className="w-8 h-8 rounded-full bg-laz-forest text-laz-gold ring-2 ring-laz-gold/35 flex items-center justify-center shrink-0">
                                     <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                                 </div>
                                 <div className="leading-tight text-left">
