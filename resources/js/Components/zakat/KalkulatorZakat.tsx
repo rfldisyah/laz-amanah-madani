@@ -60,7 +60,7 @@ export default function KalkulatorZakat({ onOpenSalurkan }: KalkulatorZakatProps
                     <button
                         type="button"
                         onClick={() => setJenis('PENGHASILAN')}
-                        className={`w-full sm:w-auto min-h-11 px-4 py-2 rounded-[var(--radius-button)] text-xs sm:text-sm font-semibold border transition-colors ${
+                        className={`w-full sm:w-auto min-h-10 sm:min-h-11 px-3.5 sm:px-4 py-2 rounded-[var(--radius-button)] text-xs sm:text-sm font-semibold border transition-colors ${
                             jenis === 'PENGHASILAN'
                                 ? 'bg-laz-forest border-laz-forest text-laz-surface'
                                 : 'bg-laz-cream border-laz-gold/40 text-laz-forest hover:bg-laz-gold/20'
@@ -71,7 +71,7 @@ export default function KalkulatorZakat({ onOpenSalurkan }: KalkulatorZakatProps
                     <button
                         type="button"
                         onClick={() => setJenis('MAAL')}
-                        className={`w-full sm:w-auto min-h-11 px-4 py-2 rounded-[var(--radius-button)] text-xs sm:text-sm font-semibold border transition-colors ${
+                        className={`w-full sm:w-auto min-h-10 sm:min-h-11 px-3.5 sm:px-4 py-2 rounded-[var(--radius-button)] text-xs sm:text-sm font-semibold border transition-colors ${
                             jenis === 'MAAL'
                                 ? 'bg-laz-forest border-laz-forest text-laz-surface'
                                 : 'bg-laz-cream border-laz-gold/40 text-laz-forest hover:bg-laz-gold/20'

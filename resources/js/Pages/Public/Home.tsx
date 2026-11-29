@@ -222,7 +222,7 @@ export default function Home({
                         setProgramModalOpen(false);
                         setSalurkanModalOpen(true);
                     }}
-                    className="w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-[var(--radius-button)] bg-laz-forest hover:bg-laz-forest-hover text-laz-surface text-xs font-semibold transition-colors"
+                    className="w-full min-h-10 sm:min-h-11 inline-flex items-center justify-center gap-2 rounded-[var(--radius-button)] bg-laz-forest hover:bg-laz-forest-hover text-laz-surface text-xs font-semibold transition-colors"
                 >
                     <HandHeart className="w-4 h-4 text-laz-gold" aria-hidden="true" />
                     <span>Salurkan ke Program Ini</span>
@@ -235,27 +235,27 @@ export default function Home({
         <PublicLayout title="Portal Publik">
             <div ref={containerRef}>
                 {/* Hero Section */}
-                <section className="py-10 sm:py-16 lg:py-24 border-b border-laz-gold/30">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-                        <div className="lg:col-span-7 space-y-5 sm:space-y-6">
-                            <h1 className="gsap-hero-item text-3xl sm:text-5xl font-bold tracking-tight text-laz-forest leading-[1.15]">
+                <section className="py-8 sm:py-16 lg:py-24 border-b border-laz-gold/30">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start">
+                        <div className="lg:col-span-7 space-y-4 sm:space-y-6">
+                            <h1 className="gsap-hero-item text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-laz-forest leading-[1.18]">
                                 Amanah Pengelolaan Zakat, Infak, dan Wakaf Kota Pekanbaru.
                             </h1>
-                            <p className="gsap-hero-item text-sm sm:text-lg text-laz-muted max-w-2xl leading-relaxed">
+                            <p className="gsap-hero-item text-xs sm:text-lg text-laz-muted max-w-2xl leading-relaxed">
                                 Setiap rupiah terhimpun dicatat pada rekening terpisah sesuai akad syariah, diawasi batas maksimal hak Amil 12,5%, dan disalurkan kepada 8 golongan Asnaf yang terverifikasi.
                             </p>
 
-                            <div className="gsap-hero-item flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
+                            <div className="gsap-hero-item flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-4 pt-1 sm:pt-2">
                                 <button
                                     type="button"
                                     onClick={() => setSalurkanModalOpen(true)}
-                                    className="w-full sm:w-auto min-h-11 px-6 py-3 rounded-[var(--radius-button)] bg-laz-forest hover:bg-laz-forest-hover text-laz-surface font-semibold text-sm transition-colors text-center"
+                                    className="w-full sm:w-auto min-h-10 sm:min-h-11 px-4 sm:px-6 py-2.5 sm:py-3 rounded-[var(--radius-button)] bg-laz-forest hover:bg-laz-forest-hover text-laz-surface font-semibold text-xs sm:text-sm transition-colors text-center"
                                 >
                                     Salurkan Zakat &amp; Infak
                                 </button>
                                 <a
                                     href="#transparansi"
-                                    className="w-full sm:w-auto min-h-11 px-6 py-3 rounded-[var(--radius-button)] bg-laz-surface hover:bg-laz-cream border border-laz-gold/60 text-laz-forest font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                                    className="w-full sm:w-auto min-h-10 sm:min-h-11 px-4 sm:px-6 py-2.5 sm:py-3 rounded-[var(--radius-button)] bg-laz-surface hover:bg-laz-cream border border-laz-gold/60 text-laz-forest font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors"
                                 >
                                     <span>Cek Laporan Transparansi</span>
                                     <ArrowDown className="w-4 h-4" aria-hidden="true" />
@@ -263,12 +263,12 @@ export default function Home({
                             </div>
                         </div>
 
-                        <div className="lg:col-span-5 gsap-hero-item bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/40 p-6 sm:p-8 space-y-6">
-                            <div className="pb-4 border-b border-laz-gold/25">
-                                <p className="text-xs font-semibold uppercase tracking-wider text-laz-sage">
+                        <div className="lg:col-span-5 gsap-hero-item bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/40 p-4 sm:p-8 space-y-4 sm:space-y-6">
+                            <div className="pb-3 sm:pb-4 border-b border-laz-gold/25">
+                                <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-laz-sage">
                                     Ringkasan Kas Lembaga (Real-Time)
                                 </p>
-                                <p className="mt-2 text-3xl font-bold font-mono tabular-nums text-laz-forest">
+                                <p className="mt-1.5 sm:mt-2 text-2xl sm:text-3xl font-bold font-mono tabular-nums text-laz-forest">
                                     {formatRupiah(totals.saldo)}
                                 </p>
                                 <p className="mt-1 text-xs text-laz-muted">
@@ -295,18 +295,18 @@ export default function Home({
                 </section>
 
                 {/* Rekapitulasi per Akad */}
-                <section className="py-14 sm:py-20 bg-laz-surface border-b border-laz-gold/30">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <section className="py-10 sm:py-20 bg-laz-surface border-b border-laz-gold/30">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
                         <div className="max-w-2xl">
-                            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-laz-forest">
+                            <h2 className="text-xl sm:text-3xl font-bold tracking-tight text-laz-forest">
                                 Pemisahan Dana Berdasarkan Akad
                             </h2>
-                            <p className="mt-2 text-sm sm:text-base text-laz-muted">
+                            <p className="mt-1.5 sm:mt-2 text-xs sm:text-base text-laz-muted">
                                 Setiap pilar akad dikelola secara terpisah sesuai syariah. Berikut ringkasan posisi saldo aktif lembaga secara real-time.
                             </p>
                         </div>
 
-                        <div className="gsap-rekap-grid grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div className="gsap-rekap-grid grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
                             {rekapDana.map((item) => (
                                 <article
                                     key={item.kategori_induk}
@@ -349,17 +349,17 @@ export default function Home({
                 </section>
 
                 {/* Etalase Program Penyaluran Aktif */}
-                <section id="program" className="scroll-mt-20 py-14 sm:py-20 lg:py-24 bg-laz-surface border-b border-laz-gold/30">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
-                        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <section id="program" className="scroll-mt-20 py-10 sm:py-20 lg:py-24 bg-laz-surface border-b border-laz-gold/30">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
+                        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
                             <div className="max-w-2xl">
-                                <p className="text-xs font-semibold uppercase tracking-widest text-laz-sage">
+                                <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-laz-sage">
                                     Program Pemberdayaan &amp; Sosial
                                 </p>
-                                <h2 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-laz-forest">
+                                <h2 className="mt-1.5 sm:mt-2 text-xl sm:text-3xl font-bold tracking-tight text-laz-forest">
                                     Program Penyaluran Aktif
                                 </h2>
-                                <p className="mt-2 text-sm sm:text-base text-laz-muted">
+                                <p className="mt-1.5 sm:mt-2 text-xs sm:text-base text-laz-muted">
                                     Seluruh program aktif terikat langsung pada kantong dana dan akad masing-masing di Kota Pekanbaru dan Riau.
                                 </p>
                             </div>
@@ -391,11 +391,11 @@ export default function Home({
                         </div>
 
                         {programAktif.length > 3 && (
-                            <div className="flex justify-center pt-2">
+                            <div className="flex justify-center pt-1 sm:pt-2">
                                 <button
                                     type="button"
                                     onClick={() => setProgramModalOpen(true)}
-                                    className="min-h-11 px-6 py-2.5 rounded-[var(--radius-button)] border border-laz-gold/60 bg-laz-cream/70 hover:bg-laz-cream text-laz-forest text-sm font-semibold transition-colors"
+                                    className="w-full sm:w-auto min-h-10 sm:min-h-11 px-5 py-2 rounded-[var(--radius-button)] border border-laz-gold/60 bg-laz-cream/70 hover:bg-laz-cream text-laz-forest text-xs sm:text-sm font-semibold transition-colors"
                                 >
                                     Lihat Semua Program ({programAktif.length})
                                 </button>
@@ -583,17 +583,17 @@ export default function Home({
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.97, y: 8 }}
                             transition={{ duration: 0.2 }}
-                            className="relative z-10 w-full max-w-2xl max-h-[90vh] sm:max-h-[85vh] overflow-y-auto overscroll-contain bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/40 p-5 sm:p-8 shadow-xl space-y-5 sm:space-y-6"
+                            className="relative z-10 w-full max-w-2xl max-h-[82vh] sm:max-h-[85vh] overflow-y-auto overscroll-contain bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/40 p-4 sm:p-8 shadow-xl space-y-4 sm:space-y-6"
                         >
-                            <div className="flex items-start justify-between gap-4 pb-4 border-b border-laz-gold/25">
+                            <div className="flex items-start justify-between gap-3 pb-3 sm:pb-4 border-b border-laz-gold/25">
                                 <div>
                                     <h3
                                         id="modal-salurkan-title"
-                                        className="text-xl font-bold text-laz-forest"
+                                        className="text-base sm:text-xl font-bold text-laz-forest"
                                     >
                                         Salurkan Zakat, Infak &amp; Wakaf
                                     </h3>
-                                    <p className="mt-1 text-sm text-laz-muted">
+                                    <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-laz-muted">
                                         Pilih rekening resmi sesuai akad agar pencatatan mutasi dana tercatat akurat.
                                     </p>
                                 </div>
@@ -601,9 +601,9 @@ export default function Home({
                                     type="button"
                                     onClick={() => setSalurkanModalOpen(false)}
                                     aria-label="Tutup modal rekening"
-                                    className="min-h-11 min-w-11 flex items-center justify-center rounded-[var(--radius-button)] text-laz-forest hover:bg-laz-cream"
+                                    className="min-h-9 min-w-9 sm:min-h-11 sm:min-w-11 flex items-center justify-center rounded-[var(--radius-button)] text-laz-forest hover:bg-laz-cream shrink-0"
                                 >
-                                    <X className="w-5 h-5" aria-hidden="true" />
+                                    <X className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                                 </button>
                             </div>
 
@@ -640,17 +640,17 @@ export default function Home({
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.97, y: 8 }}
                             transition={{ duration: 0.2 }}
-                            className="relative z-10 w-full max-w-5xl max-h-[90vh] sm:max-h-[85vh] overflow-y-auto overscroll-contain bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/40 p-5 sm:p-8 shadow-xl space-y-5 sm:space-y-6"
+                            className="relative z-10 w-full max-w-5xl max-h-[82vh] sm:max-h-[85vh] overflow-y-auto overscroll-contain bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/40 p-4 sm:p-8 shadow-xl space-y-4 sm:space-y-6"
                         >
-                            <div className="flex items-start justify-between gap-4 pb-4 border-b border-laz-gold/25">
+                            <div className="flex items-start justify-between gap-3 pb-3 sm:pb-4 border-b border-laz-gold/25">
                                 <div>
                                     <h3
                                         id="modal-program-title"
-                                        className="text-xl font-bold text-laz-forest"
+                                        className="text-base sm:text-xl font-bold text-laz-forest"
                                     >
                                         Semua Program Penyaluran Aktif ({programAktif.length})
                                     </h3>
-                                    <p className="mt-1 text-sm text-laz-muted">
+                                    <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-laz-muted">
                                         Pilih program yang ingin Anda dukung untuk melihat rekening resmi sesuai akadnya.
                                     </p>
                                 </div>
@@ -658,9 +658,9 @@ export default function Home({
                                     type="button"
                                     onClick={() => setProgramModalOpen(false)}
                                     aria-label="Tutup modal daftar program"
-                                    className="min-h-11 min-w-11 flex items-center justify-center rounded-[var(--radius-button)] text-laz-forest hover:bg-laz-cream"
+                                    className="min-h-9 min-w-9 sm:min-h-11 sm:min-w-11 flex items-center justify-center rounded-[var(--radius-button)] text-laz-forest hover:bg-laz-cream shrink-0"
                                 >
-                                    <X className="w-5 h-5" aria-hidden="true" />
+                                    <X className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                                 </button>
                             </div>
 

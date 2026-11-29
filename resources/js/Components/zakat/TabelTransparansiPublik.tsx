@@ -83,7 +83,7 @@ export default function TabelTransparansiPublik({
                                     role="tab"
                                     aria-selected={isActive}
                                     onClick={() => setKategori(opt.value)}
-                                    className={`relative min-h-10 px-3 py-1.5 rounded-[var(--radius-button)] text-xs font-semibold transition-colors text-center whitespace-nowrap ${
+                                    className={`relative min-h-9 sm:min-h-10 px-2.5 sm:px-3 py-1.5 rounded-[var(--radius-button)] text-[11px] sm:text-xs font-semibold transition-colors text-center whitespace-nowrap ${
                                         isActive
                                             ? 'text-laz-surface'
                                             : 'text-laz-forest hover:text-laz-sage'

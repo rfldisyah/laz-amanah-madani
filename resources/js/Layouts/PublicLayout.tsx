@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { ArrowUp, LayoutDashboard, LogIn, Menu, X } from 'lucide-react';
+import { ArrowUp, ChevronRight, LayoutDashboard, LogIn, X } from 'lucide-react';
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import type { SharedPageProps } from '@/types/database';
 
@@ -223,82 +223,149 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
                             <span>{auth.user ? 'Buka Dashboard' : 'Portal Staf'}</span>
                         </Link>
 
-                        <button
+                        <motion.button
                             ref={menuButtonRef}
                             type="button"
-                            onClick={() => setMobileMenuOpen(true)}
-                            aria-label="Buka menu navigasi"
+                            onClick={() => setMobileMenuOpen((prev) => !prev)}
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 0.94 }}
+                            aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
                             aria-expanded={mobileMenuOpen}
-                            className="md:hidden min-h-11 min-w-11 flex items-center justify-center rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-surface text-laz-forest"
+                            className="group md:hidden min-h-10 min-w-10 h-10 w-10 flex items-center justify-center rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-surface hover:bg-laz-forest hover:border-laz-forest text-laz-forest hover:text-laz-surface shadow-xs transition-colors duration-200"
                         >
-                            <Menu className="w-5 h-5" aria-hidden="true" />
-                        </button>
+                            <span className="flex flex-col items-end justify-center gap-1.5 w-4.5" aria-hidden="true">
+                                <motion.span
+                                    animate={
+                                        mobileMenuOpen
+                                            ? { rotate: 45, y: 7, width: '100%' }
+                                            : { rotate: 0, y: 0, width: '100%' }
+                                    }
+                                    transition={{ duration: 0.2 }}
+                                    className="block h-0.5 rounded-full bg-current"
+                                />
+                                <motion.span
+                                    animate={
+                                        mobileMenuOpen
+                                            ? { opacity: 0, scaleX: 0 }
+                                            : { opacity: 1, scaleX: 1 }
+                                    }
+                                    transition={{ duration: 0.15 }}
+                                    className="block h-0.5 w-3/4 group-hover:w-full rounded-full bg-current transition-[width] duration-200"
+                                />
+                                <motion.span
+                                    animate={
+                                        mobileMenuOpen
+                                            ? { rotate: -45, y: -7, width: '100%' }
+                                            : { rotate: 0, y: 0, width: '100%' }
+                                    }
+                                    transition={{ duration: 0.2 }}
+                                    className="block h-0.5 rounded-full bg-current"
+                                />
+                            </span>
+                        </motion.button>
                     </div>
                 </div>
             </header>
 
-            {mobileMenuOpen && (
-                <div className="fixed inset-0 z-50 md:hidden flex justify-end">
-                    <div
-                        className="fixed inset-0 bg-laz-forest/45"
-                        onClick={() => setMobileMenuOpen(false)}
-                        aria-hidden="true"
-                    />
-                    <aside
-                        aria-label="Menu Mobile"
-                        className="relative w-72 max-w-[85vw] bg-laz-surface h-full p-6 flex flex-col border-l border-laz-gold/30 shadow-xl"
-                    >
-                        <div className="flex items-center justify-between pb-4 border-b border-laz-gold/25">
-                            <span className="text-sm font-bold text-laz-forest">Menu Navigasi</span>
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setMobileMenuOpen(false);
-                                    menuButtonRef.current?.focus();
-                                }}
-                                aria-label="Tutup menu navigasi"
-                                className="min-h-11 min-w-11 flex items-center justify-center rounded-[var(--radius-button)] text-laz-forest hover:bg-laz-cream"
-                            >
-                                <X className="w-5 h-5" aria-hidden="true" />
-                            </button>
-                        </div>
+            <AnimatePresence>
+                {mobileMenuOpen && (
+                    <div className="fixed inset-0 z-50 md:hidden flex justify-end">
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                            className="fixed inset-0 bg-laz-forest/50 backdrop-blur-[1px]"
+                            onClick={() => setMobileMenuOpen(false)}
+                            aria-hidden="true"
+                        />
+                        <motion.aside
+                            aria-label="Menu Mobile"
+                            initial={{ x: '100%' }}
+                            animate={{ x: 0 }}
+                            exit={{ x: '100%' }}
+                            transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+                            className="relative z-10 w-72 max-w-[82vw] bg-laz-surface h-full p-5 flex flex-col border-l border-laz-gold/30 shadow-2xl"
+                        >
+                            <div className="flex items-center justify-between gap-3 pb-4 border-b border-laz-gold/25">
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                    <img
+                                        src="/images/logo-laz.png"
+                                        alt="Logo LAZ Amanah Madani"
+                                        className="h-9 w-9 object-contain shrink-0"
+                                    />
+                                    <div className="leading-tight min-w-0">
+                                        <p className="text-[10px] font-semibold uppercase tracking-widest text-laz-sage truncate">
+                                            LAZ Amanah Madani
+                                        </p>
+                                        <p className="text-sm font-bold text-laz-forest truncate">
+                                            Kota Pekanbaru
+                                        </p>
+                                    </div>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setMobileMenuOpen(false);
+                                        menuButtonRef.current?.focus();
+                                    }}
+                                    aria-label="Tutup menu navigasi"
+                                    className="min-h-10 min-w-10 flex items-center justify-center rounded-[var(--radius-button)] text-laz-forest hover:bg-laz-cream shrink-0"
+                                >
+                                    <X className="w-5 h-5" aria-hidden="true" />
+                                </button>
+                            </div>
 
-                        <nav className="mt-6 flex flex-col gap-2">
-                            {NAV_LINKS.map((item) => {
-                                const isActive = activeSection === item.href;
-                                return (
-                                    <a
-                                        key={item.href}
-                                        href={item.href}
-                                        onClick={(e) => handleAnchorClick(e, item.href)}
-                                        className={`min-h-11 px-3 flex items-center rounded-[var(--radius-button)] text-sm font-medium ${
-                                            isActive
-                                                ? 'bg-laz-cream text-laz-forest font-semibold border-l-2 border-laz-forest'
-                                                : 'text-laz-forest hover:bg-laz-cream'
-                                        }`}
-                                    >
-                                        {item.label}
-                                    </a>
-                                );
-                            })}
-                        </nav>
+                            <p className="mt-5 px-2 text-[11px] font-semibold uppercase tracking-widest text-laz-muted">
+                                Menu Utama
+                            </p>
 
-                        <div className="mt-auto pt-6 border-t border-laz-gold/25">
-                            <Link
-                                href={auth.user ? '/dashboard' : '/login'}
-                                className="w-full min-h-11 flex items-center justify-center gap-2 rounded-[var(--radius-button)] bg-laz-forest hover:bg-laz-forest-hover text-laz-surface text-sm font-semibold transition-colors"
-                            >
-                                {auth.user ? (
-                                    <LayoutDashboard className="w-4 h-4 text-laz-gold" aria-hidden="true" />
-                                ) : (
-                                    <LogIn className="w-4 h-4 text-laz-gold" aria-hidden="true" />
-                                )}
-                                <span>{auth.user ? 'Buka Dashboard' : 'Portal Staf Internal'}</span>
-                            </Link>
-                        </div>
-                    </aside>
-                </div>
-            )}
+                            <nav className="mt-2 flex flex-col gap-1.5">
+                                {NAV_LINKS.map((item) => {
+                                    const isActive = activeSection === item.href;
+                                    return (
+                                        <a
+                                            key={item.href}
+                                            href={item.href}
+                                            onClick={(e) => handleAnchorClick(e, item.href)}
+                                            className={`min-h-11 px-3.5 flex items-center justify-between rounded-[var(--radius-button)] text-sm transition-colors ${
+                                                isActive
+                                                    ? 'bg-laz-cream text-laz-forest font-semibold border border-laz-gold/40'
+                                                    : 'text-laz-forest/90 font-medium hover:bg-laz-cream/60'
+                                            }`}
+                                        >
+                                            <span>{item.label}</span>
+                                            <ChevronRight
+                                                className={`w-4 h-4 ${
+                                                    isActive ? 'text-laz-forest' : 'text-laz-muted/60'
+                                                }`}
+                                                aria-hidden="true"
+                                            />
+                                        </a>
+                                    );
+                                })}
+                            </nav>
+
+                            <div className="mt-auto pt-5 border-t border-laz-gold/25 space-y-3">
+                                <p className="text-[11px] text-laz-muted text-center">
+                                    Akses khusus petugas &amp; pimpinan lembaga
+                                </p>
+                                <Link
+                                    href={auth.user ? '/dashboard' : '/login'}
+                                    className="w-full min-h-11 flex items-center justify-center gap-2 rounded-[var(--radius-button)] bg-laz-forest hover:bg-laz-forest-hover text-laz-surface text-sm font-semibold shadow-sm transition-colors"
+                                >
+                                    {auth.user ? (
+                                        <LayoutDashboard className="w-4 h-4 text-laz-gold" aria-hidden="true" />
+                                    ) : (
+                                        <LogIn className="w-4 h-4 text-laz-gold" aria-hidden="true" />
+                                    )}
+                                    <span>{auth.user ? 'Buka Dashboard' : 'Portal Staf Internal'}</span>
+                                </Link>
+                            </div>
+                        </motion.aside>
+                    </div>
+                )}
+            </AnimatePresence>
 
             <main className="flex-1" onClick={handleMainClick}>
                 {children}
@@ -323,43 +390,50 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
             </AnimatePresence>
 
             <footer className="bg-laz-forest text-laz-cream border-t border-laz-gold/25">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                    <div className="flex items-start gap-3.5">
-                        <img
-                            src="/images/logo-laz.png"
-                            alt="Logo LAZ Amanah Madani"
-                            className="h-14 w-14 object-contain shrink-0"
-                        />
-                        <div>
-                            <p className="text-xs font-semibold uppercase tracking-widest text-laz-gold">
-                                LAZ Amanah Madani Kota Pekanbaru
-                            </p>
-                            <p className="mt-1.5 text-sm text-laz-cream/80 max-w-md">
-                                Pengelolaan dana Zakat, Infak, Sedekah, dan Wakaf dengan pemisahan rekening akad syariah serta pelaporan publik yang menjaga martabat mustahik.
-                            </p>
-                            <p className="mt-3 text-xs text-laz-cream/65">
-                                Layanan ZISWAF Kota Pekanbaru, Riau &bull; &copy; {new Date().getFullYear()} LAZ Amanah Madani
-                            </p>
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                        <div className="flex items-start gap-3.5">
+                            <img
+                                src="/images/logo-laz.png"
+                                alt="Logo LAZ Amanah Madani"
+                                className="h-12 w-12 sm:h-14 sm:w-14 object-contain shrink-0"
+                            />
+                            <div>
+                                <p className="text-xs font-semibold uppercase tracking-widest text-laz-gold">
+                                    LAZ Amanah Madani Kota Pekanbaru
+                                </p>
+                                <p className="mt-1.5 text-xs sm:text-sm text-laz-cream/80 max-w-md leading-relaxed">
+                                    Pengelolaan dana Zakat, Infak, Sedekah, dan Wakaf dengan pemisahan rekening akad syariah serta pelaporan publik yang menjaga martabat mustahik.
+                                </p>
+                            </div>
                         </div>
+
+                        <nav
+                            aria-label="Navigasi Footer"
+                            className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap items-center gap-x-6 gap-y-3 text-xs sm:text-sm"
+                        >
+                            {NAV_LINKS.map((item) => (
+                                <a
+                                    key={item.href}
+                                    href={item.href}
+                                    onClick={(e) => handleAnchorClick(e, item.href)}
+                                    className="text-laz-cream/85 hover:text-laz-gold transition-colors py-1"
+                                >
+                                    {item.label}
+                                </a>
+                            ))}
+                            <Link
+                                href={auth.user ? '/dashboard' : '/login'}
+                                className="text-laz-gold hover:text-laz-cream transition-colors font-semibold py-1"
+                            >
+                                {auth.user ? 'Dashboard Staf' : 'Login Staf'}
+                            </Link>
+                        </nav>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-6 text-sm">
-                        {NAV_LINKS.map((item) => (
-                            <a
-                                key={item.href}
-                                href={item.href}
-                                onClick={(e) => handleAnchorClick(e, item.href)}
-                                className="text-laz-cream/85 hover:text-laz-gold transition-colors"
-                            >
-                                {item.label}
-                            </a>
-                        ))}
-                        <Link
-                            href={auth.user ? '/dashboard' : '/login'}
-                            className="text-laz-gold hover:text-laz-cream transition-colors font-medium"
-                        >
-                            {auth.user ? 'Dashboard Staf' : 'Login Staf'}
-                        </Link>
+                    <div className="mt-8 pt-5 border-t border-laz-gold/20 pr-14 sm:pr-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] sm:text-xs text-laz-cream/65">
+                        <p>Layanan ZISWAF Kota Pekanbaru, Riau</p>
+                        <p>&copy; {new Date().getFullYear()} LAZ Amanah Madani Kota Pekanbaru</p>
                     </div>
                 </div>
             </footer>

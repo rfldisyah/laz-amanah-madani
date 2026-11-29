@@ -100,7 +100,7 @@ export default function RekeningDirectory({ rekeningResmi }: RekeningDirectoryPr
                             role="tab"
                             aria-selected={isActive}
                             onClick={() => setActiveKategori(kat)}
-                            className={`relative flex-1 sm:flex-none min-h-11 px-3 sm:px-4 py-2 rounded-[var(--radius-button)] text-xs sm:text-sm font-semibold transition-colors text-center ${
+                            className={`relative flex-1 sm:flex-none min-h-9 sm:min-h-11 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-[var(--radius-button)] text-[11px] sm:text-sm font-semibold transition-colors text-center ${
                                 isActive
                                     ? 'text-laz-surface'
                                     : 'text-laz-forest hover:text-laz-sage'
@@ -136,31 +136,31 @@ export default function RekeningDirectory({ rekeningResmi }: RekeningDirectoryPr
                                 key={rek.id_rekening}
                                 className="bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5"
                             >
-                                <div className="space-y-3">
-                                    <div className="flex items-center justify-between gap-3">
-                                        <div className="w-10 h-10 rounded-[var(--radius-button)] bg-laz-cream border border-laz-gold/40 text-laz-forest flex items-center justify-center shrink-0">
-                                            <Landmark className="w-5 h-5" aria-hidden="true" />
+                                <div className="space-y-2.5 sm:space-y-3">
+                                    <div className="flex items-center justify-between gap-2.5 sm:gap-3">
+                                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-[var(--radius-button)] bg-laz-cream border border-laz-gold/40 text-laz-forest flex items-center justify-center shrink-0">
+                                            <Landmark className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                                         </div>
 
-                                        <span className="px-2.5 py-1 rounded-[var(--radius-badge)] bg-laz-cream border border-laz-gold/40 text-xs font-semibold text-laz-forest whitespace-nowrap shrink-0">
+                                        <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-[var(--radius-badge)] bg-laz-cream border border-laz-gold/40 text-[11px] sm:text-xs font-semibold text-laz-forest whitespace-nowrap shrink-0">
                                             {KATEGORI_INDUK_LABELS[rek.kategori_induk]}
                                         </span>
                                     </div>
 
                                     <div className="min-w-0">
-                                        <h3 className="text-base font-bold text-laz-forest leading-snug">
+                                        <h3 className="text-sm sm:text-base font-bold text-laz-forest leading-snug">
                                             {rek.nama_bank}
                                         </h3>
-                                        <p className="text-sm text-laz-muted mt-1 leading-relaxed">
+                                        <p className="text-xs sm:text-sm text-laz-muted mt-0.5 sm:mt-1 leading-relaxed">
                                             a.n. {rek.atas_nama}
                                         </p>
                                     </div>
                                 </div>
 
-                                <div className="pt-4 border-t border-laz-gold/25 flex flex-wrap items-center justify-between gap-3">
+                                <div className="pt-3 sm:pt-4 border-t border-laz-gold/25 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
                                     <div className="min-w-0">
-                                        <p className="text-xs text-laz-muted">Nomor Rekening / Kanal</p>
-                                        <p className="mt-0.5 text-lg sm:text-xl font-bold font-mono tabular-nums tracking-tight text-laz-forest break-all">
+                                        <p className="text-[11px] sm:text-xs text-laz-muted">Nomor Rekening / Kanal</p>
+                                        <p className="mt-0.5 text-base sm:text-xl font-bold font-mono tabular-nums tracking-tight text-laz-forest break-all">
                                             {rek.nomor_rekening}
                                         </p>
                                     </div>
@@ -168,7 +168,7 @@ export default function RekeningDirectory({ rekeningResmi }: RekeningDirectoryPr
                                     <button
                                         type="button"
                                         onClick={() => handleCopy(rek.id_rekening, rek.nomor_rekening)}
-                                        className={`min-h-11 px-4 py-2 rounded-[var(--radius-button)] border text-sm font-semibold inline-flex items-center gap-2 transition-colors ${
+                                        className={`min-h-9 sm:min-h-11 px-3 sm:px-4 py-1.5 sm:py-2 rounded-[var(--radius-button)] border text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 sm:gap-2 transition-colors ${
                                             isCopied
                                                 ? 'bg-laz-sage border-laz-sage text-laz-surface'
                                                 : 'bg-laz-cream hover:bg-laz-gold/25 border-laz-gold/50 text-laz-forest'
