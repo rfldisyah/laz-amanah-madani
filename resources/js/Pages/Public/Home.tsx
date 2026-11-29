@@ -9,7 +9,7 @@ import KalkulatorZakat from '@/Components/zakat/KalkulatorZakat';
 import RekeningDirectory from '@/Components/zakat/RekeningDirectory';
 import TabelTransparansiPublik from '@/Components/zakat/TabelTransparansiPublik';
 import PublicLayout from '@/Layouts/PublicLayout';
-import { formatRupiah, formatTanggalId, KATEGORI_INDUK_LABELS } from '@/lib/formatters';
+import { formatRupiah, formatTanggalId, KATEGORI_BADGE_STYLES, KATEGORI_INDUK_LABELS } from '@/lib/formatters';
 import type {
     JenisDana,
     LaporanPublikZis,
@@ -313,9 +313,11 @@ export default function Home({
                                     className="gsap-rekap-card bg-laz-cream/55 rounded-[var(--radius-card)] border border-laz-gold/40 p-6 space-y-4"
                                 >
                                     <div className="flex items-center justify-between gap-2">
-                                        <h3 className="text-base font-bold text-laz-forest">
+                                        <span
+                                            className={`px-2.5 py-0.5 rounded-[var(--radius-badge)] border text-xs sm:text-sm font-bold ${KATEGORI_BADGE_STYLES[item.kategori_induk]}`}
+                                        >
                                             {KATEGORI_INDUK_LABELS[item.kategori_induk]}
-                                        </h3>
+                                        </span>
                                         <span className="px-2.5 py-0.5 rounded-[var(--radius-badge)] bg-laz-surface border border-laz-gold/40 text-xs font-mono tabular-nums text-laz-muted">
                                             {item.jumlah_kantong_dana} kantong
                                         </span>

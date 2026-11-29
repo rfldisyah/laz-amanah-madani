@@ -14,6 +14,7 @@ import {
     X,
 } from 'lucide-react';
 
+import CustomSelect from '@/Components/ui/CustomSelect';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import {
     formatRupiah,
@@ -116,7 +117,7 @@ function Modal({
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.97, y: 8 }}
                         transition={{ duration: 0.2 }}
-                        className="relative z-10 w-full max-w-lg rounded-[var(--radius-card)] border border-laz-gold/40 bg-laz-surface shadow-xl"
+                        className="relative z-10 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[var(--radius-card)] border border-laz-gold/40 bg-laz-surface shadow-xl"
                     >
                         <div className="flex items-center justify-between border-b border-laz-gold/25 px-6 py-4">
                             <h2
@@ -262,13 +263,13 @@ export default function MasterData({
         <DashboardLayout title="Master Data">
             <Head title="Master Data" />
 
-            <div className="space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-4 sm:space-y-6">
+                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
                     <div>
-                        <h1 className="text-2xl font-bold text-laz-forest">
+                        <h1 className="text-xl font-bold text-laz-forest sm:text-2xl">
                             Master Data Lembaga
                         </h1>
-                        <p className="mt-1 text-sm text-laz-muted">
+                        <p className="mt-1 text-xs text-laz-muted sm:text-sm">
                             Pengelolaan program penyaluran, rekening lembaga,
                             jenis dana, dan akun staf internal.
                         </p>
@@ -277,7 +278,7 @@ export default function MasterData({
                         <button
                             type="button"
                             onClick={openNewProgramModal}
-                            className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] bg-laz-forest px-5 py-2.5 text-sm font-semibold text-laz-surface hover:bg-laz-forest-hover"
+                            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] bg-laz-forest px-4 py-2 text-xs font-semibold text-laz-surface hover:bg-laz-forest-hover sm:min-h-11 sm:w-auto sm:px-5 sm:py-2.5 sm:text-sm"
                         >
                             <Plus className="h-4 w-4" aria-hidden="true" />
                             Tambah Program
@@ -287,7 +288,7 @@ export default function MasterData({
                         <button
                             type="button"
                             onClick={() => setRekeningModalOpen(true)}
-                            className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] bg-laz-forest px-5 py-2.5 text-sm font-semibold text-laz-surface hover:bg-laz-forest-hover"
+                            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] bg-laz-forest px-4 py-2 text-xs font-semibold text-laz-surface hover:bg-laz-forest-hover sm:min-h-11 sm:w-auto sm:px-5 sm:py-2.5 sm:text-sm"
                         >
                             <Plus className="h-4 w-4" aria-hidden="true" />
                             Tambah Rekening
@@ -297,7 +298,7 @@ export default function MasterData({
                         <button
                             type="button"
                             onClick={() => setPenggunaModalOpen(true)}
-                            className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] bg-laz-forest px-5 py-2.5 text-sm font-semibold text-laz-surface hover:bg-laz-forest-hover"
+                            className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[var(--radius-button)] bg-laz-forest px-4 py-2 text-xs font-semibold text-laz-surface hover:bg-laz-forest-hover sm:min-h-11 sm:w-auto sm:px-5 sm:py-2.5 sm:text-sm"
                         >
                             <Plus className="h-4 w-4" aria-hidden="true" />
                             Tambah Pengguna
@@ -346,7 +347,7 @@ export default function MasterData({
                 <div
                     role="tablist"
                     aria-label="Kategori master data"
-                    className="flex flex-wrap gap-2 rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-2"
+                    className="grid grid-cols-2 gap-1.5 rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-1.5 sm:flex sm:flex-wrap sm:gap-2 sm:p-2"
                 >
                     {TABS.map((tab) => {
                         const Icon = tab.icon;
@@ -358,14 +359,14 @@ export default function MasterData({
                                 role="tab"
                                 aria-selected={active}
                                 onClick={() => setActiveTab(tab.id)}
-                                className={`relative inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] px-4 py-2 text-sm font-semibold transition-colors ${
+                                className={`relative inline-flex min-h-10 items-center justify-center gap-1.5 rounded-[var(--radius-button)] px-3 py-1.5 text-xs font-semibold transition-colors sm:min-h-11 sm:justify-start sm:gap-2 sm:px-4 sm:py-2 sm:text-sm ${
                                     active
                                         ? 'bg-laz-forest text-laz-surface'
                                         : 'text-laz-muted hover:bg-laz-cream hover:text-laz-forest'
                                 }`}
                             >
-                                <Icon className="h-4 w-4" aria-hidden="true" />
-                                {tab.label}
+                                <Icon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+                                <span className="truncate">{tab.label}</span>
                             </button>
                         );
                     })}
@@ -374,7 +375,63 @@ export default function MasterData({
                 {/* Tab Panels */}
                 {activeTab === 'program' && (
                     <div className="overflow-hidden rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface">
-                        <div className="overflow-x-auto">
+                        {/* Mobile Card View */}
+                        <div className="divide-y divide-laz-gold/20 md:hidden">
+                            {programList.map((p) => (
+                                <div key={p.id_program} className="space-y-2 p-3.5">
+                                    <div className="flex items-start justify-between gap-2">
+                                        <div className="min-w-0">
+                                            <p className="font-mono text-[11px] font-semibold text-laz-muted">
+                                                {p.kode_program}
+                                            </p>
+                                            <p className="text-sm font-semibold text-laz-forest">
+                                                {p.nama_program}
+                                            </p>
+                                        </div>
+                                        <span
+                                            className={`inline-flex shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                                                p.status_program === 'AKTIF'
+                                                    ? 'border border-laz-sage/40 bg-laz-sage/20 text-laz-forest'
+                                                    : 'border border-laz-muted/35 bg-laz-muted/15 text-laz-muted'
+                                            }`}
+                                        >
+                                            {p.status_program}
+                                        </span>
+                                    </div>
+                                    <p className="text-xs text-laz-muted">
+                                        {p.jenis_dana?.nama_dana ?? '—'} •{' '}
+                                        {formatTanggalId(p.tgl_mulai)}
+                                        {p.tgl_selesai
+                                            ? ` s/d ${formatTanggalId(p.tgl_selesai)}`
+                                            : ''}
+                                    </p>
+                                    <div className="flex items-center justify-between border-t border-laz-gold/15 pt-2">
+                                        <div>
+                                            <p className="text-[11px] text-laz-muted">
+                                                Target Dana
+                                            </p>
+                                            <p className="font-mono text-sm font-semibold text-laz-forest">
+                                                {formatRupiah(p.target_dana)}
+                                            </p>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() => openEditProgramModal(p)}
+                                            className="inline-flex min-h-10 items-center gap-1.5 rounded-[var(--radius-button)] border border-laz-gold/45 px-3 py-1.5 text-xs font-semibold text-laz-forest hover:bg-laz-cream"
+                                        >
+                                            <Pencil
+                                                className="h-3.5 w-3.5"
+                                                aria-hidden="true"
+                                            />
+                                            Ubah
+                                        </button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Desktop Table View */}
+                        <div className="hidden overflow-x-auto md:block">
                             <table className="w-full text-sm">
                                 <thead>
                                     <tr className="border-b border-laz-gold/25 bg-laz-cream/60">
@@ -461,7 +518,60 @@ export default function MasterData({
 
                 {activeTab === 'rekening' && (
                     <div className="overflow-hidden rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface">
-                        <div className="overflow-x-auto">
+                        {/* Mobile Card View */}
+                        <div className="divide-y divide-laz-gold/20 md:hidden">
+                            {rekeningList.map((r) => (
+                                <div key={r.id_rekening} className="space-y-2 p-3.5">
+                                    <div className="flex items-start justify-between gap-2">
+                                        <div className="min-w-0">
+                                            <p className="text-sm font-semibold text-laz-forest">
+                                                {r.nama_bank}
+                                            </p>
+                                            <p className="font-mono text-xs text-laz-muted">
+                                                {r.nomor_rekening}
+                                            </p>
+                                        </div>
+                                        <span
+                                            className={`inline-flex shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                                                r.is_aktif
+                                                    ? 'border border-laz-sage/40 bg-laz-sage/20 text-laz-forest'
+                                                    : 'border border-laz-danger/35 bg-laz-danger/10 text-laz-danger'
+                                            }`}
+                                        >
+                                            {r.is_aktif ? 'Aktif' : 'Nonaktif'}
+                                        </span>
+                                    </div>
+                                    <p className="text-xs text-laz-muted">
+                                        a.n. {r.atas_nama} •{' '}
+                                        {KATEGORI_INDUK_LABELS[r.kategori_induk]}
+                                    </p>
+                                    <div className="flex justify-end border-t border-laz-gold/15 pt-2">
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                router.patch(
+                                                    `/admin/rekening/${r.id_rekening}/toggle`,
+                                                    {},
+                                                    { preserveScroll: true },
+                                                )
+                                            }
+                                            className="inline-flex min-h-10 items-center gap-1.5 rounded-[var(--radius-button)] border border-laz-gold/45 px-3 py-1.5 text-xs font-semibold text-laz-forest hover:bg-laz-cream"
+                                        >
+                                            <Power
+                                                className="h-3.5 w-3.5"
+                                                aria-hidden="true"
+                                            />
+                                            {r.is_aktif
+                                                ? 'Nonaktifkan'
+                                                : 'Aktifkan'}
+                                        </button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Desktop Table View */}
+                        <div className="hidden overflow-x-auto md:block">
                             <table className="w-full text-sm">
                                 <thead>
                                     <tr className="border-b border-laz-gold/25 bg-laz-cream/60">
@@ -552,7 +662,72 @@ export default function MasterData({
 
                 {activeTab === 'jenis_dana' && (
                     <div className="overflow-hidden rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface">
-                        <div className="overflow-x-auto">
+                        {/* Mobile Card View */}
+                        <div className="divide-y divide-laz-gold/20 md:hidden">
+                            {jenisDanaList.map((jd) => (
+                                <div key={jd.id_jenis_dana} className="space-y-2 p-3.5">
+                                    <div className="flex items-start justify-between gap-2">
+                                        <div className="min-w-0">
+                                            <p className="font-mono text-[11px] text-laz-muted">
+                                                {jd.kode_dana}
+                                            </p>
+                                            <p className="text-sm font-semibold text-laz-forest">
+                                                {jd.nama_dana}
+                                            </p>
+                                        </div>
+                                        <span
+                                            className={`inline-flex shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                                                jd.is_aktif
+                                                    ? 'border border-laz-sage/40 bg-laz-sage/20 text-laz-forest'
+                                                    : 'border border-laz-danger/35 bg-laz-danger/10 text-laz-danger'
+                                            }`}
+                                        >
+                                            {jd.is_aktif ? 'Aktif' : 'Nonaktif'}
+                                        </span>
+                                    </div>
+                                    <p className="text-xs text-laz-muted">
+                                        {KATEGORI_INDUK_LABELS[jd.kategori_induk]} •{' '}
+                                        {jd.is_terikat
+                                            ? 'Terikat (Muqayyad)'
+                                            : 'Bebas (Mutlaq)'}
+                                    </p>
+                                    <div className="flex items-center justify-between border-t border-laz-gold/15 pt-2">
+                                        <div>
+                                            <p className="text-[11px] text-laz-muted">
+                                                Saldo Aktif
+                                            </p>
+                                            <p className="font-mono text-sm font-semibold text-laz-forest">
+                                                {jd.saldo
+                                                    ? formatRupiah(jd.saldo.saldo_aktif)
+                                                    : '—'}
+                                            </p>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                router.patch(
+                                                    `/admin/jenis-dana/${jd.id_jenis_dana}/toggle`,
+                                                    {},
+                                                    { preserveScroll: true },
+                                                )
+                                            }
+                                            className="inline-flex min-h-10 items-center gap-1.5 rounded-[var(--radius-button)] border border-laz-gold/45 px-3 py-1.5 text-xs font-semibold text-laz-forest hover:bg-laz-cream"
+                                        >
+                                            <Power
+                                                className="h-3.5 w-3.5"
+                                                aria-hidden="true"
+                                            />
+                                            {jd.is_aktif
+                                                ? 'Nonaktifkan'
+                                                : 'Aktifkan'}
+                                        </button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Desktop Table View */}
+                        <div className="hidden overflow-x-auto md:block">
                             <table className="w-full text-sm">
                                 <thead>
                                     <tr className="border-b border-laz-gold/25 bg-laz-cream/60">
@@ -655,7 +830,66 @@ export default function MasterData({
 
                 {activeTab === 'pengguna' && (
                     <div className="overflow-hidden rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface">
-                        <div className="overflow-x-auto">
+                        {/* Mobile Card View */}
+                        <div className="divide-y divide-laz-gold/20 md:hidden">
+                            {penggunaList.map((u) => {
+                                const isSelf =
+                                    currentUser?.id_pengguna === u.id_pengguna;
+                                return (
+                                    <div key={u.id_pengguna} className="space-y-2 p-3.5">
+                                        <div className="flex items-start justify-between gap-2">
+                                            <div className="min-w-0">
+                                                <p className="text-sm font-semibold text-laz-forest">
+                                                    {u.nama_lengkap}
+                                                </p>
+                                                <p className="font-mono text-xs text-laz-muted">
+                                                    @{u.username}
+                                                </p>
+                                            </div>
+                                            <span
+                                                className={`inline-flex shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                                                    u.is_aktif
+                                                        ? 'border border-laz-sage/40 bg-laz-sage/20 text-laz-forest'
+                                                        : 'border border-laz-danger/35 bg-laz-danger/10 text-laz-danger'
+                                                }`}
+                                            >
+                                                {u.is_aktif ? 'Aktif' : 'Nonaktif'}
+                                            </span>
+                                        </div>
+                                        <p className="text-xs text-laz-muted">
+                                            {PERAN_LABELS[u.peran]} • {u.jabatan}
+                                        </p>
+                                        <div className="flex justify-end border-t border-laz-gold/15 pt-2">
+                                            <button
+                                                type="button"
+                                                disabled={isSelf}
+                                                onClick={() =>
+                                                    router.patch(
+                                                        `/admin/pengguna/${u.id_pengguna}/toggle`,
+                                                        {},
+                                                        { preserveScroll: true },
+                                                    )
+                                                }
+                                                className="inline-flex min-h-10 items-center gap-1.5 rounded-[var(--radius-button)] border border-laz-gold/45 px-3 py-1.5 text-xs font-semibold text-laz-forest hover:bg-laz-cream disabled:opacity-50"
+                                            >
+                                                <Power
+                                                    className="h-3.5 w-3.5"
+                                                    aria-hidden="true"
+                                                />
+                                                {isSelf
+                                                    ? 'Akun Aktif'
+                                                    : u.is_aktif
+                                                      ? 'Nonaktifkan'
+                                                      : 'Aktifkan'}
+                                            </button>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+
+                        {/* Desktop Table View */}
+                        <div className="hidden overflow-x-auto md:block">
                             <table className="w-full text-sm">
                                 <thead>
                                     <tr className="border-b border-laz-gold/25 bg-laz-cream/60">
@@ -787,35 +1021,29 @@ export default function MasterData({
                                 )}
                             </div>
                             <div>
-                                <label
-                                    htmlFor="prog_dana"
-                                    className="mb-1.5 block text-sm font-semibold text-laz-forest"
-                                >
+                                <label className="mb-1.5 block text-xs sm:text-sm font-semibold text-laz-forest">
                                     Kantong Jenis Dana
                                 </label>
-                                <select
-                                    id="prog_dana"
+                                <CustomSelect
+                                    ariaLabel="Kantong Jenis Dana"
                                     value={programForm.data.id_jenis_dana}
-                                    onChange={(e) =>
+                                    onChange={(val) =>
                                         programForm.setData(
                                             'id_jenis_dana',
-                                            e.target.value,
+                                            val,
                                         )
                                     }
-                                    className="min-h-11 w-full rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 px-4 py-2 text-sm text-laz-forest"
-                                >
-                                    <option value="">-- Pilih Dana --</option>
-                                    {jenisDanaList
-                                        .filter((j) => j.is_aktif)
-                                        .map((j) => (
-                                            <option
-                                                key={j.id_jenis_dana}
-                                                value={j.id_jenis_dana}
-                                            >
-                                                {j.kode_dana} — {j.nama_dana}
-                                            </option>
-                                        ))}
-                                </select>
+                                    placeholder="-- Pilih Dana --"
+                                    options={[
+                                        { value: '', label: '-- Pilih Dana --' },
+                                        ...jenisDanaList
+                                            .filter((j) => j.is_aktif)
+                                            .map((j) => ({
+                                                value: String(j.id_jenis_dana),
+                                                label: `${j.kode_dana} — ${j.nama_dana}`,
+                                            })),
+                                    ]}
+                                />
                                 {programForm.errors.id_jenis_dana && (
                                     <p className="mt-1 text-xs text-laz-danger">
                                         {programForm.errors.id_jenis_dana}
@@ -875,27 +1103,24 @@ export default function MasterData({
                             />
                         </div>
                         <div>
-                            <label
-                                htmlFor="prog_status"
-                                className="mb-1.5 block text-sm font-semibold text-laz-forest"
-                            >
+                            <label className="mb-1.5 block text-xs sm:text-sm font-semibold text-laz-forest">
                                 Status
                             </label>
-                            <select
-                                id="prog_status"
+                            <CustomSelect
+                                ariaLabel="Status Program"
                                 value={programForm.data.status_program}
-                                onChange={(e) =>
+                                onChange={(val) =>
                                     programForm.setData(
                                         'status_program',
-                                        e.target.value as StatusProgram,
+                                        val as StatusProgram,
                                     )
                                 }
-                                className="min-h-11 w-full rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 px-4 py-2 text-sm text-laz-forest"
-                            >
-                                <option value="AKTIF">AKTIF</option>
-                                <option value="SELESAI">SELESAI</option>
-                                <option value="DITUTUP">DITUTUP</option>
-                            </select>
+                                options={[
+                                    { value: 'AKTIF', label: 'AKTIF' },
+                                    { value: 'SELESAI', label: 'SELESAI' },
+                                    { value: 'DITUTUP', label: 'DITUTUP' },
+                                ]}
+                            />
                         </div>
                     </div>
 
@@ -1043,29 +1268,24 @@ export default function MasterData({
                         />
                     </div>
                     <div>
-                        <label
-                            htmlFor="rek_kategori"
-                            className="mb-1.5 block text-sm font-semibold text-laz-forest"
-                        >
+                        <label className="mb-1.5 block text-xs sm:text-sm font-semibold text-laz-forest">
                             Pilar Akad
                         </label>
-                        <select
-                            id="rek_kategori"
+                        <CustomSelect
+                            ariaLabel="Pilar Akad"
                             value={rekeningForm.data.kategori_induk}
-                            onChange={(e) =>
+                            onChange={(val) =>
                                 rekeningForm.setData(
                                     'kategori_induk',
-                                    e.target.value as KategoriInduk,
+                                    val as KategoriInduk,
                                 )
                             }
-                            className="min-h-11 w-full rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 px-4 py-2 text-sm text-laz-forest"
-                        >
-                            <option value="ZAKAT">Zakat</option>
-                            <option value="INFAK_SEDEKAH">
-                                Infak & Sedekah
-                            </option>
-                            <option value="WAKAF">Wakaf</option>
-                        </select>
+                            options={[
+                                { value: 'ZAKAT', label: 'Zakat' },
+                                { value: 'INFAK_SEDEKAH', label: 'Infak & Sedekah' },
+                                { value: 'WAKAF', label: 'Wakaf' },
+                            ]}
+                        />
                     </div>
                     <div className="flex justify-end gap-3 pt-2">
                         <button
@@ -1166,34 +1386,25 @@ export default function MasterData({
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2">
                         <div>
-                            <label
-                                htmlFor="usr_peran"
-                                className="mb-1.5 block text-sm font-semibold text-laz-forest"
-                            >
+                            <label className="mb-1.5 block text-xs sm:text-sm font-semibold text-laz-forest">
                                 Peran RBAC
                             </label>
-                            <select
-                                id="usr_peran"
+                            <CustomSelect
+                                ariaLabel="Peran RBAC"
                                 value={penggunaForm.data.peran}
-                                onChange={(e) =>
+                                onChange={(val) =>
                                     penggunaForm.setData(
                                         'peran',
-                                        e.target.value as PeranPengguna,
+                                        val as PeranPengguna,
                                     )
                                 }
-                                className="min-h-11 w-full rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 px-4 py-2 text-sm text-laz-forest"
-                            >
-                                <option value="petugas_penghimpunan">
-                                    Petugas Penghimpunan
-                                </option>
-                                <option value="verifikator">Verifikator</option>
-                                <option value="manajer_penyaluran">
-                                    Manajer Penyaluran
-                                </option>
-                                <option value="admin_sistem">
-                                    Admin Sistem
-                                </option>
-                            </select>
+                                options={[
+                                    { value: 'petugas_penghimpunan', label: 'Petugas Penghimpunan' },
+                                    { value: 'verifikator', label: 'Verifikator' },
+                                    { value: 'manajer_penyaluran', label: 'Manajer Penyaluran' },
+                                    { value: 'admin_sistem', label: 'Admin Sistem' },
+                                ]}
+                            />
                         </div>
                         <div>
                             <label

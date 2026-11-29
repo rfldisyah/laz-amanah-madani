@@ -1,5 +1,5 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
     BookOpen,
     Calendar,
@@ -14,7 +14,6 @@ import {
     HelpCircle,
     History,
     LogOut,
-    Menu,
     ShieldCheck,
     Users,
     Wallet,
@@ -207,7 +206,7 @@ export default function DashboardLayout({ title, children }: DashboardLayoutProp
     };
 
     return (
-        <div className="min-h-screen bg-laz-cream text-laz-forest flex">
+        <div className="min-h-screen bg-laz-cream text-laz-forest flex overflow-x-clip">
             <Head title={title} />
 
             {/* Desktop Sidebar */}
@@ -272,87 +271,103 @@ export default function DashboardLayout({ title, children }: DashboardLayoutProp
             </aside>
 
             {/* Mobile Drawer */}
-            {mobileMenuOpen && (
-                <div className="fixed inset-0 z-50 lg:hidden flex">
-                    <div
-                        className="fixed inset-0 bg-laz-forest/50"
-                        onClick={() => setMobileMenuOpen(false)}
-                        aria-hidden="true"
-                    />
-                    <aside
-                        aria-label="Menu Mobile"
-                        className="relative w-72 max-w-[85vw] bg-laz-forest text-laz-cream flex flex-col h-full shadow-xl"
-                    >
-                        <div className="px-5 py-4 border-b border-laz-gold/20 flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-3 min-w-0">
-                                <img
-                                    src="/images/logo-laz.png"
-                                    alt="Logo LAZ Amanah Madani"
-                                    className="h-11 w-11 object-contain shrink-0"
-                                />
-                                <div className="min-w-0">
-                                    <p className="text-xs font-medium uppercase tracking-wider text-laz-gold truncate">
-                                        LAZ Amanah Madani
-                                    </p>
-                                    <p className="text-base font-semibold text-laz-surface truncate">
-                                        Kota Pekanbaru
-                                    </p>
-                                </div>
-                            </div>
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setMobileMenuOpen(false);
-                                    menuButtonRef.current?.focus();
-                                }}
-                                aria-label="Tutup menu navigasi"
-                                className="p-2.5 min-h-11 min-w-11 flex items-center justify-center rounded-[var(--radius-button)] text-laz-cream hover:bg-laz-forest-hover"
-                            >
-                                <X className="w-5 h-5" aria-hidden="true" />
-                            </button>
-                        </div>
-
-                        <nav className="flex-1 px-4 py-5 overflow-y-auto">
-                            {renderNavItems(false, () => setMobileMenuOpen(false))}
-                        </nav>
-
-                        {user && (
-                            <div className="p-4 border-t border-laz-gold/20 space-y-3">
-                                <div className="px-3 py-2 rounded-[var(--radius-button)] bg-laz-forest-hover/80">
-                                    <p className="text-sm font-semibold text-laz-surface truncate">
-                                        {user.nama_lengkap}
-                                    </p>
-                                    <p className="text-xs text-laz-gold mt-0.5">{roleLabel}</p>
+            <AnimatePresence>
+                {mobileMenuOpen && (
+                    <div className="fixed inset-0 z-50 lg:hidden flex">
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                            className="fixed inset-0 bg-laz-forest/55 backdrop-blur-[1px]"
+                            onClick={() => setMobileMenuOpen(false)}
+                            aria-hidden="true"
+                        />
+                        <motion.aside
+                            aria-label="Menu Mobile"
+                            initial={{ x: '-100%' }}
+                            animate={{ x: 0 }}
+                            exit={{ x: '-100%' }}
+                            transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+                            className="relative z-10 w-72 max-w-[82vw] bg-laz-forest text-laz-cream flex flex-col h-full shadow-2xl"
+                        >
+                            <div className="px-4 py-3.5 border-b border-laz-gold/20 flex items-center justify-between gap-2">
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                    <img
+                                        src="/images/logo-laz.png"
+                                        alt="Logo LAZ Amanah Madani"
+                                        className="h-9 w-9 object-contain shrink-0"
+                                    />
+                                    <div className="min-w-0">
+                                        <p className="text-[10px] font-medium uppercase tracking-wider text-laz-gold truncate">
+                                            LAZ Amanah Madani
+                                        </p>
+                                        <p className="text-sm font-semibold text-laz-surface truncate">
+                                            Kota Pekanbaru
+                                        </p>
+                                    </div>
                                 </div>
                                 <button
                                     type="button"
-                                    onClick={handleLogout}
-                                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 min-h-11 rounded-[var(--radius-button)] border border-laz-gold/35 text-laz-cream hover:bg-laz-forest-hover text-sm font-medium"
+                                    onClick={() => {
+                                        setMobileMenuOpen(false);
+                                        menuButtonRef.current?.focus();
+                                    }}
+                                    aria-label="Tutup menu navigasi"
+                                    className="min-h-10 min-w-10 flex items-center justify-center rounded-[var(--radius-button)] text-laz-cream hover:bg-laz-forest-hover shrink-0"
                                 >
-                                    <LogOut className="w-4 h-4" aria-hidden="true" />
-                                    <span>Keluar Sesi</span>
+                                    <X className="w-5 h-5" aria-hidden="true" />
                                 </button>
                             </div>
-                        )}
-                    </aside>
-                </div>
-            )}
+
+                            <nav className="flex-1 px-3 py-4 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                                {renderNavItems(false, () => setMobileMenuOpen(false))}
+                            </nav>
+
+                            {user && (
+                                <div className="p-3.5 border-t border-laz-gold/20 space-y-2.5">
+                                    <div className="px-3 py-2 rounded-[var(--radius-button)] bg-laz-forest-hover/80 border border-laz-gold/20">
+                                        <p className="text-xs font-semibold text-laz-surface truncate">
+                                            {user.nama_lengkap}
+                                        </p>
+                                        <p className="text-[11px] text-laz-gold mt-0.5 truncate">{user.jabatan}</p>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={handleLogout}
+                                        className="w-full flex items-center justify-center gap-2 px-4 py-2 min-h-10 rounded-[var(--radius-button)] border border-laz-gold/35 text-laz-cream hover:bg-laz-forest-hover text-xs font-semibold"
+                                    >
+                                        <LogOut className="w-4 h-4" aria-hidden="true" />
+                                        <span>Keluar Sesi</span>
+                                    </button>
+                                </div>
+                            )}
+                        </motion.aside>
+                    </div>
+                )}
+            </AnimatePresence>
 
             {/* Main Content Column */}
             <div className="flex-1 flex flex-col min-w-0">
-                <header className="sticky top-0 z-30 bg-laz-surface/95 backdrop-blur-xs border-b border-laz-gold/30 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-3 min-w-0">
-                        <button
+                <header className="sticky top-0 z-30 bg-laz-surface/95 backdrop-blur-xs border-b border-laz-gold/30 px-4 sm:px-8 py-3 sm:py-3.5 flex items-center justify-between gap-3 sm:gap-4">
+                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                        <motion.button
                             ref={menuButtonRef}
                             type="button"
-                            onClick={() => setMobileMenuOpen(true)}
-                            aria-label="Buka menu navigasi"
+                            onClick={() => setMobileMenuOpen((prev) => !prev)}
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 0.94 }}
+                            aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
                             aria-expanded={mobileMenuOpen}
-                            className="lg:hidden p-2.5 min-h-11 min-w-11 flex items-center justify-center rounded-[var(--radius-button)] border border-laz-gold/40 text-laz-forest hover:bg-laz-cream"
+                            className="group lg:hidden min-h-10 min-w-10 h-10 w-10 flex items-center justify-center rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-cream/50 hover:bg-laz-forest hover:border-laz-forest text-laz-forest hover:text-laz-surface transition-colors shrink-0"
                         >
-                            <Menu className="w-5 h-5" aria-hidden="true" />
-                        </button>
-                        <h2 className="text-lg sm:text-xl font-semibold text-laz-forest truncate">
+                            <span className="flex flex-col items-start justify-center gap-1.5 w-4.5" aria-hidden="true">
+                                <span className="block h-0.5 w-full rounded-full bg-current" />
+                                <span className="block h-0.5 w-3/4 group-hover:w-full rounded-full bg-current transition-[width] duration-200" />
+                                <span className="block h-0.5 w-full rounded-full bg-current" />
+                            </span>
+                        </motion.button>
+                        <h2 className="text-base sm:text-xl font-semibold text-laz-forest truncate">
                             {title}
                         </h2>
                     </div>

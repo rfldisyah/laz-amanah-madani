@@ -5,13 +5,13 @@ import {
     AlertCircle,
     CheckCircle,
     FilePlus2,
-    Filter,
     Info,
     Search,
     Users,
     X,
 } from 'lucide-react';
 
+import CustomSelect from '@/Components/ui/CustomSelect';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import {
     formatRupiah,
@@ -98,15 +98,15 @@ const STATUS_SK_CONFIG: Record<
 > = {
     DRAFT: {
         label: 'Draft',
-        className: 'bg-laz-warning/15 text-laz-warning border border-laz-warning/35',
+        className: 'bg-laz-cream text-laz-muted border border-laz-gold/50',
     },
     DISETUJUI: {
         label: 'Disetujui',
-        className: 'bg-laz-gold/25 text-laz-forest border border-laz-gold/50',
+        className: 'bg-amber-500/15 text-amber-800 border border-amber-500/40',
     },
     DISALURKAN: {
         label: 'Disalurkan',
-        className: 'bg-laz-sage/20 text-laz-forest border border-laz-sage/40',
+        className: 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/40',
     },
     DITOLAK: {
         label: 'Ditolak',
@@ -263,25 +263,22 @@ function ModalBuatDraftSk({
         >
             <form onSubmit={submit} className="space-y-4">
                 <div>
-                    <label
-                        htmlFor="id_program"
-                        className="mb-1.5 block text-sm font-semibold text-laz-forest"
-                    >
+                    <label className="mb-1.5 block text-xs sm:text-sm font-semibold text-laz-forest">
                         Program Penyaluran Aktif
                     </label>
-                    <select
-                        id="id_program"
+                    <CustomSelect
+                        ariaLabel="Program Penyaluran Aktif"
                         value={data.id_program}
-                        onChange={(e) => handleProgramChange(e.target.value)}
-                        className="min-h-11 w-full rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 px-4 py-2.5 text-sm text-laz-forest focus:border-laz-forest focus:outline-none focus:ring-2 focus:ring-laz-forest/15"
-                    >
-                        <option value="">-- Pilih Program Aktif --</option>
-                        {programAktif.map((p) => (
-                            <option key={p.id_program} value={p.id_program}>
-                                {p.kode_program} — {p.nama_program}
-                            </option>
-                        ))}
-                    </select>
+                        onChange={(val) => handleProgramChange(val)}
+                        placeholder="-- Pilih Program Aktif --"
+                        options={[
+                            { value: '', label: '-- Pilih Program Aktif --' },
+                            ...programAktif.map((p) => ({
+                                value: String(p.id_program),
+                                label: `${p.kode_program} — ${p.nama_program}`,
+                            })),
+                        ]}
+                    />
                     {errors.id_program && (
                         <p className="mt-1 text-xs text-laz-danger">
                             {errors.id_program}
@@ -306,30 +303,32 @@ function ModalBuatDraftSk({
                 )}
 
                 <div>
-                    <label
-                        htmlFor="id_rekening"
-                        className="mb-1.5 block text-sm font-semibold text-laz-forest"
-                    >
+                    <label className="mb-1.5 block text-xs sm:text-sm font-semibold text-laz-forest">
                         Rekening Sumber Pencairan
                     </label>
-                    <select
-                        id="id_rekening"
-                        value={data.id_rekening}
+                    <CustomSelect
+                        ariaLabel="Rekening Sumber Pencairan"
                         disabled={!selectedProgram}
-                        onChange={(e) => setData('id_rekening', e.target.value)}
-                        className="min-h-11 w-full rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 px-4 py-2.5 text-sm text-laz-forest focus:border-laz-forest focus:outline-none focus:ring-2 focus:ring-laz-forest/15 disabled:opacity-60"
-                    >
-                        <option value="">
-                            {selectedProgram
+                        value={data.id_rekening}
+                        onChange={(val) => setData('id_rekening', val)}
+                        placeholder={
+                            selectedProgram
                                 ? '-- Pilih Rekening Sesuai Akad --'
-                                : '-- Pilih Program Terlebih Dahulu --'}
-                        </option>
-                        {filteredRekening.map((r) => (
-                            <option key={r.id_rekening} value={r.id_rekening}>
-                                {r.nama_bank} ({r.nomor_rekening})
-                            </option>
-                        ))}
-                    </select>
+                                : '-- Pilih Program Terlebih Dahulu --'
+                        }
+                        options={[
+                            {
+                                value: '',
+                                label: selectedProgram
+                                    ? '-- Pilih Rekening Sesuai Akad --'
+                                    : '-- Pilih Program Terlebih Dahulu --',
+                            },
+                            ...filteredRekening.map((r) => ({
+                                value: String(r.id_rekening),
+                                label: `${r.nama_bank} (${r.nomor_rekening})`,
+                            })),
+                        ]}
+                    />
                     {errors.id_rekening && (
                         <p className="mt-1 text-xs text-laz-danger">
                             {errors.id_rekening}
@@ -503,37 +502,27 @@ function ModalDetailPenyaluran({
 
                             <div className="grid gap-4 sm:grid-cols-2">
                                 <div>
-                                    <label
-                                        htmlFor="detail_id_mustahik"
-                                        className="mb-1.5 block text-xs font-semibold text-laz-forest"
-                                    >
+                                    <label className="mb-1.5 block text-xs font-semibold text-laz-forest">
                                         Mustahik Terverifikasi Layak
                                     </label>
-                                    <select
-                                        id="detail_id_mustahik"
+                                    <CustomSelect
+                                        ariaLabel="Mustahik Terverifikasi Layak"
                                         value={data.id_mustahik}
-                                        onChange={(e) =>
-                                            setData(
-                                                'id_mustahik',
-                                                e.target.value,
-                                            )
+                                        onChange={(val) =>
+                                            setData('id_mustahik', val)
                                         }
-                                        className="min-h-11 w-full rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-surface px-3 py-2 text-sm text-laz-forest focus:border-laz-forest focus:outline-none focus:ring-2 focus:ring-laz-forest/15"
-                                    >
-                                        <option value="">
-                                            -- Pilih Mustahik --
-                                        </option>
-                                        {mustahikLayak.map((m) => (
-                                            <option
-                                                key={m.id_mustahik}
-                                                value={m.id_mustahik}
-                                            >
-                                                {m.nama_lengkap} (
-                                                {m.asnaf?.kode_asnaf ?? 'ASNAF'}
-                                                )
-                                            </option>
-                                        ))}
-                                    </select>
+                                        placeholder="-- Pilih Mustahik --"
+                                        options={[
+                                            {
+                                                value: '',
+                                                label: '-- Pilih Mustahik --',
+                                            },
+                                            ...mustahikLayak.map((m) => ({
+                                                value: String(m.id_mustahik),
+                                                label: `${m.nama_lengkap} (${m.asnaf?.kode_asnaf ?? 'ASNAF'})`,
+                                            })),
+                                        ]}
+                                    />
                                     {errors.id_mustahik && (
                                         <p className="mt-1 text-xs text-laz-danger">
                                             {errors.id_mustahik}
@@ -822,8 +811,8 @@ export default function PenyaluranIndex({
                     )}
                 </AnimatePresence>
 
-                <div className="flex flex-wrap items-end gap-3 rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-4">
-                    <div className="relative min-w-52 flex-1">
+                <div className="flex flex-col gap-2.5 rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-3 sm:p-4">
+                    <div className="relative min-w-0 flex-1 sm:min-w-52">
                         <Search
                             className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-laz-muted"
                             aria-hidden="true"
@@ -836,40 +825,112 @@ export default function PenyaluranIndex({
                                 e.key === 'Enter' && applyFilters()
                             }
                             placeholder="Cari nomor SK atau nama program…"
-                            className="min-h-11 w-full rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 py-2.5 pl-9 pr-4 text-sm text-laz-forest placeholder:text-laz-muted/70 focus:border-laz-forest focus:outline-none focus:ring-2 focus:ring-laz-forest/15"
+                            className="min-h-10 w-full rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 py-2 pl-9 pr-3 text-xs text-laz-forest placeholder:text-laz-muted/70 focus:border-laz-forest focus:outline-none focus:ring-2 focus:ring-laz-forest/15 sm:min-h-11 sm:py-2.5 sm:pr-4 sm:text-sm"
                         />
                     </div>
 
-                    <div className="flex items-center gap-2">
-                        <Filter
-                            className="h-4 w-4 text-laz-muted"
-                            aria-hidden="true"
-                        />
-                        <select
-                            aria-label="Filter status SK"
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-2.5">
+                        <CustomSelect
+                            ariaLabel="Filter status SK"
                             value={localStatus}
-                            onChange={(e) => setLocalStatus(e.target.value)}
-                            className="min-h-11 rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 px-3 py-2.5 text-sm text-laz-forest focus:border-laz-forest focus:outline-none focus:ring-2 focus:ring-laz-forest/15"
-                        >
-                            <option value="SEMUA">Semua Status</option>
-                            <option value="DRAFT">Draft</option>
-                            <option value="DISETUJUI">Disetujui</option>
-                            <option value="DISALURKAN">Disalurkan</option>
-                            <option value="DITOLAK">Ditolak</option>
-                        </select>
-                    </div>
+                            onChange={setLocalStatus}
+                            className="w-full sm:w-44"
+                            options={[
+                                { value: 'SEMUA', label: 'Semua Status' },
+                                { value: 'DRAFT', label: 'Draft' },
+                                { value: 'DISETUJUI', label: 'Disetujui' },
+                                { value: 'DISALURKAN', label: 'Disalurkan' },
+                                { value: 'DITOLAK', label: 'Ditolak' },
+                            ]}
+                        />
 
-                    <button
-                        type="button"
-                        onClick={applyFilters}
-                        className="min-h-11 rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream px-4 py-2.5 text-sm font-semibold text-laz-forest transition-colors hover:bg-laz-sage/20"
-                    >
-                        Terapkan
-                    </button>
+                        <button
+                            type="button"
+                            onClick={applyFilters}
+                            className="min-h-10 w-full rounded-[var(--radius-button)] border border-laz-gold/55 bg-laz-gold/20 px-4 py-2 text-xs font-semibold text-laz-forest transition-all hover:bg-laz-forest hover:text-laz-surface hover:border-laz-forest active:scale-[0.98] sm:min-h-11 sm:w-auto sm:py-2.5 sm:text-sm"
+                        >
+                            Terapkan
+                        </button>
+                    </div>
                 </div>
 
                 <div className="overflow-hidden rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface">
-                    <div className="overflow-x-auto">
+                    {/* Mobile Card View */}
+                    <div className="divide-y divide-laz-gold/20 md:hidden">
+                        {penyaluran.data.length === 0 ? (
+                            <p className="px-4 py-10 text-center text-sm text-laz-muted">
+                                Tidak ada dokumen SK penyaluran.
+                            </p>
+                        ) : (
+                            penyaluran.data.map((item) => (
+                                <div
+                                    key={item.id_penyaluran}
+                                    className="space-y-2.5 p-3.5"
+                                >
+                                    <div className="flex items-start justify-between gap-2">
+                                        <div className="min-w-0">
+                                            <p className="truncate font-mono text-xs font-semibold text-laz-forest">
+                                                {item.nomor_sk_salur}
+                                            </p>
+                                            <p className="mt-0.5 text-[11px] text-laz-muted">
+                                                {formatTanggalId(
+                                                    item.tgl_pengajuan,
+                                                )}
+                                            </p>
+                                        </div>
+                                        <StatusSkBadge
+                                            status={item.status_penyaluran}
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <p className="text-sm font-semibold text-laz-forest">
+                                            {item.program?.nama_program ?? '—'}
+                                        </p>
+                                        <p className="mt-0.5 text-xs text-laz-muted">
+                                            {item.jenis_dana?.nama_dana ?? '—'}
+                                        </p>
+                                    </div>
+
+                                    <div className="flex items-center justify-between gap-2 border-t border-laz-gold/15 pt-2">
+                                        <div>
+                                            <p className="text-[11px] text-laz-muted">
+                                                {item.details?.length ?? 0}{' '}
+                                                penerima
+                                            </p>
+                                            <p className="font-mono text-sm font-bold text-laz-forest">
+                                                {formatRupiah(
+                                                    item.total_nominal,
+                                                )}
+                                            </p>
+                                        </div>
+
+                                        <motion.button
+                                            type="button"
+                                            onClick={() =>
+                                                setSelectedSkId(
+                                                    item.id_penyaluran,
+                                                )
+                                            }
+                                            whileTap={{ scale: 0.97 }}
+                                            className="inline-flex min-h-10 items-center gap-1.5 rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/60 px-3 py-1.5 text-xs font-semibold text-laz-forest transition-colors hover:bg-laz-cream"
+                                        >
+                                            <Users
+                                                className="h-3.5 w-3.5"
+                                                aria-hidden="true"
+                                            />
+                                            {item.status_penyaluran === 'DRAFT'
+                                                ? 'Isi Penerima'
+                                                : 'Lihat Rincian'}
+                                        </motion.button>
+                                    </div>
+                                </div>
+                            ))
+                        )}
+                    </div>
+
+                    {/* Desktop Table View */}
+                    <div className="hidden overflow-x-auto md:block">
                         <table className="w-full text-sm">
                             <thead>
                                 <tr className="border-b border-laz-gold/25 bg-laz-cream/60">
@@ -974,7 +1035,7 @@ export default function PenyaluranIndex({
                     </div>
 
                     {penyaluran.last_page > 1 && (
-                        <div className="flex items-center justify-between border-t border-laz-gold/25 px-5 py-4 text-xs text-laz-muted">
+                        <div className="flex flex-col gap-2 border-t border-laz-gold/25 px-4 py-3 text-xs text-laz-muted sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
                             <span>
                                 Halaman {penyaluran.current_page} dari{' '}
                                 {penyaluran.last_page} (total {penyaluran.total}{' '}

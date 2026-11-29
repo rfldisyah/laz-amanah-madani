@@ -5,7 +5,7 @@ import gsap from 'gsap';
 import { ShieldAlert, ShieldCheck } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
-import { formatRupiah, formatTanggalId, KATEGORI_INDUK_LABELS } from '@/lib/formatters';
+import { formatRupiah, formatTanggalId, KATEGORI_BADGE_STYLES, KATEGORI_INDUK_LABELS } from '@/lib/formatters';
 import type {
     KantongSaldoItem,
     KategoriInduk,
@@ -90,41 +90,41 @@ export default function DashboardIndex({
 
     return (
         <DashboardLayout title="Dashboard">
-            <div ref={containerRef} className="space-y-8">
+            <div ref={containerRef} className="space-y-5 sm:space-y-8">
                 {/* Identitas Staf & Antrian Operasional Nyata */}
                 <section
                     aria-labelledby="executive-header"
-                    className="grid grid-cols-1 lg:grid-cols-12 gap-6"
+                    className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6"
                 >
-                    <div className="gsap-dash-card lg:col-span-5 bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-6 flex flex-col justify-between gap-4">
+                    <div className="gsap-dash-card lg:col-span-5 bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-4 sm:p-6 flex flex-col justify-between gap-4">
                         <div>
-                            <p className="text-xs font-semibold uppercase tracking-wider text-laz-sage">
+                            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-laz-sage">
                                 Sesi Operasional Aktif
                             </p>
-                            <h3 id="executive-header" className="mt-1 text-xl font-bold text-laz-forest">
+                            <h3 id="executive-header" className="mt-1 text-lg sm:text-xl font-bold text-laz-forest">
                                 {user?.nama_lengkap}
                             </h3>
-                            <p className="mt-1 text-sm text-laz-muted">
+                            <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-laz-muted">
                                 {user?.jabatan}
                             </p>
                         </div>
 
-                        <div className="pt-4 border-t border-laz-gold/25 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                        <div className="pt-3 sm:pt-4 border-t border-laz-gold/25 grid grid-cols-3 gap-2 sm:gap-3 text-xs">
                             <div>
-                                <p className="text-laz-muted">SK Draft</p>
-                                <p className="mt-0.5 text-lg font-bold font-mono tabular-nums text-laz-warning">
+                                <p className="text-[11px] sm:text-xs text-laz-muted">SK Draft</p>
+                                <p className="mt-0.5 text-base sm:text-lg font-bold font-mono tabular-nums text-laz-warning">
                                     {ringkasanOperasional.sk_draft}
                                 </p>
                             </div>
                             <div>
-                                <p className="text-laz-muted">SK Siap Cair</p>
-                                <p className="mt-0.5 text-lg font-bold font-mono tabular-nums text-laz-sage">
+                                <p className="text-[11px] sm:text-xs text-laz-muted">SK Siap Cair</p>
+                                <p className="mt-0.5 text-base sm:text-lg font-bold font-mono tabular-nums text-laz-sage">
                                     {ringkasanOperasional.sk_disetujui}
                                 </p>
                             </div>
                             <div>
-                                <p className="text-laz-muted">Mustahik Antre</p>
-                                <p className="mt-0.5 text-lg font-bold font-mono tabular-nums text-laz-forest">
+                                <p className="text-[11px] sm:text-xs text-laz-muted">Antre Survei</p>
+                                <p className="mt-0.5 text-base sm:text-lg font-bold font-mono tabular-nums text-laz-forest">
                                     {ringkasanOperasional.mustahik_belum_verifikasi}
                                 </p>
                             </div>
@@ -132,7 +132,7 @@ export default function DashboardIndex({
                     </div>
 
                     {/* Indikator Kuota Hak Amil 12.5% */}
-                    <div className="gsap-dash-card lg:col-span-7 bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-6 flex flex-col justify-between gap-5">
+                    <div className="gsap-dash-card lg:col-span-7 bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5">
                         <div className="flex flex-wrap items-start justify-between gap-3">
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-wider text-laz-muted">
@@ -231,18 +231,20 @@ export default function DashboardIndex({
                             Belum ada data rekapitulasi saldo akad.
                         </div>
                     ) : (
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
                             {rekapDana.map((item) => (
                                 <motion.article
                                     key={item.kategori_induk}
                                     whileHover={{ y: -2 }}
                                     transition={{ duration: 0.18 }}
-                                    className="gsap-dash-card bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-6 space-y-4"
+                                    className="gsap-dash-card bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-4 sm:p-6 space-y-3 sm:space-y-4"
                                 >
                                     <div className="flex items-center justify-between gap-2">
-                                        <h4 className="text-sm font-bold text-laz-forest">
+                                        <span
+                                            className={`px-2.5 py-0.5 rounded-[var(--radius-badge)] border text-xs font-bold ${KATEGORI_BADGE_STYLES[item.kategori_induk]}`}
+                                        >
                                             {KATEGORI_INDUK_LABELS[item.kategori_induk]}
-                                        </h4>
+                                        </span>
                                         <span className="px-2.5 py-0.5 rounded-[var(--radius-badge)] bg-laz-cream border border-laz-gold/40 text-xs font-mono tabular-nums text-laz-muted">
                                             {item.jumlah_kantong_dana} kantong
                                         </span>
@@ -277,12 +279,12 @@ export default function DashboardIndex({
 
                 {/* Rincian Kantong Saldo (saldo_dana) */}
                 <section aria-labelledby="kantong-heading" className="bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 overflow-hidden">
-                    <div className="p-6 border-b border-laz-gold/25 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div className="p-4 sm:p-6 border-b border-laz-gold/25 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                         <div>
                             <h3 id="kantong-heading" className="text-base font-bold text-laz-forest">
                                 Rincian Kantong Saldo Dana
                             </h3>
-                            <p className="mt-1 text-sm text-laz-muted">
+                            <p className="mt-1 text-xs sm:text-sm text-laz-muted">
                                 Daftar seluruh kantong dana aktif beserta akumulasi mutasi masuk dan keluar.
                             </p>
                         </div>
@@ -290,7 +292,7 @@ export default function DashboardIndex({
                         <div
                             role="tablist"
                             aria-label="Filter Kantong Saldo per Akad"
-                            className="inline-flex flex-wrap gap-1.5 p-1 rounded-[var(--radius-card)] bg-laz-cream border border-laz-gold/40"
+                            className="grid grid-cols-2 sm:inline-flex gap-1.5 p-1 rounded-[var(--radius-card)] bg-laz-cream border border-laz-gold/40 w-full sm:w-auto"
                         >
                             {FILTER_OPTIONS.map((opt) => {
                                 const isActive = kategoriFilter === opt.value;
@@ -301,7 +303,7 @@ export default function DashboardIndex({
                                         role="tab"
                                         aria-selected={isActive}
                                         onClick={() => setKategoriFilter(opt.value)}
-                                        className={`relative min-h-11 px-3.5 py-1.5 rounded-[var(--radius-button)] text-xs font-semibold transition-colors ${
+                                        className={`relative min-h-9 sm:min-h-10 px-3 py-1.5 rounded-[var(--radius-button)] text-[11px] sm:text-xs font-semibold transition-colors text-center whitespace-nowrap ${
                                             isActive
                                                 ? 'text-laz-surface'
                                                 : 'text-laz-forest hover:text-laz-sage'
@@ -326,61 +328,111 @@ export default function DashboardIndex({
                             Tidak ada kantong saldo aktif pada kategori akad yang dipilih.
                         </div>
                     ) : (
-                        <div className="overflow-x-auto">
-                            <table className="w-full text-left border-collapse text-sm">
-                                <thead>
-                                    <tr className="bg-laz-cream/70 border-b border-laz-gold/30 text-xs font-semibold uppercase tracking-wider text-laz-muted">
-                                        <th className="py-3.5 px-5">Kode &amp; Nama Kantong</th>
-                                        <th className="py-3.5 px-5">Kategori Akad</th>
-                                        <th className="py-3.5 px-5">Sifat</th>
-                                        <th className="py-3.5 px-5 text-right">Total Masuk</th>
-                                        <th className="py-3.5 px-5 text-right">Total Keluar</th>
-                                        <th className="py-3.5 px-5 text-right">Saldo Aktif</th>
-                                        <th className="py-3.5 px-5 text-right">Diperbarui</th>
-                                    </tr>
-                                </thead>
-                                <tbody className="divide-y divide-laz-gold/20">
-                                    {filteredKantong.map((row) => (
-                                        <motion.tr
-                                            key={row.id_saldo}
-                                            initial={{ opacity: 0 }}
-                                            animate={{ opacity: 1 }}
-                                            transition={{ duration: 0.18 }}
-                                            className="hover:bg-laz-cream/50 transition-colors"
-                                        >
-                                            <td className="py-4 px-5 min-w-[220px]">
-                                                <p className="font-semibold text-laz-forest">
+                        <>
+                            {/* Mobile Card View */}
+                            <div className="md:hidden divide-y divide-laz-gold/20">
+                                {filteredKantong.map((row) => (
+                                    <article key={`mob-${row.id_saldo}`} className="p-4 space-y-3">
+                                        <div className="flex items-start justify-between gap-2.5">
+                                            <div className="min-w-0">
+                                                <p className="text-sm font-semibold text-laz-forest leading-snug">
                                                     {row.nama_dana}
                                                 </p>
-                                                <p className="text-xs font-mono text-laz-muted mt-0.5">
-                                                    {row.kode_dana}
+                                                <p className="text-[11px] font-mono text-laz-muted mt-0.5">
+                                                    {row.kode_dana} &bull; {row.is_terikat ? 'Terikat' : 'Tidak Terikat'}
                                                 </p>
-                                            </td>
-                                            <td className="py-4 px-5 whitespace-nowrap">
-                                                <span className="px-2.5 py-1 rounded-[var(--radius-badge)] bg-laz-cream border border-laz-gold/40 text-xs font-semibold text-laz-forest">
-                                                    {KATEGORI_INDUK_LABELS[row.kategori_induk]}
-                                                </span>
-                                            </td>
-                                            <td className="py-4 px-5 whitespace-nowrap text-xs text-laz-muted">
-                                                {row.is_terikat ? 'Terikat (Muqayyadah)' : 'Tidak Terikat'}
-                                            </td>
-                                            <td className="py-4 px-5 whitespace-nowrap text-right font-mono tabular-nums text-laz-sage font-medium">
-                                                {formatRupiah(row.total_masuk)}
-                                            </td>
-                                            <td className="py-4 px-5 whitespace-nowrap text-right font-mono tabular-nums text-laz-muted">
-                                                {formatRupiah(row.total_keluar)}
-                                            </td>
-                                            <td className="py-4 px-5 whitespace-nowrap text-right font-mono tabular-nums font-bold text-laz-forest">
+                                            </div>
+                                            <span
+                                                className={`px-2 py-0.5 rounded-[var(--radius-badge)] border text-[11px] font-semibold whitespace-nowrap shrink-0 ${KATEGORI_BADGE_STYLES[row.kategori_induk]}`}
+                                            >
+                                                {KATEGORI_INDUK_LABELS[row.kategori_induk]}
+                                            </span>
+                                        </div>
+
+                                        <div className="flex items-baseline justify-between gap-2 pt-1">
+                                            <span className="text-xs text-laz-muted">Saldo Aktif</span>
+                                            <span className="font-mono tabular-nums text-base font-bold text-laz-forest">
                                                 {formatRupiah(row.saldo_aktif)}
-                                            </td>
-                                            <td className="py-4 px-5 whitespace-nowrap text-right text-xs text-laz-muted">
-                                                {formatTanggalId(row.updated_at)}
-                                            </td>
-                                        </motion.tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
+                                            </span>
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-2 pt-2 border-t border-laz-gold/15 text-xs">
+                                            <div>
+                                                <p className="text-[11px] text-laz-muted">Masuk</p>
+                                                <p className="font-mono tabular-nums font-semibold text-laz-sage">
+                                                    {formatRupiah(row.total_masuk)}
+                                                </p>
+                                            </div>
+                                            <div className="text-right">
+                                                <p className="text-[11px] text-laz-muted">Keluar</p>
+                                                <p className="font-mono tabular-nums font-semibold text-laz-forest">
+                                                    {formatRupiah(row.total_keluar)}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </article>
+                                ))}
+                            </div>
+
+                            {/* Desktop Table View */}
+                            <div className="hidden md:block overflow-x-auto">
+                                <table className="w-full text-left border-collapse text-sm">
+                                    <thead>
+                                        <tr className="bg-laz-cream/70 border-b border-laz-gold/30 text-xs font-semibold uppercase tracking-wider text-laz-muted">
+                                            <th className="py-3.5 px-5">Kode &amp; Nama Kantong</th>
+                                            <th className="py-3.5 px-5">Kategori Akad</th>
+                                            <th className="py-3.5 px-5">Sifat</th>
+                                            <th className="py-3.5 px-5 text-right">Total Masuk</th>
+                                            <th className="py-3.5 px-5 text-right">Total Keluar</th>
+                                            <th className="py-3.5 px-5 text-right">Saldo Aktif</th>
+                                            <th className="py-3.5 px-5 text-right">Diperbarui</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-laz-gold/20">
+                                        {filteredKantong.map((row) => (
+                                            <motion.tr
+                                                key={row.id_saldo}
+                                                initial={{ opacity: 0 }}
+                                                animate={{ opacity: 1 }}
+                                                transition={{ duration: 0.18 }}
+                                                className="hover:bg-laz-cream/50 transition-colors"
+                                            >
+                                                <td className="py-4 px-5 min-w-[220px]">
+                                                    <p className="font-semibold text-laz-forest">
+                                                        {row.nama_dana}
+                                                    </p>
+                                                    <p className="text-xs font-mono text-laz-muted mt-0.5">
+                                                        {row.kode_dana}
+                                                    </p>
+                                                </td>
+                                                <td className="py-4 px-5 whitespace-nowrap">
+                                                    <span
+                                                        className={`px-2.5 py-1 rounded-[var(--radius-badge)] border text-xs font-semibold ${KATEGORI_BADGE_STYLES[row.kategori_induk]}`}
+                                                    >
+                                                        {KATEGORI_INDUK_LABELS[row.kategori_induk]}
+                                                    </span>
+                                                </td>
+                                                <td className="py-4 px-5 whitespace-nowrap text-xs text-laz-muted">
+                                                    {row.is_terikat ? 'Terikat (Muqayyadah)' : 'Tidak Terikat'}
+                                                </td>
+                                                <td className="py-4 px-5 whitespace-nowrap text-right font-mono tabular-nums text-laz-sage font-medium">
+                                                    {formatRupiah(row.total_masuk)}
+                                                </td>
+                                                <td className="py-4 px-5 whitespace-nowrap text-right font-mono tabular-nums text-laz-muted">
+                                                    {formatRupiah(row.total_keluar)}
+                                                </td>
+                                                <td className="py-4 px-5 whitespace-nowrap text-right font-mono tabular-nums font-bold text-laz-forest">
+                                                    {formatRupiah(row.saldo_aktif)}
+                                                </td>
+                                                <td className="py-4 px-5 whitespace-nowrap text-right text-xs text-laz-muted">
+                                                    {formatTanggalId(row.updated_at)}
+                                                </td>
+                                            </motion.tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </>
                     )}
                 </section>
             </div>

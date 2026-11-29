@@ -2,6 +2,7 @@ import { Link, router, useForm, usePage } from '@inertiajs/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AlertCircle, CheckCircle2, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { type FormEvent, useEffect, useState } from 'react';
+import CustomSelect from '@/Components/ui/CustomSelect';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import type { Muzaki, Paginator, SharedPageProps, TipeMuzaki } from '@/types/database';
 
@@ -118,13 +119,13 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
                 )}
 
                 {/* Filter & Tambah */}
-                <div className="bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div className="bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
                     <form
                         onSubmit={(e) => {
                             e.preventDefault();
                             applyFilter(search, tipeFilter);
                         }}
-                        className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1"
+                        className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 flex-1"
                     >
                         <div className="relative flex-1 max-w-md">
                             <Search
@@ -137,36 +138,39 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Cari nama, kode, atau NIK/NPWP..."
-                                className="w-full min-h-11 pl-10 pr-3.5 py-2 rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-surface text-sm text-laz-forest focus:border-laz-forest focus:outline-none"
+                                className="w-full min-h-10 sm:min-h-11 pl-10 pr-3.5 py-2 rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-cream/40 focus:bg-laz-surface text-xs sm:text-sm text-laz-forest focus:border-laz-forest focus:outline-none"
                             />
                         </div>
 
-                        <select
-                            aria-label="Filter tipe muzaki"
-                            value={tipeFilter}
-                            onChange={(e) => {
-                                setTipeFilter(e.target.value);
-                                applyFilter(search, e.target.value);
-                            }}
-                            className="min-h-11 px-3.5 py-2 rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-surface text-sm font-medium text-laz-forest focus:border-laz-forest focus:outline-none"
-                        >
-                            <option value="SEMUA">Semua Tipe</option>
-                            <option value="PERORANGAN">Perorangan (NIK)</option>
-                            <option value="LEMBAGA">Lembaga (NPWP)</option>
-                        </select>
+                        <div className="flex items-center gap-2.5">
+                            <CustomSelect
+                                ariaLabel="Filter tipe muzaki"
+                                value={tipeFilter}
+                                onChange={(val) => {
+                                    setTipeFilter(val);
+                                    applyFilter(search, val);
+                                }}
+                                options={[
+                                    { value: 'SEMUA', label: 'Semua Tipe' },
+                                    { value: 'PERORANGAN', label: 'Perorangan (NIK)' },
+                                    { value: 'LEMBAGA', label: 'Lembaga (NPWP)' },
+                                ]}
+                                className="flex-1 sm:w-48"
+                            />
 
-                        <button
-                            type="submit"
-                            className="min-h-11 px-4 py-2 rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-cream hover:bg-laz-gold/25 text-sm font-semibold text-laz-forest transition-colors"
-                        >
-                            Cari
-                        </button>
+                            <button
+                                type="submit"
+                                className="min-h-10 sm:min-h-11 px-4 py-2 rounded-[var(--radius-button)] border border-laz-gold/55 bg-laz-gold/20 text-laz-forest hover:bg-laz-forest hover:text-laz-surface hover:border-laz-forest active:scale-[0.98] text-xs sm:text-sm font-semibold transition-all shrink-0"
+                            >
+                                Cari
+                            </button>
+                        </div>
                     </form>
 
                     <button
                         type="button"
                         onClick={openCreateModal}
-                        className="min-h-11 px-5 py-2.5 rounded-[var(--radius-button)] bg-laz-forest hover:bg-laz-forest-hover text-laz-surface text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                        className="min-h-10 sm:min-h-11 px-4 sm:px-5 py-2 rounded-[var(--radius-button)] bg-laz-forest hover:bg-laz-forest-hover text-laz-surface text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
                     >
                         <Plus className="w-4 h-4" aria-hidden="true" />
                         <span>Tambah Muzaki</span>
@@ -180,72 +184,130 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
                             Tidak ada data muzaki yang sesuai dengan pencarian Anda.
                         </div>
                     ) : (
-                        <div className="overflow-x-auto">
-                            <table className="w-full text-left border-collapse text-sm">
-                                <thead>
-                                    <tr className="bg-laz-cream/70 border-b border-laz-gold/30 text-xs font-semibold uppercase tracking-wider text-laz-muted">
-                                        <th className="py-3.5 px-5">Kode &amp; Nama Muzaki</th>
-                                        <th className="py-3.5 px-5">Tipe</th>
-                                        <th className="py-3.5 px-5">NIK / NPWP</th>
-                                        <th className="py-3.5 px-5">Kontak &amp; Alamat</th>
-                                        <th className="py-3.5 px-5 text-right">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody className="divide-y divide-laz-gold/20">
-                                    {muzaki.data.map((item) => (
-                                        <tr
-                                            key={item.id_muzaki}
-                                            className="hover:bg-laz-cream/50 transition-colors"
-                                        >
-                                            <td className="py-4 px-5">
-                                                <p className="font-semibold text-laz-forest">
+                        <>
+                            {/* Mobile Card View */}
+                            <div className="md:hidden divide-y divide-laz-gold/20">
+                                {muzaki.data.map((item) => (
+                                    <article key={`mob-${item.id_muzaki}`} className="p-4 space-y-2.5">
+                                        <div className="flex items-start justify-between gap-2.5">
+                                            <div className="min-w-0">
+                                                <p className="text-sm font-semibold text-laz-forest leading-snug">
                                                     {item.nama_muzaki}
                                                 </p>
-                                                <p className="text-xs font-mono text-laz-muted mt-0.5">
+                                                <p className="text-[11px] font-mono text-laz-muted mt-0.5">
                                                     {item.kode_muzaki}
                                                 </p>
-                                            </td>
-                                            <td className="py-4 px-5 whitespace-nowrap">
-                                                <span className="px-2.5 py-1 rounded-[var(--radius-badge)] bg-laz-cream border border-laz-gold/40 text-xs font-semibold text-laz-forest">
-                                                    {item.tipe_muzaki}
-                                                </span>
-                                            </td>
-                                            <td className="py-4 px-5 whitespace-nowrap font-mono tabular-nums text-xs text-laz-forest">
+                                            </div>
+                                            <span className="px-2 py-0.5 rounded-[var(--radius-badge)] bg-laz-cream border border-laz-gold/40 text-[10px] font-semibold text-laz-forest shrink-0">
+                                                {item.tipe_muzaki}
+                                            </span>
+                                        </div>
+
+                                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-laz-muted pt-1">
+                                            <span className="font-mono text-laz-forest">
                                                 {item.nik_npwp ?? '-'}
-                                            </td>
-                                            <td className="py-4 px-5 max-w-xs">
-                                                <p className="text-xs font-mono text-laz-forest">
-                                                    {item.no_hp ?? '-'}
-                                                </p>
-                                                <p className="text-xs text-laz-muted truncate mt-0.5">
-                                                    {item.alamat ?? '-'}
-                                                </p>
-                                            </td>
-                                            <td className="py-4 px-5 whitespace-nowrap text-right">
-                                                <div className="inline-flex items-center gap-2">
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => openEditModal(item)}
-                                                        aria-label={`Edit ${item.nama_muzaki}`}
-                                                        className="min-h-11 min-w-11 px-3 inline-flex items-center justify-center rounded-[var(--radius-button)] border border-laz-gold/40 hover:bg-laz-cream text-laz-forest"
-                                                    >
-                                                        <Pencil className="w-4 h-4" aria-hidden="true" />
-                                                    </button>
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => handleDelete(item)}
-                                                        aria-label={`Hapus ${item.nama_muzaki}`}
-                                                        className="min-h-11 min-w-11 px-3 inline-flex items-center justify-center rounded-[var(--radius-button)] border border-laz-danger/35 hover:bg-laz-danger/10 text-laz-danger"
-                                                    >
-                                                        <Trash2 className="w-4 h-4" aria-hidden="true" />
-                                                    </button>
-                                                </div>
-                                            </td>
+                                            </span>
+                                            <span className="font-mono">
+                                                {item.no_hp ?? '-'}
+                                            </span>
+                                        </div>
+
+                                        {item.alamat && (
+                                            <p className="text-xs text-laz-muted line-clamp-1">
+                                                {item.alamat}
+                                            </p>
+                                        )}
+
+                                        <div className="flex items-center justify-end gap-2 pt-2 border-t border-laz-gold/15">
+                                            <button
+                                                type="button"
+                                                onClick={() => openEditModal(item)}
+                                                className="min-h-9 px-3 inline-flex items-center gap-1.5 rounded-[var(--radius-button)] border border-laz-gold/40 hover:bg-laz-cream text-xs font-semibold text-laz-forest"
+                                            >
+                                                <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
+                                                <span>Ubah</span>
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => handleDelete(item)}
+                                                className="min-h-9 px-3 inline-flex items-center gap-1.5 rounded-[var(--radius-button)] border border-laz-danger/35 hover:bg-laz-danger/10 text-xs font-semibold text-laz-danger"
+                                            >
+                                                <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                                                <span>Hapus</span>
+                                            </button>
+                                        </div>
+                                    </article>
+                                ))}
+                            </div>
+
+                            {/* Desktop Table View */}
+                            <div className="hidden md:block overflow-x-auto">
+                                <table className="w-full text-left border-collapse text-sm">
+                                    <thead>
+                                        <tr className="bg-laz-cream/70 border-b border-laz-gold/30 text-xs font-semibold uppercase tracking-wider text-laz-muted">
+                                            <th className="py-3.5 px-5">Kode &amp; Nama Muzaki</th>
+                                            <th className="py-3.5 px-5">Tipe</th>
+                                            <th className="py-3.5 px-5">NIK / NPWP</th>
+                                            <th className="py-3.5 px-5">Kontak &amp; Alamat</th>
+                                            <th className="py-3.5 px-5 text-right">Aksi</th>
                                         </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
+                                    </thead>
+                                    <tbody className="divide-y divide-laz-gold/20">
+                                        {muzaki.data.map((item) => (
+                                            <tr
+                                                key={item.id_muzaki}
+                                                className="hover:bg-laz-cream/50 transition-colors"
+                                            >
+                                                <td className="py-4 px-5">
+                                                    <p className="font-semibold text-laz-forest">
+                                                        {item.nama_muzaki}
+                                                    </p>
+                                                    <p className="text-xs font-mono text-laz-muted mt-0.5">
+                                                        {item.kode_muzaki}
+                                                    </p>
+                                                </td>
+                                                <td className="py-4 px-5 whitespace-nowrap">
+                                                    <span className="px-2.5 py-1 rounded-[var(--radius-badge)] bg-laz-cream border border-laz-gold/40 text-xs font-semibold text-laz-forest">
+                                                        {item.tipe_muzaki}
+                                                    </span>
+                                                </td>
+                                                <td className="py-4 px-5 whitespace-nowrap font-mono tabular-nums text-xs text-laz-forest">
+                                                    {item.nik_npwp ?? '-'}
+                                                </td>
+                                                <td className="py-4 px-5 max-w-xs">
+                                                    <p className="text-xs font-mono text-laz-forest">
+                                                        {item.no_hp ?? '-'}
+                                                    </p>
+                                                    <p className="text-xs text-laz-muted truncate mt-0.5">
+                                                        {item.alamat ?? '-'}
+                                                    </p>
+                                                </td>
+                                                <td className="py-4 px-5 whitespace-nowrap text-right">
+                                                    <div className="inline-flex items-center gap-2">
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => openEditModal(item)}
+                                                            aria-label={`Edit ${item.nama_muzaki}`}
+                                                            className="min-h-11 min-w-11 px-3 inline-flex items-center justify-center rounded-[var(--radius-button)] border border-laz-gold/40 hover:bg-laz-cream text-laz-forest"
+                                                        >
+                                                            <Pencil className="w-4 h-4" aria-hidden="true" />
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => handleDelete(item)}
+                                                            aria-label={`Hapus ${item.nama_muzaki}`}
+                                                            className="min-h-11 min-w-11 px-3 inline-flex items-center justify-center rounded-[var(--radius-button)] border border-laz-danger/35 hover:bg-laz-danger/10 text-laz-danger"
+                                                        >
+                                                            <Trash2 className="w-4 h-4" aria-hidden="true" />
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </>
                     )}
 
                     {muzaki.last_page > 1 && (
@@ -298,36 +360,36 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.97, y: 8 }}
                             transition={{ duration: 0.2 }}
-                            className="relative z-10 w-full max-w-lg bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/40 p-6 shadow-xl space-y-5"
+                            className="relative z-10 w-full max-w-lg max-h-[90vh] overflow-y-auto bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/40 p-4 sm:p-6 shadow-xl space-y-4 sm:space-y-5"
                         >
                             <div className="flex items-center justify-between pb-3 border-b border-laz-gold/25">
-                                <h3 id="muzaki-modal-title" className="text-lg font-bold text-laz-forest">
+                                <h3 id="muzaki-modal-title" className="text-base sm:text-lg font-bold text-laz-forest">
                                     {editingItem ? 'Edit Data Muzaki' : 'Tambah Muzaki Baru'}
                                 </h3>
                                 <button
                                     type="button"
                                     onClick={() => setModalOpen(false)}
                                     aria-label="Tutup modal muzaki"
-                                    className="min-h-11 min-w-11 flex items-center justify-center rounded-[var(--radius-button)] text-laz-forest hover:bg-laz-cream"
+                                    className="min-h-10 min-w-10 sm:min-h-11 sm:min-w-11 flex items-center justify-center rounded-[var(--radius-button)] text-laz-forest hover:bg-laz-cream"
                                 >
                                     <X className="w-5 h-5" aria-hidden="true" />
                                 </button>
                             </div>
 
-                            <form onSubmit={handleSubmit} className="space-y-4">
+                            <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
                                 <div>
-                                    <label htmlFor="tipe_muzaki" className="block text-sm font-medium text-laz-forest mb-1">
+                                    <label className="block text-xs sm:text-sm font-medium text-laz-forest mb-1">
                                         Tipe Muzaki
                                     </label>
-                                    <select
-                                        id="tipe_muzaki"
+                                    <CustomSelect
+                                        ariaLabel="Tipe Muzaki"
                                         value={data.tipe_muzaki}
-                                        onChange={(e) => setData('tipe_muzaki', e.target.value as TipeMuzaki)}
-                                        className="w-full min-h-11 px-3.5 py-2 rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-surface text-sm text-laz-forest focus:border-laz-forest focus:outline-none"
-                                    >
-                                        <option value="PERORANGAN">Perorangan (NIK 16 Digit)</option>
-                                        <option value="LEMBAGA">Lembaga / Perusahaan (NPWP)</option>
-                                    </select>
+                                        onChange={(val) => setData('tipe_muzaki', val as TipeMuzaki)}
+                                        options={[
+                                            { value: 'PERORANGAN', label: 'Perorangan (NIK 16 Digit)' },
+                                            { value: 'LEMBAGA', label: 'Lembaga / Perusahaan (NPWP)' },
+                                        ]}
+                                    />
                                 </div>
 
                                 <div>

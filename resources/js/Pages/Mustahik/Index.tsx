@@ -5,12 +5,12 @@ import {
     AlertCircle,
     CheckCircle,
     ClipboardCheck,
-    Filter,
     Search,
     UserPlus,
     X,
 } from 'lucide-react';
 
+import CustomSelect from '@/Components/ui/CustomSelect';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { formatTanggalId } from '@/lib/formatters';
 import type {
@@ -52,7 +52,7 @@ const STATUS_CONFIG: Record<
     },
     LAYAK: {
         label: 'Layak',
-        className: 'bg-laz-sage/20 text-laz-forest border border-laz-sage/40',
+        className: 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/40',
     },
     TIDAK_LAYAK: {
         label: 'Tidak Layak',
@@ -121,7 +121,7 @@ function Modal({
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.97, y: 8 }}
                         transition={{ duration: 0.2 }}
-                        className="relative z-10 w-full max-w-lg rounded-[var(--radius-card)] border border-laz-gold/40 bg-laz-surface shadow-xl"
+                        className="relative z-10 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[var(--radius-card)] border border-laz-gold/40 bg-laz-surface shadow-xl"
                     >
                         <div className="flex items-center justify-between border-b border-laz-gold/25 px-6 py-4">
                             <h2
@@ -236,25 +236,22 @@ function ModalDaftarMustahik({
                 </div>
 
                 <div>
-                    <label
-                        htmlFor="id_asnaf"
-                        className="mb-1.5 block text-sm font-semibold text-laz-forest"
-                    >
+                    <label className="mb-1.5 block text-xs sm:text-sm font-semibold text-laz-forest">
                         Golongan Asnaf (sementara)
                     </label>
-                    <select
-                        id="id_asnaf"
+                    <CustomSelect
+                        ariaLabel="Golongan Asnaf (sementara)"
                         value={data.id_asnaf}
-                        onChange={(e) => setData('id_asnaf', e.target.value)}
-                        className="min-h-11 w-full rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 px-4 py-2.5 text-sm text-laz-forest focus:border-laz-forest focus:outline-none focus:ring-2 focus:ring-laz-forest/15"
-                    >
-                        <option value="">-- Pilih Golongan --</option>
-                        {asnafList.map((a) => (
-                            <option key={a.id_asnaf} value={a.id_asnaf}>
-                                {a.kode_asnaf} — {a.nama_asnaf}
-                            </option>
-                        ))}
-                    </select>
+                        onChange={(val) => setData('id_asnaf', val)}
+                        placeholder="-- Pilih Golongan --"
+                        options={[
+                            { value: '', label: '-- Pilih Golongan --' },
+                            ...asnafList.map((a) => ({
+                                value: String(a.id_asnaf),
+                                label: `${a.kode_asnaf} — ${a.nama_asnaf}`,
+                            })),
+                        ]}
+                    />
                     {errors.id_asnaf && (
                         <p className="mt-1 text-xs text-laz-danger">
                             {errors.id_asnaf}
@@ -389,27 +386,22 @@ function ModalSurvei({
 
             <form onSubmit={submit} className="space-y-4">
                 <div>
-                    <label
-                        htmlFor="id_asnaf_rekom"
-                        className="mb-1.5 block text-sm font-semibold text-laz-forest"
-                    >
+                    <label className="mb-1.5 block text-xs sm:text-sm font-semibold text-laz-forest">
                         Rekomendasi Golongan Asnaf
                     </label>
-                    <select
-                        id="id_asnaf_rekom"
+                    <CustomSelect
+                        ariaLabel="Rekomendasi Golongan Asnaf"
                         value={data.id_asnaf_rekom}
-                        onChange={(e) =>
-                            setData('id_asnaf_rekom', e.target.value)
-                        }
-                        className="min-h-11 w-full rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 px-4 py-2.5 text-sm text-laz-forest focus:border-laz-forest focus:outline-none focus:ring-2 focus:ring-laz-forest/15"
-                    >
-                        <option value="">-- Pilih Golongan --</option>
-                        {asnafList.map((a) => (
-                            <option key={a.id_asnaf} value={a.id_asnaf}>
-                                {a.kode_asnaf} — {a.nama_asnaf}
-                            </option>
-                        ))}
-                    </select>
+                        onChange={(val) => setData('id_asnaf_rekom', val)}
+                        placeholder="-- Pilih Golongan --"
+                        options={[
+                            { value: '', label: '-- Pilih Golongan --' },
+                            ...asnafList.map((a) => ({
+                                value: String(a.id_asnaf),
+                                label: `${a.kode_asnaf} — ${a.nama_asnaf}`,
+                            })),
+                        ]}
+                    />
                     {errors.id_asnaf_rekom && (
                         <p className="mt-1 text-xs text-laz-danger">
                             {errors.id_asnaf_rekom}
@@ -660,8 +652,8 @@ export default function MustahikIndex({
                     )}
                 </AnimatePresence>
 
-                <div className="flex flex-wrap items-end gap-3 rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-4">
-                    <div className="relative min-w-52 flex-1">
+                <div className="flex flex-col lg:flex-row lg:items-end gap-3 rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-4">
+                    <div className="relative flex-1">
                         <Search
                             className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-laz-muted"
                             aria-hidden="true"
@@ -674,58 +666,98 @@ export default function MustahikIndex({
                                 e.key === 'Enter' && applyFilters()
                             }
                             placeholder="Cari nama, NIK, kecamatan…"
-                            className="min-h-11 w-full rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 py-2.5 pl-9 pr-4 text-sm text-laz-forest placeholder:text-laz-muted/70 focus:border-laz-forest focus:outline-none focus:ring-2 focus:ring-laz-forest/15"
+                            className="min-h-10 sm:min-h-11 w-full rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 py-2 pl-9 pr-4 text-xs sm:text-sm text-laz-forest placeholder:text-laz-muted/70 focus:border-laz-forest focus:outline-none focus:ring-2 focus:ring-laz-forest/15"
                         />
                     </div>
 
-                    <div className="flex items-center gap-2">
-                        <Filter
-                            className="h-4 w-4 text-laz-muted"
-                            aria-hidden="true"
-                        />
-                        <select
-                            aria-label="Filter status kelayakan"
+                    <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
+                        <CustomSelect
+                            ariaLabel="Filter status kelayakan"
                             value={localStatus}
-                            onChange={(e) => setLocalStatus(e.target.value)}
-                            className="min-h-11 rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 px-3 py-2.5 text-sm text-laz-forest focus:border-laz-forest focus:outline-none focus:ring-2 focus:ring-laz-forest/15"
-                        >
-                            <option value="SEMUA">Semua Status</option>
-                            <option value="BELUM_VERIFIKASI">
-                                Belum Verifikasi
-                            </option>
-                            <option value="LAYAK">Layak</option>
-                            <option value="TIDAK_LAYAK">Tidak Layak</option>
-                            <option value="KEDALUWARSA">Kedaluwarsa</option>
-                        </select>
-                    </div>
+                            onChange={setLocalStatus}
+                            options={[
+                                { value: 'SEMUA', label: 'Semua Status' },
+                                { value: 'BELUM_VERIFIKASI', label: 'Belum Verifikasi' },
+                                { value: 'LAYAK', label: 'Layak' },
+                                { value: 'TIDAK_LAYAK', label: 'Tidak Layak' },
+                                { value: 'KEDALUWARSA', label: 'Kedaluwarsa' },
+                            ]}
+                            className="sm:w-44"
+                        />
 
-                    <div>
-                        <select
-                            aria-label="Filter golongan asnaf"
+                        <CustomSelect
+                            ariaLabel="Filter golongan asnaf"
                             value={localAsnaf}
-                            onChange={(e) => setLocalAsnaf(e.target.value)}
-                            className="min-h-11 rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 px-3 py-2.5 text-sm text-laz-forest focus:border-laz-forest focus:outline-none focus:ring-2 focus:ring-laz-forest/15"
-                        >
-                            <option value="">Semua Asnaf</option>
-                            {asnafList.map((a) => (
-                                <option key={a.id_asnaf} value={a.id_asnaf}>
-                                    {a.kode_asnaf} — {a.nama_asnaf}
-                                </option>
-                            ))}
-                        </select>
-                    </div>
+                            onChange={setLocalAsnaf}
+                            options={[
+                                { value: '', label: 'Semua Asnaf' },
+                                ...asnafList.map((a) => ({
+                                    value: String(a.id_asnaf),
+                                    label: `${a.kode_asnaf} — ${a.nama_asnaf}`,
+                                })),
+                            ]}
+                            className="sm:w-48"
+                        />
 
-                    <button
-                        type="button"
-                        onClick={applyFilters}
-                        className="min-h-11 rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream px-4 py-2.5 text-sm font-semibold text-laz-forest transition-colors hover:bg-laz-sage/20"
-                    >
-                        Terapkan
-                    </button>
+                        <button
+                            type="button"
+                            onClick={applyFilters}
+                            className="col-span-2 sm:col-span-1 min-h-10 sm:min-h-11 rounded-[var(--radius-button)] border border-laz-gold/55 bg-laz-gold/20 px-4 py-2 text-xs sm:text-sm font-semibold text-laz-forest transition-all hover:bg-laz-forest hover:text-laz-surface hover:border-laz-forest active:scale-[0.98]"
+                        >
+                            Terapkan
+                        </button>
+                    </div>
                 </div>
 
                 <div className="overflow-hidden rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface">
-                    <div className="overflow-x-auto">
+                    {/* Mobile Card View */}
+                    <div className="md:hidden divide-y divide-laz-gold/20">
+                        {mustahik.data.length === 0 ? (
+                            <p className="px-4 py-8 text-center text-xs text-laz-muted">
+                                Tidak ada data mustahik sesuai filter.
+                            </p>
+                        ) : (
+                            mustahik.data.map((m) => (
+                                <article key={`mob-${m.id_mustahik}`} className="p-4 space-y-2.5">
+                                    <div className="flex items-start justify-between gap-2.5">
+                                        <div className="min-w-0">
+                                            <p className="text-sm font-semibold text-laz-forest leading-snug">
+                                                {m.nama_lengkap}
+                                            </p>
+                                            <p className="font-mono text-[11px] text-laz-muted mt-0.5">
+                                                {m.nik}
+                                            </p>
+                                        </div>
+                                        <StatusBadge status={m.status_kelayakan} />
+                                    </div>
+
+                                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-laz-muted">
+                                        <span>
+                                            {m.asnaf ? `${m.asnaf.kode_asnaf} — ${m.asnaf.nama_asnaf}` : '—'}
+                                        </span>
+                                        <span>Kec. {m.alamat_kecamatan}</span>
+                                    </div>
+
+                                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-laz-gold/15">
+                                        <span className="text-[11px] text-laz-muted">
+                                            {m.tgl_kedaluwarsa ? `s/d ${formatTanggalId(m.tgl_kedaluwarsa)}` : 'Belum disurvei'}
+                                        </span>
+                                        <button
+                                            type="button"
+                                            onClick={() => setModalSurvei(m)}
+                                            className="inline-flex min-h-9 items-center gap-1.5 rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 px-3 py-1.5 text-xs font-semibold text-laz-forest hover:bg-laz-cream"
+                                        >
+                                            <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                                            <span>Survei</span>
+                                        </button>
+                                    </div>
+                                </article>
+                            ))
+                        )}
+                    </div>
+
+                    {/* Desktop Table View */}
+                    <div className="hidden md:block overflow-x-auto">
                         <table className="w-full text-sm">
                             <thead>
                                 <tr className="border-b border-laz-gold/25 bg-laz-cream/60">

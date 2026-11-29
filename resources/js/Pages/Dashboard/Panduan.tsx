@@ -182,18 +182,18 @@ export default function Panduan() {
         <DashboardLayout title="Panduan">
             <Head title="Panduan" />
 
-            <div className="space-y-6">
-                <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="space-y-4 sm:space-y-6">
+                <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
                     <div>
-                        <h1 className="text-2xl font-bold text-laz-forest">
+                        <h1 className="text-xl sm:text-2xl font-bold text-laz-forest">
                             Panduan Operasional &amp; Tata Cara Sistem
                         </h1>
-                        <p className="mt-1 text-sm text-laz-muted">
+                        <p className="mt-1 text-xs sm:text-sm text-laz-muted">
                             Alur kerja standar dan aturan otomatis sistem LAZ Amanah Madani Kota Pekanbaru untuk setiap peran staf.
                         </p>
                     </div>
-                    <span className="inline-flex items-center gap-2 rounded-full border border-laz-gold/45 bg-laz-surface px-4 py-2 text-xs font-semibold text-laz-forest">
-                        <BookOpenCheck className="h-4 w-4 text-laz-sage" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-2 rounded-full border border-laz-gold/45 bg-laz-surface px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold text-laz-forest">
+                        <BookOpenCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-laz-sage" aria-hidden="true" />
                         SOP Operasional Internal
                     </span>
                 </div>
@@ -202,7 +202,7 @@ export default function Panduan() {
                 <div
                     role="tablist"
                     aria-label="Panduan berdasarkan peran"
-                    className="flex flex-wrap gap-2 rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-2"
+                    className="grid grid-cols-2 gap-1.5 sm:gap-2 lg:grid-cols-4 rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-1.5 sm:p-2"
                 >
                     {ROLE_GUIDES.map((guide) => {
                         const Icon = roleIcons[guide.role];
@@ -214,41 +214,41 @@ export default function Panduan() {
                                 role="tab"
                                 aria-selected={isActive}
                                 onClick={() => setSelectedRole(guide.role)}
-                                className={`inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] px-4 py-2 text-sm font-semibold transition-colors ${
+                                className={`inline-flex min-h-10 sm:min-h-11 items-center gap-1.5 sm:gap-2 rounded-[var(--radius-button)] px-2.5 sm:px-4 py-2 text-left text-xs sm:text-sm font-semibold transition-colors ${
                                     isActive
                                         ? 'bg-laz-forest text-laz-surface'
                                         : 'text-laz-muted hover:bg-laz-cream hover:text-laz-forest'
                                 }`}
                             >
-                                <Icon className="h-4 w-4" aria-hidden="true" />
-                                <span>{guide.label}</span>
+                                <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" aria-hidden="true" />
+                                <span className="leading-tight">{guide.label}</span>
                             </button>
                         );
                     })}
                 </div>
 
                 {/* Active Role Guide */}
-                <section className="rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-6 space-y-6">
-                    <div className="border-b border-laz-gold/25 pb-4">
-                        <h2 className="text-lg font-bold text-laz-forest">
+                <section className="rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-4 sm:p-6 space-y-4 sm:space-y-6">
+                    <div className="border-b border-laz-gold/25 pb-3 sm:pb-4">
+                        <h2 className="text-base sm:text-lg font-bold text-laz-forest">
                             Alur Kerja: {activeGuide.label}
                         </h2>
-                        <p className="mt-1 text-sm text-laz-muted">
+                        <p className="mt-1 text-xs sm:text-sm text-laz-muted">
                             {activeGuide.ringkasan}
                         </p>
                     </div>
 
-                    <div className="grid gap-4 md:grid-cols-3">
+                    <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
                         {activeGuide.langkah.map((step) => (
                             <div
                                 key={step.judul}
-                                className="rounded-[var(--radius-button)] border border-laz-gold/35 bg-laz-cream/55 p-5 flex flex-col justify-between gap-4"
+                                className="rounded-[var(--radius-button)] border border-laz-gold/35 bg-laz-cream/55 p-4 sm:p-5 flex flex-col justify-between gap-3 sm:gap-4"
                             >
                                 <div>
                                     <h3 className="text-sm font-bold text-laz-forest">
                                         {step.judul}
                                     </h3>
-                                    <p className="mt-2 text-sm leading-relaxed text-laz-muted">
+                                    <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm leading-relaxed text-laz-muted">
                                         {step.deskripsi}
                                     </p>
                                 </div>
@@ -256,7 +256,7 @@ export default function Panduan() {
                                 {step.href && step.cta && (
                                     <Link
                                         href={step.href}
-                                        className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-surface hover:bg-laz-cream px-4 py-2 text-xs font-semibold text-laz-forest transition-colors"
+                                        className="inline-flex min-h-10 sm:min-h-11 items-center justify-center rounded-[var(--radius-button)] border border-laz-gold/55 bg-laz-gold/20 hover:bg-laz-forest hover:text-laz-surface hover:border-laz-forest px-4 py-2 text-xs font-semibold text-laz-forest transition-all"
                                     >
                                         {step.cta}
                                     </Link>

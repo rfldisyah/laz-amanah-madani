@@ -7,12 +7,12 @@ import {
     CheckCircle,
     CheckSquare,
     Eye,
-    Filter,
     Search,
     ShieldAlert,
     X,
 } from 'lucide-react';
 
+import CustomSelect from '@/Components/ui/CustomSelect';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { formatRupiah, formatTanggalId } from '@/lib/formatters';
 import type {
@@ -72,15 +72,15 @@ const STATUS_SK_CONFIG: Record<
 > = {
     DRAFT: {
         label: 'Draft',
-        className: 'bg-laz-warning/15 text-laz-warning border border-laz-warning/35',
+        className: 'bg-laz-cream text-laz-muted border border-laz-gold/50',
     },
     DISETUJUI: {
         label: 'Disetujui',
-        className: 'bg-laz-gold/25 text-laz-forest border border-laz-gold/50',
+        className: 'bg-amber-500/15 text-amber-800 border border-amber-500/40',
     },
     DISALURKAN: {
         label: 'Disalurkan',
-        className: 'bg-laz-sage/20 text-laz-forest border border-laz-sage/40',
+        className: 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/40',
     },
     DITOLAK: {
         label: 'Ditolak',
@@ -248,8 +248,8 @@ export default function PenyaluranApproval({
                 </AnimatePresence>
 
                 {/* Filters */}
-                <div className="flex flex-wrap items-end gap-3 rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-4">
-                    <div className="relative min-w-52 flex-1">
+                <div className="flex flex-col gap-2.5 rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-3 sm:p-4">
+                    <div className="relative min-w-0 flex-1 sm:min-w-52">
                         <Search
                             className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-laz-muted"
                             aria-hidden="true"
@@ -262,41 +262,175 @@ export default function PenyaluranApproval({
                                 e.key === 'Enter' && applyFilters()
                             }
                             placeholder="Cari nomor SK atau program…"
-                            className="min-h-11 w-full rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 py-2.5 pl-9 pr-4 text-sm text-laz-forest placeholder:text-laz-muted/70 focus:border-laz-forest focus:outline-none focus:ring-2 focus:ring-laz-forest/15"
+                            className="min-h-10 w-full rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 py-2 pl-9 pr-3 text-xs text-laz-forest placeholder:text-laz-muted/70 focus:border-laz-forest focus:outline-none focus:ring-2 focus:ring-laz-forest/15 sm:min-h-11 sm:py-2.5 sm:pr-4 sm:text-sm"
                         />
                     </div>
 
-                    <div className="flex items-center gap-2">
-                        <Filter
-                            className="h-4 w-4 text-laz-muted"
-                            aria-hidden="true"
-                        />
-                        <select
-                            aria-label="Filter status SK"
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-2.5">
+                        <CustomSelect
+                            ariaLabel="Filter status SK"
                             value={localStatus}
-                            onChange={(e) => setLocalStatus(e.target.value)}
-                            className="min-h-11 rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 px-3 py-2.5 text-sm text-laz-forest focus:border-laz-forest focus:outline-none focus:ring-2 focus:ring-laz-forest/15"
-                        >
-                            <option value="SEMUA">Semua Status</option>
-                            <option value="DRAFT">Draft</option>
-                            <option value="DISETUJUI">Disetujui</option>
-                            <option value="DISALURKAN">Disalurkan</option>
-                            <option value="DITOLAK">Ditolak</option>
-                        </select>
-                    </div>
+                            onChange={setLocalStatus}
+                            className="w-full sm:w-44"
+                            options={[
+                                { value: 'SEMUA', label: 'Semua Status' },
+                                { value: 'DRAFT', label: 'Draft' },
+                                { value: 'DISETUJUI', label: 'Disetujui' },
+                                { value: 'DISALURKAN', label: 'Disalurkan' },
+                                { value: 'DITOLAK', label: 'Ditolak' },
+                            ]}
+                        />
 
-                    <button
-                        type="button"
-                        onClick={applyFilters}
-                        className="min-h-11 rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream px-4 py-2.5 text-sm font-semibold text-laz-forest transition-colors hover:bg-laz-sage/20"
-                    >
-                        Terapkan
-                    </button>
+                        <button
+                            type="button"
+                            onClick={applyFilters}
+                            className="min-h-10 w-full rounded-[var(--radius-button)] border border-laz-gold/55 bg-laz-gold/20 px-4 py-2 text-xs font-semibold text-laz-forest transition-all hover:bg-laz-forest hover:text-laz-surface hover:border-laz-forest active:scale-[0.98] sm:min-h-11 sm:w-auto sm:py-2.5 sm:text-sm"
+                        >
+                            Terapkan
+                        </button>
+                    </div>
                 </div>
 
                 {/* Table */}
                 <div className="overflow-hidden rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface">
-                    <div className="overflow-x-auto">
+                    {/* Mobile Card View */}
+                    <div className="divide-y divide-laz-gold/20 md:hidden">
+                        {penyaluran.data.length === 0 ? (
+                            <p className="px-4 py-10 text-center text-sm text-laz-muted">
+                                Tidak ada dokumen SK ditemukan.
+                            </p>
+                        ) : (
+                            penyaluran.data.map((item) => {
+                                const saldoKantong =
+                                    saldoMap[item.id_jenis_dana] ?? '0';
+                                const isSelfSubmitted =
+                                    currentUser?.id_pengguna ===
+                                    item.id_pengaju;
+
+                                return (
+                                    <div
+                                        key={item.id_penyaluran}
+                                        className="space-y-2.5 p-3.5"
+                                    >
+                                        <div className="flex items-start justify-between gap-2">
+                                            <div className="min-w-0">
+                                                <p className="truncate font-mono text-xs font-semibold text-laz-forest">
+                                                    {item.nomor_sk_salur}
+                                                </p>
+                                                <p className="mt-0.5 text-[11px] text-laz-muted">
+                                                    Pengaju:{' '}
+                                                    {item.pengaju
+                                                        ?.nama_lengkap ?? '—'}{' '}
+                                                    •{' '}
+                                                    {formatTanggalId(
+                                                        item.tgl_pengajuan,
+                                                    )}
+                                                </p>
+                                            </div>
+                                            <StatusSkBadge
+                                                status={item.status_penyaluran}
+                                            />
+                                        </div>
+
+                                        <div>
+                                            <p className="text-sm font-semibold text-laz-forest">
+                                                {item.program?.nama_program ??
+                                                    '—'}
+                                            </p>
+                                            <p className="mt-0.5 text-xs text-laz-muted">
+                                                {item.jenis_dana?.nama_dana ??
+                                                    '—'}{' '}
+                                                • Saldo:{' '}
+                                                <span className="font-mono font-semibold text-laz-forest">
+                                                    {formatRupiah(saldoKantong)}
+                                                </span>
+                                            </p>
+                                        </div>
+
+                                        <div className="flex items-baseline justify-between border-t border-laz-gold/15 pt-2">
+                                            <span className="text-xs text-laz-muted">
+                                                {item.details?.length ?? 0}{' '}
+                                                penerima
+                                            </span>
+                                            <span className="font-mono text-sm font-bold text-laz-forest">
+                                                {formatRupiah(
+                                                    item.total_nominal,
+                                                )}
+                                            </span>
+                                        </div>
+
+                                        <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    setInspectSkId(
+                                                        item.id_penyaluran,
+                                                    )
+                                                }
+                                                className="inline-flex min-h-10 items-center gap-1.5 rounded-[var(--radius-button)] border border-laz-gold/45 px-3 py-1.5 text-xs font-semibold text-laz-forest transition-colors hover:bg-laz-cream"
+                                            >
+                                                <Eye
+                                                    className="h-3.5 w-3.5"
+                                                    aria-hidden="true"
+                                                />
+                                                Rincian
+                                            </button>
+
+                                            {item.status_penyaluran ===
+                                                'DRAFT' && (
+                                                <motion.button
+                                                    type="button"
+                                                    whileTap={{ scale: 0.97 }}
+                                                    onClick={() =>
+                                                        setConfirmAction({
+                                                            type: 'approve',
+                                                            sk: item,
+                                                        })
+                                                    }
+                                                    title={
+                                                        isSelfSubmitted
+                                                            ? 'Pengaju tidak boleh menyetujui SK sendiri (guardrail SP)'
+                                                            : 'Sahkan SK'
+                                                    }
+                                                    className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-[var(--radius-button)] bg-laz-forest px-3 py-1.5 text-xs font-semibold text-laz-surface transition-colors hover:bg-laz-forest-hover"
+                                                >
+                                                    <CheckSquare
+                                                        className="h-3.5 w-3.5"
+                                                        aria-hidden="true"
+                                                    />
+                                                    Setujui SK
+                                                </motion.button>
+                                            )}
+
+                                            {item.status_penyaluran ===
+                                                'DISETUJUI' && (
+                                                <motion.button
+                                                    type="button"
+                                                    whileTap={{ scale: 0.97 }}
+                                                    onClick={() =>
+                                                        setConfirmAction({
+                                                            type: 'cairkan',
+                                                            sk: item,
+                                                        })
+                                                    }
+                                                    className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-[var(--radius-button)] bg-laz-sage px-3 py-1.5 text-xs font-semibold text-laz-surface transition-opacity hover:opacity-90"
+                                                >
+                                                    <Banknote
+                                                        className="h-3.5 w-3.5"
+                                                        aria-hidden="true"
+                                                    />
+                                                    Cairkan Dana
+                                                </motion.button>
+                                            )}
+                                        </div>
+                                    </div>
+                                );
+                            })
+                        )}
+                    </div>
+
+                    {/* Desktop Table View */}
+                    <div className="hidden overflow-x-auto md:block">
                         <table className="w-full text-sm">
                             <thead>
                                 <tr className="border-b border-laz-gold/25 bg-laz-cream/60">
@@ -401,8 +535,8 @@ export default function PenyaluranApproval({
                                                         </p>
                                                     )}
                                                 </td>
-                                                <td className="px-4 py-3">
-                                                    <div className="flex flex-wrap items-center gap-2">
+                                                <td className="px-4 py-3 whitespace-nowrap">
+                                                    <div className="flex items-center gap-2">
                                                         <button
                                                             type="button"
                                                             onClick={() =>
@@ -410,10 +544,10 @@ export default function PenyaluranApproval({
                                                                     item.id_penyaluran,
                                                                 )
                                                             }
-                                                            className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-button)] border border-laz-gold/45 px-3 py-2 text-xs font-semibold text-laz-forest transition-colors hover:bg-laz-cream"
+                                                            className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-button)] border border-laz-gold/55 bg-laz-gold/20 px-3 py-1.5 text-xs font-semibold text-laz-forest transition-all hover:border-laz-forest hover:bg-laz-forest hover:text-laz-surface"
                                                         >
                                                             <Eye
-                                                                className="h-4 w-4"
+                                                                className="h-3.5 w-3.5"
                                                                 aria-hidden="true"
                                                             />
                                                             Rincian
@@ -439,10 +573,10 @@ export default function PenyaluranApproval({
                                                                         ? 'Pengaju tidak boleh menyetujui SK sendiri (guardrail SP)'
                                                                         : 'Sahkan SK'
                                                                 }
-                                                                className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-button)] bg-laz-forest px-3.5 py-2 text-xs font-semibold text-laz-surface transition-colors hover:bg-laz-forest-hover"
+                                                                className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-button)] bg-laz-forest px-3 py-1.5 text-xs font-semibold text-laz-surface transition-colors hover:bg-laz-forest-hover"
                                                             >
                                                                 <CheckSquare
-                                                                    className="h-4 w-4"
+                                                                    className="h-3.5 w-3.5"
                                                                     aria-hidden="true"
                                                                 />
                                                                 Setujui SK
@@ -464,10 +598,10 @@ export default function PenyaluranApproval({
                                                                         },
                                                                     )
                                                                 }
-                                                                className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-button)] bg-laz-sage px-3.5 py-2 text-xs font-semibold text-laz-surface transition-opacity hover:opacity-90"
+                                                                className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-button)] bg-laz-sage px-3 py-1.5 text-xs font-semibold text-laz-surface transition-opacity hover:opacity-90"
                                                             >
                                                                 <Banknote
-                                                                    className="h-4 w-4"
+                                                                    className="h-3.5 w-3.5"
                                                                     aria-hidden="true"
                                                                 />
                                                                 Cairkan Dana
@@ -484,7 +618,7 @@ export default function PenyaluranApproval({
                     </div>
 
                     {penyaluran.last_page > 1 && (
-                        <div className="flex items-center justify-between border-t border-laz-gold/25 px-5 py-4 text-xs text-laz-muted">
+                        <div className="flex flex-col gap-2 border-t border-laz-gold/25 px-4 py-3 text-xs text-laz-muted sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
                             <span>
                                 Halaman {penyaluran.current_page} dari{' '}
                                 {penyaluran.last_page} (total {penyaluran.total}{' '}

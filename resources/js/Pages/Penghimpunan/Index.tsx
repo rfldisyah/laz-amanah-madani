@@ -1,6 +1,7 @@
 import { Link, useForm, usePage } from '@inertiajs/react';
 import { AlertCircle, CheckCircle2, Info } from 'lucide-react';
 import { type FormEvent, useMemo } from 'react';
+import CustomSelect from '@/Components/ui/CustomSelect';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { formatRupiah, formatTanggalId, KATEGORI_INDUK_LABELS } from '@/lib/formatters';
 import type {
@@ -36,6 +37,13 @@ const METODE_OPTIONS: { value: MetodeBayar; label: string }[] = [
     { value: 'QRIS', label: 'QRIS Lembaga' },
     { value: 'POTONG_GAJI', label: 'Potong Gaji Mitra' },
 ];
+
+const METODE_BADGE_STYLES: Record<MetodeBayar, string> = {
+    TRANSFER_BANK: 'bg-sky-500/15 text-sky-800 border-sky-500/35',
+    TUNAI: 'bg-amber-500/15 text-amber-800 border-amber-500/35',
+    QRIS: 'bg-emerald-500/15 text-emerald-800 border-emerald-500/35',
+    POTONG_GAJI: 'bg-violet-500/15 text-violet-800 border-violet-500/35',
+};
 
 function getLocalDatetimeDefault(): string {
     const now = new Date();
@@ -140,7 +148,7 @@ export default function PenghimpunanIndex({
                         </div>
                         <Link
                             href="/muzaki"
-                            className="min-h-11 px-4 py-2 rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-cream hover:bg-laz-gold/25 text-xs font-semibold text-laz-forest inline-flex items-center"
+                            className="min-h-10 sm:min-h-11 px-4 py-2 rounded-[var(--radius-button)] border border-laz-gold/55 bg-laz-gold/20 text-laz-forest hover:bg-laz-forest hover:text-laz-surface hover:border-laz-forest active:scale-[0.98] text-xs sm:text-sm font-semibold inline-flex items-center transition-all"
                         >
                             Kelola Data Muzaki
                         </Link>
@@ -179,93 +187,91 @@ export default function PenghimpunanIndex({
                         </div>
 
                         <div>
-                            <label htmlFor="id_muzaki" className="block text-sm font-medium text-laz-forest mb-1.5">
+                            <label className="block text-xs sm:text-sm font-medium text-laz-forest mb-1.5">
                                 Muzaki (Donatur)
                             </label>
-                            <select
-                                id="id_muzaki"
-                                required
+                            <CustomSelect
+                                ariaLabel="Muzaki (Donatur)"
                                 value={data.id_muzaki}
-                                onChange={(e) => setData('id_muzaki', e.target.value)}
-                                className="w-full min-h-11 px-3.5 py-2 rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-surface text-sm text-laz-forest focus:border-laz-forest focus:outline-none"
-                            >
-                                <option value="">Pilih muzaki...</option>
-                                {muzakiOptions.map((m) => (
-                                    <option key={m.id_muzaki} value={m.id_muzaki}>
-                                        {m.kode_muzaki} - {m.nama_muzaki} ({m.tipe_muzaki})
-                                    </option>
-                                ))}
-                            </select>
+                                onChange={(val) => setData('id_muzaki', val)}
+                                placeholder="Pilih muzaki..."
+                                options={[
+                                    { value: '', label: 'Pilih muzaki...' },
+                                    ...muzakiOptions.map((m) => ({
+                                        value: String(m.id_muzaki),
+                                        label: `${m.kode_muzaki} - ${m.nama_muzaki} (${m.tipe_muzaki})`,
+                                    })),
+                                ]}
+                            />
                             {errors.id_muzaki && (
                                 <p className="mt-1 text-xs text-laz-danger">{errors.id_muzaki}</p>
                             )}
                         </div>
 
                         <div>
-                            <label htmlFor="metode_bayar" className="block text-sm font-medium text-laz-forest mb-1.5">
+                            <label className="block text-xs sm:text-sm font-medium text-laz-forest mb-1.5">
                                 Metode Pembayaran
                             </label>
-                            <select
-                                id="metode_bayar"
-                                required
+                            <CustomSelect
+                                ariaLabel="Metode Pembayaran"
                                 value={data.metode_bayar}
-                                onChange={(e) => setData('metode_bayar', e.target.value as MetodeBayar)}
-                                className="w-full min-h-11 px-3.5 py-2 rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-surface text-sm text-laz-forest focus:border-laz-forest focus:outline-none"
-                            >
-                                {METODE_OPTIONS.map((opt) => (
-                                    <option key={opt.value} value={opt.value}>
-                                        {opt.label}
-                                    </option>
-                                ))}
-                            </select>
+                                onChange={(val) => setData('metode_bayar', val as MetodeBayar)}
+                                options={METODE_OPTIONS.map((opt) => ({
+                                    value: opt.value,
+                                    label: opt.label,
+                                }))}
+                            />
                         </div>
 
                         <div>
-                            <label htmlFor="id_jenis_dana" className="block text-sm font-medium text-laz-forest mb-1.5">
+                            <label className="block text-xs sm:text-sm font-medium text-laz-forest mb-1.5">
                                 Jenis Dana &amp; Akad Syariah
                             </label>
-                            <select
-                                id="id_jenis_dana"
-                                required
+                            <CustomSelect
+                                ariaLabel="Jenis Dana dan Akad Syariah"
                                 value={data.id_jenis_dana}
-                                onChange={(e) => handleJenisDanaChange(e.target.value)}
-                                className="w-full min-h-11 px-3.5 py-2 rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-surface text-sm text-laz-forest focus:border-laz-forest focus:outline-none"
-                            >
-                                <option value="">Pilih jenis dana ZIS...</option>
-                                {jenisDanaList.map((j) => (
-                                    <option key={j.id_jenis_dana} value={j.id_jenis_dana}>
-                                        [{KATEGORI_INDUK_LABELS[j.kategori_induk as KategoriInduk]}] {j.nama_dana}
-                                    </option>
-                                ))}
-                            </select>
+                                onChange={(val) => handleJenisDanaChange(val)}
+                                placeholder="Pilih jenis dana ZIS..."
+                                options={[
+                                    { value: '', label: 'Pilih jenis dana ZIS...' },
+                                    ...jenisDanaList.map((j) => ({
+                                        value: String(j.id_jenis_dana),
+                                        label: `[${KATEGORI_INDUK_LABELS[j.kategori_induk as KategoriInduk]}] ${j.nama_dana}`,
+                                    })),
+                                ]}
+                            />
                             {errors.id_jenis_dana && (
                                 <p className="mt-1 text-xs text-laz-danger">{errors.id_jenis_dana}</p>
                             )}
                         </div>
 
                         <div>
-                            <label htmlFor="id_rekening" className="block text-sm font-medium text-laz-forest mb-1.5">
+                            <label className="block text-xs sm:text-sm font-medium text-laz-forest mb-1.5">
                                 Rekening Tujuan (Otomatis Sesuai Akad)
                             </label>
-                            <select
-                                id="id_rekening"
-                                required
+                            <CustomSelect
+                                ariaLabel="Rekening Tujuan"
                                 disabled={!selectedJenisDana}
                                 value={data.id_rekening}
-                                onChange={(e) => setData('id_rekening', e.target.value)}
-                                className="w-full min-h-11 px-3.5 py-2 rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-surface text-sm text-laz-forest disabled:bg-laz-cream/60 focus:border-laz-forest focus:outline-none"
-                            >
-                                <option value="">
-                                    {selectedJenisDana
+                                onChange={(val) => setData('id_rekening', val)}
+                                placeholder={
+                                    selectedJenisDana
                                         ? 'Pilih rekening sesuai akad...'
-                                        : 'Pilih jenis dana terlebih dahulu'}
-                                </option>
-                                {filteredRekening.map((r) => (
-                                    <option key={r.id_rekening} value={r.id_rekening}>
-                                        {r.nama_bank} - {r.nomor_rekening}
-                                    </option>
-                                ))}
-                            </select>
+                                        : 'Pilih jenis dana terlebih dahulu'
+                                }
+                                options={[
+                                    {
+                                        value: '',
+                                        label: selectedJenisDana
+                                            ? 'Pilih rekening sesuai akad...'
+                                            : 'Pilih jenis dana terlebih dahulu',
+                                    },
+                                    ...filteredRekening.map((r) => ({
+                                        value: String(r.id_rekening),
+                                        label: `${r.nama_bank} - ${r.nomor_rekening}`,
+                                    })),
+                                ]}
+                            />
                             {selectedJenisDana && (
                                 <p className="mt-1.5 text-xs text-laz-muted flex items-center gap-1.5">
                                     <Info className="w-3.5 h-3.5 text-laz-sage shrink-0" aria-hidden="true" />
@@ -316,11 +322,11 @@ export default function PenghimpunanIndex({
                     aria-labelledby="riwayat-penghimpunan-heading"
                     className="bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 overflow-hidden"
                 >
-                    <div className="p-6 border-b border-laz-gold/25">
+                    <div className="p-4 sm:p-6 border-b border-laz-gold/25">
                         <h3 id="riwayat-penghimpunan-heading" className="text-base font-bold text-laz-forest">
                             Riwayat Transaksi Penghimpunan Terbaru
                         </h3>
-                        <p className="mt-1 text-sm text-laz-muted">
+                        <p className="mt-1 text-xs sm:text-sm text-laz-muted">
                             Diurutkan dari kuitansi terbaru (paginasi 15 baris per halaman).
                         </p>
                     </div>
@@ -330,60 +336,106 @@ export default function PenghimpunanIndex({
                             Belum ada transaksi penghimpunan tercatat.
                         </div>
                     ) : (
-                        <div className="overflow-x-auto">
-                            <table className="w-full text-left border-collapse text-sm">
-                                <thead>
-                                    <tr className="bg-laz-cream/70 border-b border-laz-gold/30 text-xs font-semibold uppercase tracking-wider text-laz-muted">
-                                        <th className="py-3.5 px-5">Kuitansi &amp; Tanggal</th>
-                                        <th className="py-3.5 px-5">Muzaki</th>
-                                        <th className="py-3.5 px-5">Jenis Dana &amp; Rekening</th>
-                                        <th className="py-3.5 px-5">Metode</th>
-                                        <th className="py-3.5 px-5 text-right">Nominal</th>
-                                    </tr>
-                                </thead>
-                                <tbody className="divide-y divide-laz-gold/20">
-                                    {riwayat.data.map((row) => (
-                                        <tr
-                                            key={row.id_penghimpunan}
-                                            className="hover:bg-laz-cream/50 transition-colors"
-                                        >
-                                            <td className="py-4 px-5 whitespace-nowrap">
-                                                <p className="font-mono font-semibold text-laz-forest">
+                        <>
+                            {/* Mobile Card View */}
+                            <div className="md:hidden divide-y divide-laz-gold/20">
+                                {riwayat.data.map((row) => (
+                                    <article key={`mob-${row.id_penghimpunan}`} className="p-4 space-y-2.5">
+                                        <div className="flex items-start justify-between gap-2.5">
+                                            <div className="min-w-0">
+                                                <p className="font-mono text-xs font-bold text-laz-forest">
                                                     {row.nomor_kuitansi}
                                                 </p>
-                                                <p className="text-xs text-laz-muted mt-0.5">
-                                                    {formatTanggalId(row.tgl_setor)}
-                                                </p>
-                                            </td>
-                                            <td className="py-4 px-5">
-                                                <p className="font-semibold text-laz-forest">
+                                                <p className="text-sm font-semibold text-laz-forest mt-0.5 leading-snug">
                                                     {row.muzaki?.nama_muzaki ?? '-'}
                                                 </p>
-                                                <p className="text-xs font-mono text-laz-muted mt-0.5">
-                                                    {row.muzaki?.kode_muzaki ?? ''}
-                                                </p>
-                                            </td>
-                                            <td className="py-4 px-5">
-                                                <p className="font-medium text-laz-forest">
-                                                    {row.jenis_dana?.nama_dana ?? '-'}
-                                                </p>
-                                                <p className="text-xs text-laz-muted mt-0.5">
-                                                    {row.rekening?.nama_bank ?? '-'} ({row.rekening?.nomor_rekening ?? '-'})
-                                                </p>
-                                            </td>
-                                            <td className="py-4 px-5 whitespace-nowrap">
-                                                <span className="px-2.5 py-1 rounded-[var(--radius-badge)] bg-laz-cream border border-laz-gold/40 text-xs font-semibold text-laz-forest">
-                                                    {row.metode_bayar}
-                                                </span>
-                                            </td>
-                                            <td className="py-4 px-5 whitespace-nowrap text-right font-mono tabular-nums font-bold text-laz-sage">
+                                            </div>
+                                            <span
+                                                className={`px-2 py-0.5 rounded-[var(--radius-badge)] border text-[10px] font-semibold shrink-0 ${METODE_BADGE_STYLES[row.metode_bayar]}`}
+                                            >
+                                                {row.metode_bayar}
+                                            </span>
+                                        </div>
+
+                                        <div className="text-xs text-laz-muted">
+                                            <p className="font-medium text-laz-forest">
+                                                {row.jenis_dana?.nama_dana ?? '-'}
+                                            </p>
+                                            <p className="mt-0.5">
+                                                {row.rekening?.nama_bank ?? '-'} ({row.rekening?.nomor_rekening ?? '-'})
+                                            </p>
+                                        </div>
+
+                                        <div className="flex items-center justify-between gap-2 pt-2 border-t border-laz-gold/15">
+                                            <span className="text-[11px] text-laz-muted">
+                                                {formatTanggalId(row.tgl_setor)}
+                                            </span>
+                                            <span className="font-mono tabular-nums text-sm font-bold text-laz-sage">
                                                 {formatRupiah(row.nominal)}
-                                            </td>
+                                            </span>
+                                        </div>
+                                    </article>
+                                ))}
+                            </div>
+
+                            {/* Desktop Table View */}
+                            <div className="hidden md:block overflow-x-auto">
+                                <table className="w-full text-left border-collapse text-sm">
+                                    <thead>
+                                        <tr className="bg-laz-cream/70 border-b border-laz-gold/30 text-xs font-semibold uppercase tracking-wider text-laz-muted">
+                                            <th className="py-3.5 px-5">Kuitansi &amp; Tanggal</th>
+                                            <th className="py-3.5 px-5">Muzaki</th>
+                                            <th className="py-3.5 px-5">Jenis Dana &amp; Rekening</th>
+                                            <th className="py-3.5 px-5">Metode</th>
+                                            <th className="py-3.5 px-5 text-right">Nominal</th>
                                         </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
+                                    </thead>
+                                    <tbody className="divide-y divide-laz-gold/20">
+                                        {riwayat.data.map((row) => (
+                                            <tr
+                                                key={row.id_penghimpunan}
+                                                className="hover:bg-laz-cream/50 transition-colors"
+                                            >
+                                                <td className="py-4 px-5 whitespace-nowrap">
+                                                    <p className="font-mono font-semibold text-laz-forest">
+                                                        {row.nomor_kuitansi}
+                                                    </p>
+                                                    <p className="text-xs text-laz-muted mt-0.5">
+                                                        {formatTanggalId(row.tgl_setor)}
+                                                    </p>
+                                                </td>
+                                                <td className="py-4 px-5">
+                                                    <p className="font-semibold text-laz-forest">
+                                                        {row.muzaki?.nama_muzaki ?? '-'}
+                                                    </p>
+                                                    <p className="text-xs font-mono text-laz-muted mt-0.5">
+                                                        {row.muzaki?.kode_muzaki ?? ''}
+                                                    </p>
+                                                </td>
+                                                <td className="py-4 px-5">
+                                                    <p className="font-medium text-laz-forest">
+                                                        {row.jenis_dana?.nama_dana ?? '-'}
+                                                    </p>
+                                                    <p className="text-xs text-laz-muted mt-0.5">
+                                                        {row.rekening?.nama_bank ?? '-'} ({row.rekening?.nomor_rekening ?? '-'})
+                                                    </p>
+                                                </td>
+                                                <td className="py-4 px-5 whitespace-nowrap">
+                                                    <span
+                                                        className={`px-2.5 py-1 rounded-[var(--radius-badge)] border text-xs font-semibold ${METODE_BADGE_STYLES[row.metode_bayar]}`}
+                                                    >
+                                                        {row.metode_bayar}
+                                                    </span>
+                                                </td>
+                                                <td className="py-4 px-5 whitespace-nowrap text-right font-mono tabular-nums font-bold text-laz-sage">
+                                                    {formatRupiah(row.nominal)}
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </>
                     )}
 
                     {riwayat.last_page > 1 && (
