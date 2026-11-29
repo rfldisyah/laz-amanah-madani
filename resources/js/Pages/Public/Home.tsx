@@ -235,27 +235,27 @@ export default function Home({
         <PublicLayout title="Portal Publik">
             <div ref={containerRef}>
                 {/* Hero Section */}
-                <section className="py-16 sm:py-24 border-b border-laz-gold/30">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                        <div className="lg:col-span-7 space-y-6">
+                <section className="py-10 sm:py-16 lg:py-24 border-b border-laz-gold/30">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                        <div className="lg:col-span-7 space-y-5 sm:space-y-6">
                             <h1 className="gsap-hero-item text-3xl sm:text-5xl font-bold tracking-tight text-laz-forest leading-[1.15]">
                                 Amanah Pengelolaan Zakat, Infak, dan Wakaf Kota Pekanbaru.
                             </h1>
-                            <p className="gsap-hero-item text-base sm:text-lg text-laz-muted max-w-2xl leading-relaxed">
+                            <p className="gsap-hero-item text-sm sm:text-lg text-laz-muted max-w-2xl leading-relaxed">
                                 Setiap rupiah terhimpun dicatat pada rekening terpisah sesuai akad syariah, diawasi batas maksimal hak Amil 12,5%, dan disalurkan kepada 8 golongan Asnaf yang terverifikasi.
                             </p>
 
-                            <div className="gsap-hero-item flex flex-wrap items-center gap-4 pt-2">
+                            <div className="gsap-hero-item flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
                                 <button
                                     type="button"
                                     onClick={() => setSalurkanModalOpen(true)}
-                                    className="min-h-11 px-6 py-3 rounded-[var(--radius-button)] bg-laz-forest hover:bg-laz-forest-hover text-laz-surface font-semibold text-sm transition-colors"
+                                    className="w-full sm:w-auto min-h-11 px-6 py-3 rounded-[var(--radius-button)] bg-laz-forest hover:bg-laz-forest-hover text-laz-surface font-semibold text-sm transition-colors text-center"
                                 >
                                     Salurkan Zakat &amp; Infak
                                 </button>
                                 <a
                                     href="#transparansi"
-                                    className="min-h-11 px-6 py-3 rounded-[var(--radius-button)] bg-laz-surface hover:bg-laz-cream border border-laz-gold/60 text-laz-forest font-semibold text-sm inline-flex items-center gap-2 transition-colors"
+                                    className="w-full sm:w-auto min-h-11 px-6 py-3 rounded-[var(--radius-button)] bg-laz-surface hover:bg-laz-cream border border-laz-gold/60 text-laz-forest font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
                                 >
                                     <span>Cek Laporan Transparansi</span>
                                     <ArrowDown className="w-4 h-4" aria-hidden="true" />
@@ -295,7 +295,7 @@ export default function Home({
                 </section>
 
                 {/* Rekapitulasi per Akad */}
-                <section className="py-20 bg-laz-surface border-b border-laz-gold/30">
+                <section className="py-14 sm:py-20 bg-laz-surface border-b border-laz-gold/30">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
                         <div className="max-w-2xl">
                             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-laz-forest">
@@ -349,8 +349,8 @@ export default function Home({
                 </section>
 
                 {/* Etalase Program Penyaluran Aktif */}
-                <section id="program" className="scroll-mt-20 py-24 bg-laz-surface border-b border-laz-gold/30">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <section id="program" className="scroll-mt-20 py-14 sm:py-20 lg:py-24 bg-laz-surface border-b border-laz-gold/30">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
                         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                             <div className="max-w-2xl">
                                 <p className="text-xs font-semibold uppercase tracking-widest text-laz-sage">
@@ -364,24 +364,24 @@ export default function Home({
                                 </p>
                             </div>
 
-                            <div className="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
-                                <div className="rounded-[var(--radius-button)] border border-laz-gold/35 bg-laz-cream/60 px-4 py-3 text-center">
-                                    <p className="font-mono text-lg sm:text-xl font-bold text-laz-forest">
+                            <div className="grid grid-cols-3 gap-2 sm:gap-4 w-full lg:w-auto shrink-0">
+                                <div className="rounded-[var(--radius-button)] border border-laz-gold/35 bg-laz-cream/60 px-2.5 py-2.5 sm:px-4 sm:py-3 text-center">
+                                    <p className="font-mono text-base sm:text-xl font-bold text-laz-forest">
                                         {impactStats.totalPenerima}
                                     </p>
-                                    <p className="text-[11px] font-medium text-laz-muted">Penerima</p>
+                                    <p className="text-[10px] sm:text-[11px] font-medium text-laz-muted">Penerima</p>
                                 </div>
-                                <div className="rounded-[var(--radius-button)] border border-laz-gold/35 bg-laz-cream/60 px-4 py-3 text-center">
-                                    <p className="font-mono text-lg sm:text-xl font-bold text-laz-forest">
+                                <div className="rounded-[var(--radius-button)] border border-laz-gold/35 bg-laz-cream/60 px-2.5 py-2.5 sm:px-4 sm:py-3 text-center">
+                                    <p className="font-mono text-base sm:text-xl font-bold text-laz-forest">
                                         {impactStats.totalProgram}
                                     </p>
-                                    <p className="text-[11px] font-medium text-laz-muted">Program Aktif</p>
+                                    <p className="text-[10px] sm:text-[11px] font-medium text-laz-muted">Program Aktif</p>
                                 </div>
-                                <div className="rounded-[var(--radius-button)] border border-laz-gold/35 bg-laz-cream/60 px-4 py-3 text-center">
-                                    <p className="font-mono text-lg sm:text-xl font-bold text-laz-forest">
+                                <div className="rounded-[var(--radius-button)] border border-laz-gold/35 bg-laz-cream/60 px-2.5 py-2.5 sm:px-4 sm:py-3 text-center">
+                                    <p className="font-mono text-base sm:text-xl font-bold text-laz-forest">
                                         {impactStats.totalKantong}
                                     </p>
-                                    <p className="text-[11px] font-medium text-laz-muted">Kantong Dana</p>
+                                    <p className="text-[10px] sm:text-[11px] font-medium text-laz-muted">Kantong Dana</p>
                                 </div>
                             </div>
                         </div>
@@ -405,7 +405,7 @@ export default function Home({
                 </section>
 
                 {/* Direktori Rekening Resmi */}
-                <section id="rekening" className="scroll-mt-20 py-24 border-b border-laz-gold/30">
+                <section id="rekening" className="scroll-mt-20 py-14 sm:py-20 lg:py-24 border-b border-laz-gold/30">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
                         <div className="max-w-2xl">
                             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-laz-forest">
@@ -421,7 +421,7 @@ export default function Home({
                 </section>
 
                 {/* Kalkulator Zakat */}
-                <section id="kalkulator" className="scroll-mt-20 py-24 bg-laz-surface border-b border-laz-gold/30">
+                <section id="kalkulator" className="scroll-mt-20 py-14 sm:py-20 lg:py-24 bg-laz-surface border-b border-laz-gold/30">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
                         <div className="max-w-2xl">
                             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-laz-forest">
@@ -437,8 +437,8 @@ export default function Home({
                 </section>
 
                 {/* Panduan & Tata Cara Donatur */}
-                <section id="panduan" className="scroll-mt-20 py-24 bg-laz-cream border-b border-laz-gold/30">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <section id="panduan" className="scroll-mt-20 py-14 sm:py-20 lg:py-24 bg-laz-cream border-b border-laz-gold/30">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
                         <div className="max-w-2xl">
                             <p className="text-xs font-semibold uppercase tracking-widest text-laz-sage">
                                 Panduan Muzaki &amp; Donatur
@@ -543,8 +543,8 @@ export default function Home({
                 </section>
 
                 {/* Transparansi Publik: 8 Asnaf & Tabel Tersamar */}
-                <section id="transparansi" className="scroll-mt-20 py-24">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <section id="transparansi" className="scroll-mt-20 py-14 sm:py-20 lg:py-24">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
                         <div className="max-w-2xl">
                             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-laz-forest">
                                 Portal Transparansi Penyaluran Publik
@@ -567,7 +567,7 @@ export default function Home({
                         role="dialog"
                         aria-modal="true"
                         aria-labelledby="modal-salurkan-title"
-                        className="fixed inset-0 z-50 flex items-center justify-center p-4"
+                        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4"
                     >
                         <motion.div
                             initial={{ opacity: 0 }}
@@ -583,7 +583,7 @@ export default function Home({
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.97, y: 8 }}
                             transition={{ duration: 0.2 }}
-                            className="relative z-10 w-full max-w-2xl max-h-[85vh] overflow-y-auto overscroll-contain bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/40 p-6 sm:p-8 shadow-xl space-y-6"
+                            className="relative z-10 w-full max-w-2xl max-h-[90vh] sm:max-h-[85vh] overflow-y-auto overscroll-contain bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/40 p-5 sm:p-8 shadow-xl space-y-5 sm:space-y-6"
                         >
                             <div className="flex items-start justify-between gap-4 pb-4 border-b border-laz-gold/25">
                                 <div>
@@ -624,7 +624,7 @@ export default function Home({
                         role="dialog"
                         aria-modal="true"
                         aria-labelledby="modal-program-title"
-                        className="fixed inset-0 z-50 flex items-center justify-center p-4"
+                        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4"
                     >
                         <motion.div
                             initial={{ opacity: 0 }}
@@ -640,7 +640,7 @@ export default function Home({
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.97, y: 8 }}
                             transition={{ duration: 0.2 }}
-                            className="relative z-10 w-full max-w-5xl max-h-[85vh] overflow-y-auto overscroll-contain bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/40 p-6 sm:p-8 shadow-xl space-y-6"
+                            className="relative z-10 w-full max-w-5xl max-h-[90vh] sm:max-h-[85vh] overflow-y-auto overscroll-contain bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/40 p-5 sm:p-8 shadow-xl space-y-5 sm:space-y-6"
                         >
                             <div className="flex items-start justify-between gap-4 pb-4 border-b border-laz-gold/25">
                                 <div>

@@ -89,7 +89,7 @@ export default function RekeningDirectory({ rekeningResmi }: RekeningDirectoryPr
             <div
                 role="tablist"
                 aria-label="Kategori Akad Rekening"
-                className="inline-flex flex-wrap gap-2 p-1.5 rounded-[var(--radius-card)] bg-laz-cream border border-laz-gold/40"
+                className="flex sm:inline-flex flex-wrap gap-1.5 sm:gap-2 p-1.5 rounded-[var(--radius-card)] bg-laz-cream border border-laz-gold/40 w-full sm:w-auto"
             >
                 {KATEGORI_ORDER.map((kat) => {
                     const isActive = activeKategori === kat;
@@ -100,7 +100,7 @@ export default function RekeningDirectory({ rekeningResmi }: RekeningDirectoryPr
                             role="tab"
                             aria-selected={isActive}
                             onClick={() => setActiveKategori(kat)}
-                            className={`relative min-h-11 px-4 py-2 rounded-[var(--radius-button)] text-sm font-semibold transition-colors ${
+                            className={`relative flex-1 sm:flex-none min-h-11 px-3 sm:px-4 py-2 rounded-[var(--radius-button)] text-xs sm:text-sm font-semibold transition-colors text-center ${
                                 isActive
                                     ? 'text-laz-surface'
                                     : 'text-laz-forest hover:text-laz-sage'
@@ -134,7 +134,7 @@ export default function RekeningDirectory({ rekeningResmi }: RekeningDirectoryPr
                         return (
                             <article
                                 key={rek.id_rekening}
-                                className="bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-6 flex flex-col justify-between gap-5"
+                                className="bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5"
                             >
                                 <div className="space-y-3">
                                     <div className="flex items-center justify-between gap-3">
@@ -158,9 +158,9 @@ export default function RekeningDirectory({ rekeningResmi }: RekeningDirectoryPr
                                 </div>
 
                                 <div className="pt-4 border-t border-laz-gold/25 flex flex-wrap items-center justify-between gap-3">
-                                    <div>
+                                    <div className="min-w-0">
                                         <p className="text-xs text-laz-muted">Nomor Rekening / Kanal</p>
-                                        <p className="mt-0.5 text-xl font-bold font-mono tabular-nums tracking-tight text-laz-forest">
+                                        <p className="mt-0.5 text-lg sm:text-xl font-bold font-mono tabular-nums tracking-tight text-laz-forest break-all">
                                             {rek.nomor_rekening}
                                         </p>
                                     </div>
@@ -202,7 +202,7 @@ export default function RekeningDirectory({ rekeningResmi }: RekeningDirectoryPr
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 12, scale: 0.96 }}
                         transition={{ duration: 0.2 }}
-                        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] inline-flex items-center gap-2.5 rounded-full bg-laz-forest text-laz-surface border border-laz-gold/45 px-5 py-2.5 text-sm font-medium shadow-lg whitespace-nowrap"
+                        className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-[60] max-w-[calc(100vw-2rem)] inline-flex items-center gap-2 rounded-full bg-laz-forest text-laz-surface border border-laz-gold/45 px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium shadow-lg"
                     >
                         <Check className="w-4 h-4 text-laz-gold shrink-0" aria-hidden="true" />
                         <span>

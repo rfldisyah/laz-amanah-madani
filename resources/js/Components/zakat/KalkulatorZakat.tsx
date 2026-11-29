@@ -54,13 +54,13 @@ export default function KalkulatorZakat({ onOpenSalurkan }: KalkulatorZakatProps
     }, [jenis, hargaEmasPerGram, penghasilanBulanan, bonusBulanan, totalHarta, utangJatuhTempo]);
 
     return (
-        <div className="bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-7 space-y-6">
-                <div className="flex flex-wrap gap-2">
+        <div className="bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+            <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2">
                     <button
                         type="button"
                         onClick={() => setJenis('PENGHASILAN')}
-                        className={`min-h-11 px-4 py-2 rounded-[var(--radius-button)] text-sm font-semibold border transition-colors ${
+                        className={`w-full sm:w-auto min-h-11 px-4 py-2 rounded-[var(--radius-button)] text-xs sm:text-sm font-semibold border transition-colors ${
                             jenis === 'PENGHASILAN'
                                 ? 'bg-laz-forest border-laz-forest text-laz-surface'
                                 : 'bg-laz-cream border-laz-gold/40 text-laz-forest hover:bg-laz-gold/20'
@@ -71,7 +71,7 @@ export default function KalkulatorZakat({ onOpenSalurkan }: KalkulatorZakatProps
                     <button
                         type="button"
                         onClick={() => setJenis('MAAL')}
-                        className={`min-h-11 px-4 py-2 rounded-[var(--radius-button)] text-sm font-semibold border transition-colors ${
+                        className={`w-full sm:w-auto min-h-11 px-4 py-2 rounded-[var(--radius-button)] text-xs sm:text-sm font-semibold border transition-colors ${
                             jenis === 'MAAL'
                                 ? 'bg-laz-forest border-laz-forest text-laz-surface'
                                 : 'bg-laz-cream border-laz-gold/40 text-laz-forest hover:bg-laz-gold/20'

@@ -14,7 +14,7 @@ export default function DistribusiAsnafChart({ porsiAsnaf }: DistribusiAsnafChar
     const amil = porsiAsnaf.find((item) => item.kode_asnaf === 'AMIL');
 
     return (
-        <div className="bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-6 sm:p-8 space-y-6">
+        <div className="bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-4 sm:p-8 space-y-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-laz-gold/25">
                 <div>
                     <h3 className="text-lg font-bold text-laz-forest">
@@ -66,11 +66,11 @@ export default function DistribusiAsnafChart({ porsiAsnaf }: DistribusiAsnafChar
                                         </span>
                                     </div>
 
-                                    <div className="flex items-baseline gap-3 font-mono tabular-nums text-xs sm:text-sm">
+                                    <div className="flex items-baseline justify-between sm:justify-end gap-3 font-mono tabular-nums text-xs sm:text-sm w-full sm:w-auto">
                                         <span className="font-semibold text-laz-forest">
                                             {formatRupiah(item.total_disalurkan)}
                                         </span>
-                                        <span className="text-laz-muted w-16 text-right">
+                                        <span className="text-laz-muted sm:w-16 text-right">
                                             {Number(item.persentase_terhadap_zakat ?? 0).toFixed(2)}%
                                         </span>
                                     </div>
