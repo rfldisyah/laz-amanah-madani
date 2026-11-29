@@ -2,7 +2,7 @@ import { useGSAP } from '@gsap/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, Calculator, Calendar, ChevronDown, Eye, HandHeart, Landmark, ReceiptText, X } from 'lucide-react';
+import { ArrowDown, Calculator, Calendar, ChevronDown, Eye, HandHeart, Landmark, ReceiptText, ShieldCheck, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import DistribusiAsnafChart from '@/Components/zakat/DistribusiAsnafChart';
 import KalkulatorZakat from '@/Components/zakat/KalkulatorZakat';
@@ -135,18 +135,23 @@ export default function Home({
                 clearProps: 'transform,opacity',
             });
 
-            gsap.from('.gsap-rekap-card', {
-                y: 24,
-                opacity: 0,
-                duration: 0.55,
-                stagger: 0.12,
-                ease: 'power2.out',
-                clearProps: 'transform,opacity',
-                scrollTrigger: {
-                    trigger: '.gsap-rekap-grid',
-                    start: 'top 85%',
-                    once: true,
-                },
+            gsap.utils.toArray<HTMLElement>('.gsap-scroll-section').forEach((section) => {
+                const items = section.querySelectorAll('.gsap-scroll-item');
+                if (items.length === 0) return;
+
+                gsap.from(items, {
+                    y: 20,
+                    opacity: 0,
+                    duration: 0.65,
+                    stagger: 0.1,
+                    ease: 'power2.out',
+                    clearProps: 'transform,opacity',
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 90%',
+                        once: true,
+                    },
+                });
             });
         },
         { scope: containerRef },
@@ -177,7 +182,7 @@ export default function Home({
     const renderProgramCard = (prog: ProgramAktifRow) => (
         <article
             key={prog.id_program}
-            className="rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-cream/40 p-6 flex flex-col justify-between gap-5"
+            className="gsap-program-card rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-cream/40 p-6 flex flex-col justify-between gap-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-md hover:border-laz-gold/60"
         >
             <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
@@ -185,7 +190,9 @@ export default function Home({
                         {prog.kode_program}
                     </span>
                     {prog.jenis_dana && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-laz-surface border border-laz-gold/40 text-xs font-semibold text-laz-forest whitespace-nowrap">
+                        <span
+                            className={`px-2.5 py-0.5 rounded-full border text-xs font-semibold whitespace-nowrap ${KATEGORI_BADGE_STYLES[prog.jenis_dana.kategori_induk]}`}
+                        >
                             {KATEGORI_INDUK_LABELS[prog.jenis_dana.kategori_induk]}
                         </span>
                     )}
@@ -235,10 +242,15 @@ export default function Home({
         <PublicLayout title="Portal Publik">
             <div ref={containerRef}>
                 {/* Hero Section */}
-                <section className="py-8 sm:py-16 lg:py-24 border-b border-laz-gold/30">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start">
+                <section className="relative overflow-hidden py-8 sm:py-16 lg:py-24 border-b border-laz-gold/30 bg-[radial-gradient(ellipse_at_top_right,_rgba(200,180,138,0.18),_transparent_60%)]">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start lg:items-center">
                         <div className="lg:col-span-7 space-y-4 sm:space-y-6">
-                            <h1 className="gsap-hero-item text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-laz-forest leading-[1.18]">
+                            <div className="gsap-hero-item inline-flex items-center gap-2 rounded-full border border-laz-gold/50 bg-laz-surface/90 px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-laz-forest shadow-xs">
+                                <ShieldCheck className="w-3.5 h-3.5 text-laz-sage shrink-0" aria-hidden="true" />
+                                <span>Lembaga Amil Zakat &bull; Kota Pekanbaru</span>
+                            </div>
+
+                            <h1 className="gsap-hero-item text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-laz-forest leading-[1.16]">
                                 Amanah Pengelolaan Zakat, Infak, dan Wakaf Kota Pekanbaru.
                             </h1>
                             <p className="gsap-hero-item text-xs sm:text-lg text-laz-muted max-w-2xl leading-relaxed">
@@ -249,7 +261,7 @@ export default function Home({
                                 <button
                                     type="button"
                                     onClick={() => setSalurkanModalOpen(true)}
-                                    className="w-full sm:w-auto min-h-10 sm:min-h-11 px-4 sm:px-6 py-2.5 sm:py-3 rounded-[var(--radius-button)] bg-laz-forest hover:bg-laz-forest-hover text-laz-surface font-semibold text-xs sm:text-sm transition-colors text-center"
+                                    className="w-full sm:w-auto min-h-10 sm:min-h-11 px-4 sm:px-6 py-2.5 sm:py-3 rounded-[var(--radius-button)] bg-laz-forest hover:bg-laz-forest-hover text-laz-surface font-semibold text-xs sm:text-sm transition-colors text-center shadow-sm"
                                 >
                                     Salurkan Zakat &amp; Infak
                                 </button>
@@ -261,43 +273,87 @@ export default function Home({
                                     <ArrowDown className="w-4 h-4" aria-hidden="true" />
                                 </a>
                             </div>
+
+                            <div className="gsap-hero-item pt-2 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 text-[11px] sm:text-xs text-laz-forest/90">
+                                <div className="flex items-center gap-2 rounded-[var(--radius-button)] border border-laz-gold/30 bg-laz-surface/75 px-3 py-2">
+                                    <span className="h-2 w-2 rounded-full bg-emerald-600 shrink-0" aria-hidden="true" />
+                                    <span className="font-medium">Rekening Terpisah Akad</span>
+                                </div>
+                                <div className="flex items-center gap-2 rounded-[var(--radius-button)] border border-laz-gold/30 bg-laz-surface/75 px-3 py-2">
+                                    <span className="h-2 w-2 rounded-full bg-laz-gold shrink-0" aria-hidden="true" />
+                                    <span className="font-medium">Kuota Hak Amil &le; 12,5%</span>
+                                </div>
+                                <div className="flex items-center gap-2 rounded-[var(--radius-button)] border border-laz-gold/30 bg-laz-surface/75 px-3 py-2">
+                                    <span className="h-2 w-2 rounded-full bg-laz-forest shrink-0" aria-hidden="true" />
+                                    <span className="font-medium">Transparansi 8 Asnaf</span>
+                                </div>
+                            </div>
                         </div>
 
-                        <div className="lg:col-span-5 gsap-hero-item bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/40 p-4 sm:p-8 space-y-4 sm:space-y-6">
-                            <div className="pb-3 sm:pb-4 border-b border-laz-gold/25">
-                                <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-laz-sage">
-                                    Ringkasan Kas Lembaga (Real-Time)
-                                </p>
-                                <p className="mt-1.5 sm:mt-2 text-2xl sm:text-3xl font-bold font-mono tabular-nums text-laz-forest">
+                        <div className="lg:col-span-5 gsap-hero-item bg-laz-forest text-laz-cream rounded-[var(--radius-card)] border border-laz-gold/40 p-5 sm:p-8 shadow-xl space-y-5 sm:space-y-6">
+                            <div className="pb-4 border-b border-laz-gold/25">
+                                <div className="flex items-center justify-between gap-2">
+                                    <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-laz-gold">
+                                        Ringkasan Kas Lembaga
+                                    </p>
+                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-laz-forest-hover border border-laz-gold/30 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-laz-gold">
+                                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                                        Real-Time
+                                    </span>
+                                </div>
+                                <p className="mt-2 sm:mt-2.5 text-2xl sm:text-3xl font-bold font-mono tabular-nums text-laz-surface">
                                     {formatRupiah(totals.saldo)}
                                 </p>
-                                <p className="mt-1 text-xs text-laz-muted">
+                                <p className="mt-1 text-xs text-laz-cream/75">
                                     Total saldo tersedia lintas akad (Zakat, Infak &amp; Sedekah, Wakaf)
                                 </p>
                             </div>
 
-                            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div className="p-4 rounded-[var(--radius-button)] bg-laz-cream/70 border border-laz-gold/25">
-                                    <dt className="text-xs text-laz-muted">Total Terhimpun</dt>
-                                    <dd className="mt-1 text-base font-bold font-mono tabular-nums text-laz-sage">
+                            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                                <div className="p-3.5 sm:p-4 rounded-[var(--radius-button)] bg-laz-forest-hover/85 border border-laz-gold/25">
+                                    <dt className="text-xs text-laz-cream/75">Total Terhimpun</dt>
+                                    <dd className="mt-1 text-base font-bold font-mono tabular-nums text-laz-gold">
                                         {formatRupiah(totals.terhimpun)}
                                     </dd>
                                 </div>
-                                <div className="p-4 rounded-[var(--radius-button)] bg-laz-cream/70 border border-laz-gold/25">
-                                    <dt className="text-xs text-laz-muted">Total Tersalurkan</dt>
-                                    <dd className="mt-1 text-base font-bold font-mono tabular-nums text-laz-forest">
+                                <div className="p-3.5 sm:p-4 rounded-[var(--radius-button)] bg-laz-forest-hover/85 border border-laz-gold/25">
+                                    <dt className="text-xs text-laz-cream/75">Total Tersalurkan</dt>
+                                    <dd className="mt-1 text-base font-bold font-mono tabular-nums text-laz-surface">
                                         {formatRupiah(totals.tersalurkan)}
                                     </dd>
                                 </div>
                             </dl>
+
+                            {(() => {
+                                const rasioSalur =
+                                    totals.terhimpun > 0
+                                        ? Math.min(100, Math.round((totals.tersalurkan / totals.terhimpun) * 100))
+                                        : 0;
+                                return (
+                                    <div className="pt-1 space-y-1.5">
+                                        <div className="flex items-center justify-between text-[11px] text-laz-cream/80">
+                                            <span>Rasio Penyaluran terhadap Penghimpunan</span>
+                                            <span className="font-mono font-semibold text-laz-gold">
+                                                {rasioSalur}%
+                                            </span>
+                                        </div>
+                                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-laz-forest-hover">
+                                            <div
+                                                className="h-full rounded-full bg-laz-gold transition-all duration-500"
+                                                style={{ width: `${rasioSalur}%` }}
+                                            />
+                                        </div>
+                                    </div>
+                                );
+                            })()}
                         </div>
                     </div>
                 </section>
 
                 {/* Rekapitulasi per Akad */}
-                <section className="py-10 sm:py-20 bg-laz-surface border-b border-laz-gold/30">
+                <section className="gsap-scroll-section py-10 sm:py-20 bg-laz-surface border-b border-laz-gold/30">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
-                        <div className="max-w-2xl">
+                        <div className="gsap-scroll-item max-w-2xl">
                             <h2 className="text-xl sm:text-3xl font-bold tracking-tight text-laz-forest">
                                 Pemisahan Dana Berdasarkan Akad
                             </h2>
@@ -306,7 +362,7 @@ export default function Home({
                             </p>
                         </div>
 
-                        <div className="gsap-rekap-grid grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                        <div className="gsap-scroll-item gsap-rekap-grid grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
                             {rekapDana.map((item) => (
                                 <article
                                     key={item.kategori_induk}
@@ -351,9 +407,9 @@ export default function Home({
                 </section>
 
                 {/* Etalase Program Penyaluran Aktif */}
-                <section id="program" className="scroll-mt-20 py-10 sm:py-20 lg:py-24 bg-laz-surface border-b border-laz-gold/30">
+                <section id="program" className="gsap-scroll-section scroll-mt-16 sm:scroll-mt-18 py-10 sm:py-20 lg:py-24 bg-laz-surface border-b border-laz-gold/30">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
-                        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
+                        <div className="gsap-scroll-item flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
                             <div className="max-w-2xl">
                                 <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-laz-sage">
                                     Program Pemberdayaan &amp; Sosial
@@ -388,7 +444,7 @@ export default function Home({
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div className="gsap-scroll-item gsap-program-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {programAktif.slice(0, 3).map(renderProgramCard)}
                         </div>
 
@@ -407,10 +463,13 @@ export default function Home({
                 </section>
 
                 {/* Direktori Rekening Resmi */}
-                <section id="rekening" className="scroll-mt-20 py-14 sm:py-20 lg:py-24 border-b border-laz-gold/30">
+                <section id="rekening" className="gsap-scroll-section scroll-mt-16 sm:scroll-mt-18 py-14 sm:py-20 lg:py-24 border-b border-laz-gold/30">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-                        <div className="max-w-2xl">
-                            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-laz-forest">
+                        <div className="gsap-scroll-item max-w-2xl">
+                            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-laz-sage">
+                                Direktori Resmi
+                            </p>
+                            <h2 className="mt-1.5 sm:mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-laz-forest">
                                 Direktori Rekening Resmi Lembaga
                             </h2>
                             <p className="mt-2 text-sm sm:text-base text-laz-muted">
@@ -418,15 +477,20 @@ export default function Home({
                             </p>
                         </div>
 
-                        <RekeningDirectory rekeningResmi={rekeningResmi} />
+                        <div className="gsap-scroll-item">
+                            <RekeningDirectory rekeningResmi={rekeningResmi} />
+                        </div>
                     </div>
                 </section>
 
                 {/* Kalkulator Zakat */}
-                <section id="kalkulator" className="scroll-mt-20 py-14 sm:py-20 lg:py-24 bg-laz-surface border-b border-laz-gold/30">
+                <section id="kalkulator" className="gsap-scroll-section scroll-mt-16 sm:scroll-mt-18 py-14 sm:py-20 lg:py-24 bg-laz-surface border-b border-laz-gold/30">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-                        <div className="max-w-2xl">
-                            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-laz-forest">
+                        <div className="gsap-scroll-item max-w-2xl">
+                            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-laz-sage">
+                                Simulasi Kewajiban
+                            </p>
+                            <h2 className="mt-1.5 sm:mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-laz-forest">
                                 Kalkulator Zakat Interaktif
                             </h2>
                             <p className="mt-2 text-sm sm:text-base text-laz-muted">
@@ -434,14 +498,16 @@ export default function Home({
                             </p>
                         </div>
 
-                        <KalkulatorZakat onOpenSalurkan={() => setSalurkanModalOpen(true)} />
+                        <div className="gsap-scroll-item">
+                            <KalkulatorZakat onOpenSalurkan={() => setSalurkanModalOpen(true)} />
+                        </div>
                     </div>
                 </section>
 
                 {/* Panduan & Tata Cara Donatur */}
-                <section id="panduan" className="scroll-mt-20 py-14 sm:py-20 lg:py-24 bg-laz-cream border-b border-laz-gold/30">
+                <section id="panduan" className="gsap-scroll-section scroll-mt-16 sm:scroll-mt-18 py-14 sm:py-20 lg:py-24 bg-laz-cream border-b border-laz-gold/30">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
-                        <div className="max-w-2xl">
+                        <div className="gsap-scroll-item max-w-2xl">
                             <p className="text-xs font-semibold uppercase tracking-widest text-laz-sage">
                                 Panduan Muzaki &amp; Donatur
                             </p>
@@ -453,13 +519,13 @@ export default function Home({
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <div className="gsap-scroll-item gsap-step-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                             {DONOR_STEPS.map((item) => {
                                 const Icon = item.icon;
                                 return (
                                     <div
                                         key={item.step}
-                                        className="bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-6 flex flex-col justify-between gap-5"
+                                        className="gsap-step-card bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-6 flex flex-col justify-between gap-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
                                     >
                                         <div>
                                             <div className="flex items-center justify-between">
@@ -480,14 +546,14 @@ export default function Home({
                                             <button
                                                 type="button"
                                                 onClick={() => setSalurkanModalOpen(true)}
-                                                className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-cream/60 hover:bg-laz-cream px-4 py-2 text-xs font-semibold text-laz-forest transition-colors"
+                                                className="inline-flex min-h-10 sm:min-h-11 items-center justify-center rounded-[var(--radius-button)] border border-laz-gold/55 bg-laz-gold/20 hover:bg-laz-forest hover:text-laz-surface hover:border-laz-forest px-4 py-2 text-xs font-semibold text-laz-forest transition-all"
                                             >
                                                 {item.cta}
                                             </button>
                                         ) : (
                                             <a
                                                 href={item.href}
-                                                className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-cream/60 hover:bg-laz-cream px-4 py-2 text-xs font-semibold text-laz-forest transition-colors"
+                                                className="inline-flex min-h-10 sm:min-h-11 items-center justify-center rounded-[var(--radius-button)] border border-laz-gold/55 bg-laz-gold/20 hover:bg-laz-forest hover:text-laz-surface hover:border-laz-forest px-4 py-2 text-xs font-semibold text-laz-forest transition-all"
                                             >
                                                 {item.cta}
                                             </a>
@@ -545,9 +611,9 @@ export default function Home({
                 </section>
 
                 {/* Transparansi Publik: 8 Asnaf & Tabel Tersamar */}
-                <section id="transparansi" className="scroll-mt-20 py-14 sm:py-20 lg:py-24">
+                <section id="transparansi" className="gsap-scroll-section scroll-mt-16 sm:scroll-mt-18 py-14 sm:py-20 lg:py-24">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
-                        <div className="max-w-2xl">
+                        <div className="gsap-scroll-item max-w-2xl">
                             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-laz-forest">
                                 Portal Transparansi Penyaluran Publik
                             </h2>
@@ -556,8 +622,12 @@ export default function Home({
                             </p>
                         </div>
 
-                        <DistribusiAsnafChart porsiAsnaf={porsiAsnaf} />
-                        <TabelTransparansiPublik laporanPublik={laporanPublik} />
+                        <div className="gsap-scroll-item">
+                            <DistribusiAsnafChart porsiAsnaf={porsiAsnaf} />
+                        </div>
+                        <div className="gsap-scroll-item">
+                            <TabelTransparansiPublik laporanPublik={laporanPublik} />
+                        </div>
                     </div>
                 </section>
             </div>

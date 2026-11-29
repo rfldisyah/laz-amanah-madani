@@ -31,6 +31,7 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
     const [showBackToTop, setShowBackToTop] = useState(false);
     const lenisRef = useRef<Lenis | null>(null);
     const menuButtonRef = useRef<HTMLButtonElement>(null);
+    const scrollLockUntilRef = useRef<number>(0);
 
     useEffect(() => {
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,6 +65,10 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
             const scrollY = window.scrollY;
             setShowBackToTop(scrollY > 320);
 
+            if (Date.now() < scrollLockUntilRef.current) {
+                return;
+            }
+
             if (scrollY < 180) {
                 setActiveSection(null);
                 return;
@@ -76,10 +81,11 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
                 return;
             }
 
+            const activationLine = Math.min(280, window.innerHeight * 0.35);
             let current: NavHref | null = null;
             for (const item of NAV_LINKS) {
                 const el = document.querySelector(item.href);
-                if (el instanceof HTMLElement && el.getBoundingClientRect().top <= 140) {
+                if (el instanceof HTMLElement && el.getBoundingClientRect().top <= activationLine) {
                     current = item.href;
                 }
             }
@@ -114,11 +120,12 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
         }
 
         if (NAV_LINKS.some((link) => link.href === href)) {
+            scrollLockUntilRef.current = Date.now() + 750;
             setActiveSection(href as NavHref);
         }
 
         if (lenisRef.current) {
-            lenisRef.current.scrollTo(target, { offset: -72 });
+            lenisRef.current.scrollTo(target, { offset: 0 });
         } else {
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -158,10 +165,10 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
     };
 
     return (
-        <div className="min-h-screen bg-laz-cream text-laz-forest flex flex-col overflow-x-hidden">
+        <div className="min-h-screen bg-laz-cream text-laz-forest flex flex-col overflow-x-clip">
             <Head title={title} />
 
-            <header className="sticky top-0 z-40 bg-laz-cream/95 border-b border-laz-gold/30">
+            <header className="sticky top-0 z-40 bg-laz-cream border-b border-laz-gold/35 shadow-[0_1px_10px_-4px_rgba(30,59,47,0.08)]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3 sm:gap-4">
                     <Link
                         href="/"
