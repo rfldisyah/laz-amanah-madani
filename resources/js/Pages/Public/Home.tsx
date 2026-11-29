@@ -245,7 +245,7 @@ export default function Home({
                 <section className="relative overflow-hidden py-8 sm:py-16 lg:py-24 border-b border-laz-gold/30 bg-[radial-gradient(ellipse_at_top_right,_rgba(200,180,138,0.18),_transparent_60%)]">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start lg:items-center">
                         <div className="lg:col-span-7 space-y-4 sm:space-y-6">
-                            <div className="gsap-hero-item inline-flex items-center gap-2 rounded-full border border-laz-gold/50 bg-laz-surface/90 px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-laz-forest shadow-xs">
+                            <div className="gsap-hero-item inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-laz-gold/50 bg-laz-surface/90 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-semibold text-laz-forest shadow-xs">
                                 <ShieldCheck className="w-3.5 h-3.5 text-laz-sage shrink-0" aria-hidden="true" />
                                 <span>Lembaga Amil Zakat &bull; Kota Pekanbaru</span>
                             </div>
@@ -274,18 +274,18 @@ export default function Home({
                                 </a>
                             </div>
 
-                            <div className="gsap-hero-item pt-2 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 text-[11px] sm:text-xs text-laz-forest/90">
-                                <div className="flex items-center gap-2 rounded-[var(--radius-button)] border border-laz-gold/30 bg-laz-surface/75 px-3 py-2">
-                                    <span className="h-2 w-2 rounded-full bg-emerald-600 shrink-0" aria-hidden="true" />
-                                    <span className="font-medium">Rekening Terpisah Akad</span>
+                            <div className="gsap-hero-item pt-1 sm:pt-2 flex flex-wrap justify-center sm:justify-start gap-1.5 sm:grid sm:grid-cols-3 sm:gap-3 text-[10px] sm:text-xs text-laz-forest/90">
+                                <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full sm:rounded-[var(--radius-button)] border border-laz-gold/35 bg-laz-surface/80 px-2.5 py-1.5 sm:px-3 sm:py-2">
+                                    <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-emerald-600 shrink-0" aria-hidden="true" />
+                                    <span className="font-medium whitespace-nowrap">Rekening Terpisah Akad</span>
                                 </div>
-                                <div className="flex items-center gap-2 rounded-[var(--radius-button)] border border-laz-gold/30 bg-laz-surface/75 px-3 py-2">
-                                    <span className="h-2 w-2 rounded-full bg-laz-gold shrink-0" aria-hidden="true" />
-                                    <span className="font-medium">Kuota Hak Amil &le; 12,5%</span>
+                                <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full sm:rounded-[var(--radius-button)] border border-laz-gold/35 bg-laz-surface/80 px-2.5 py-1.5 sm:px-3 sm:py-2">
+                                    <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-laz-gold shrink-0" aria-hidden="true" />
+                                    <span className="font-medium whitespace-nowrap">Kuota Hak Amil &le; 12,5%</span>
                                 </div>
-                                <div className="flex items-center gap-2 rounded-[var(--radius-button)] border border-laz-gold/30 bg-laz-surface/75 px-3 py-2">
-                                    <span className="h-2 w-2 rounded-full bg-laz-forest shrink-0" aria-hidden="true" />
-                                    <span className="font-medium">Transparansi 8 Asnaf</span>
+                                <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full sm:rounded-[var(--radius-button)] border border-laz-gold/35 bg-laz-surface/80 px-2.5 py-1.5 sm:px-3 sm:py-2">
+                                    <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-laz-forest shrink-0" aria-hidden="true" />
+                                    <span className="font-medium whitespace-nowrap">Transparansi 8 Asnaf</span>
                                 </div>
                             </div>
                         </div>
