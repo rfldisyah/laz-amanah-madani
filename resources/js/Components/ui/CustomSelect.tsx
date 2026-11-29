@@ -88,7 +88,7 @@ export default function CustomSelect({
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -4, scale: 0.98 }}
                         transition={{ duration: 0.15 }}
-                        className="absolute left-0 right-0 z-50 mt-1.5 max-h-60 overflow-y-auto rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-surface p-1 shadow-lg"
+                        className="absolute left-0 z-50 mt-1.5 max-h-60 min-w-full w-max max-w-[min(24rem,calc(100vw-2rem))] overflow-y-auto rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-surface p-1 shadow-lg"
                     >
                         {options.map((opt) => {
                             const isSelected = opt.value === value;
@@ -100,13 +100,13 @@ export default function CustomSelect({
                                             onChange(opt.value);
                                             setOpen(false);
                                         }}
-                                        className={`w-full px-3 py-2 rounded-lg text-left text-xs sm:text-sm flex items-center justify-between gap-2 transition-colors ${
+                                        className={`w-full px-3 py-2 rounded-lg text-left text-xs sm:text-sm flex items-center justify-between gap-2.5 transition-colors ${
                                             isSelected
                                                 ? 'bg-laz-forest text-laz-surface font-semibold'
                                                 : 'text-laz-forest hover:bg-laz-cream'
                                         }`}
                                     >
-                                        <span className="truncate">{opt.label}</span>
+                                        <span className="leading-snug">{opt.label}</span>
                                         {isSelected && (
                                             <Check
                                                 className="w-3.5 h-3.5 text-laz-gold shrink-0"

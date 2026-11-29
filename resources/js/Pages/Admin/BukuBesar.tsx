@@ -177,7 +177,7 @@ export default function BukuBesar({
                             ariaLabel="Filter jenis dana"
                             value={idJenisDana}
                             onChange={setIdJenisDana}
-                            className="col-span-2 w-full sm:w-52"
+                            className="col-span-2 w-full sm:w-64"
                             options={[
                                 { value: '', label: 'Semua Kantong Dana' },
                                 ...jenisDanaList.map((jd) => ({
