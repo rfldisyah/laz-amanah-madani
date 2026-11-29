@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import CustomSelect from '@/Components/ui/CustomSelect';
 import { formatRupiah, formatTanggalId, KATEGORI_INDUK_LABELS } from '@/lib/formatters';
 import type { KategoriInduk, LaporanPublikZis } from '@/types/database';
 
@@ -11,7 +12,7 @@ interface TabelTransparansiPublikProps {
 type FilterKategori = 'SEMUA' | KategoriInduk;
 
 const KATEGORI_FILTER_OPTIONS: { value: FilterKategori; label: string }[] = [
-    { value: 'SEMUA', label: 'Semua' },
+    { value: 'SEMUA', label: 'Semua Kategori' },
     { value: 'ZAKAT', label: 'Zakat' },
     { value: 'INFAK_SEDEKAH', label: 'Infak & Sedekah' },
     { value: 'WAKAF', label: 'Wakaf' },
@@ -42,7 +43,7 @@ export default function TabelTransparansiPublik({
     }, [laporanPublik, kategori, searchQuery]);
 
     return (
-        <div className="bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 overflow-hidden">
+        <div className="bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35">
             <div className="p-4 sm:p-6 border-b border-laz-gold/25 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
                     <h3 className="text-lg font-bold text-laz-forest">
@@ -53,8 +54,8 @@ export default function TabelTransparansiPublik({
                     </p>
                 </div>
 
-                <div className="flex flex-col gap-3 lg:items-end">
-                    <div className="relative w-full lg:w-72">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
+                    <div className="relative w-full sm:w-64 lg:w-72">
                         <Search
                             className="w-4 h-4 text-laz-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                             aria-hidden="true"
@@ -65,42 +66,17 @@ export default function TabelTransparansiPublik({
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Cari program atau kecamatan..."
-                            className="w-full min-h-11 pl-10 pr-3.5 py-2 rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-cream/40 focus:bg-laz-surface text-sm text-laz-forest placeholder:text-laz-muted/70 focus:border-laz-forest focus:outline-none transition-colors"
+                            className="w-full min-h-10 sm:min-h-11 pl-10 pr-3.5 py-2 rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-cream/40 focus:bg-laz-surface text-xs sm:text-sm text-laz-forest placeholder:text-laz-muted/70 focus:border-laz-forest focus:outline-none transition-colors"
                         />
                     </div>
 
-                    <div
-                        role="tablist"
-                        aria-label="Filter kategori dana"
-                        className="grid grid-cols-2 sm:inline-flex gap-1.5 p-1 rounded-[var(--radius-card)] bg-laz-cream border border-laz-gold/40 w-full sm:w-auto"
-                    >
-                        {KATEGORI_FILTER_OPTIONS.map((opt) => {
-                            const isActive = kategori === opt.value;
-                            return (
-                                <button
-                                    key={opt.value}
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={isActive}
-                                    onClick={() => setKategori(opt.value)}
-                                    className={`relative min-h-9 sm:min-h-10 px-2.5 sm:px-3 py-1.5 rounded-[var(--radius-button)] text-[11px] sm:text-xs font-semibold transition-colors text-center whitespace-nowrap ${
-                                        isActive
-                                            ? 'text-laz-surface'
-                                            : 'text-laz-forest hover:text-laz-sage'
-                                    }`}
-                                >
-                                    {isActive && (
-                                        <motion.span
-                                            layoutId="laporan-filter-tab"
-                                            transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                                            className="absolute inset-0 rounded-[var(--radius-button)] bg-laz-forest"
-                                        />
-                                    )}
-                                    <span className="relative z-10">{opt.label}</span>
-                                </button>
-                            );
-                        })}
-                    </div>
+                    <CustomSelect
+                        ariaLabel="Filter kategori dana"
+                        value={kategori}
+                        onChange={(val) => setKategori(val as FilterKategori)}
+                        options={KATEGORI_FILTER_OPTIONS}
+                        className="w-full sm:w-48"
+                    />
                 </div>
             </div>
 
