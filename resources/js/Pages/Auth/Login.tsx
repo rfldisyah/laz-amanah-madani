@@ -39,25 +39,25 @@ export default function Login() {
     };
 
     return (
-        <div className="min-h-screen bg-laz-cream text-laz-forest flex flex-col justify-between px-4 py-6 sm:px-6 lg:px-8">
+        <div className="min-h-screen bg-laz-cream text-laz-forest flex flex-col justify-between px-3.5 py-4 sm:px-6 sm:py-6 lg:px-8 overflow-x-hidden">
             <Head title="Login Staf" />
 
-            <header className="max-w-5xl w-full mx-auto pt-2 flex items-center justify-between gap-4">
+            <header className="max-w-5xl w-full mx-auto pt-1 flex items-center justify-between gap-3">
                 <Link
                     href="/"
-                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-laz-forest hover:text-laz-sage transition-colors rounded-[var(--radius-button)] px-2 -ml-2"
+                    className="inline-flex min-h-10 items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold text-laz-forest hover:text-laz-sage transition-colors rounded-[var(--radius-button)] px-2 -ml-2"
                 >
-                    <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                    <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Kembali ke Portal Publik</span>
                 </Link>
 
-                <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-laz-sage">
-                    <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-                    Akses Internal
+                <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-laz-sage shrink-0">
+                    <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+                    <span>Akses Internal</span>
                 </span>
             </header>
 
-            <main className="max-w-5xl w-full mx-auto my-auto py-6">
+            <main className="max-w-5xl w-full mx-auto my-auto py-4 sm:py-6">
                 <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -67,28 +67,28 @@ export default function Login() {
                     {/* Sisi Kiri: Form Login */}
                     <section
                         aria-labelledby="login-heading"
-                        className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-center"
+                        className="lg:col-span-6 p-5 sm:p-10 flex flex-col justify-center"
                     >
-                        <div className="flex items-center gap-4 pb-6 border-b border-laz-gold/25">
+                        <div className="flex items-center gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-laz-gold/25">
                             <img
                                 src="/images/logo-laz.png"
                                 alt="Logo LAZ Amanah Madani"
-                                className="w-16 h-16 object-contain shrink-0"
+                                className="w-12 h-12 sm:w-16 sm:h-16 object-contain shrink-0"
                             />
-                            <div>
+                            <div className="min-w-0">
                                 <h1
                                     id="login-heading"
-                                    className="text-xl sm:text-2xl font-bold tracking-tight text-laz-forest"
+                                    className="text-lg sm:text-2xl font-bold tracking-tight text-laz-forest"
                                 >
                                     Portal Operasional Staf
                                 </h1>
-                                <p className="mt-1 text-sm text-laz-muted">
+                                <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-laz-muted leading-snug">
                                     Masuk menggunakan akun staf resmi yang terdaftar pada sistem.
                                 </p>
                             </div>
                         </div>
 
-                        <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
+                        <form onSubmit={handleSubmit} className="mt-5 sm:mt-6 space-y-4 sm:space-y-5" noValidate>
                             {(errors.username || errors.password) && (
                                 <div
                                     role="alert"
@@ -174,34 +174,34 @@ export default function Login() {
                     {/* Sisi Kanan: Panel Informasi LAZ Amanah Madani */}
                     <aside
                         aria-label="Informasi Lembaga"
-                        className="lg:col-span-6 bg-laz-forest text-laz-cream p-6 sm:p-10 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-laz-gold/25"
+                        className="lg:col-span-6 bg-laz-forest text-laz-cream p-5 sm:p-10 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-laz-gold/25"
                     >
                         <div>
-                            <p className="text-xs font-semibold uppercase tracking-widest text-laz-gold">
+                            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-laz-gold">
                                 Lembaga Amil Zakat
                             </p>
-                            <h2 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-laz-surface">
+                            <h2 className="mt-1.5 sm:mt-2 text-xl sm:text-3xl font-bold tracking-tight text-laz-surface">
                                 LAZ Amanah Madani
-                                <span className="block text-lg sm:text-xl font-medium text-laz-gold mt-1">
+                                <span className="block text-sm sm:text-xl font-medium text-laz-gold mt-0.5 sm:mt-1">
                                     Kota Pekanbaru
                                 </span>
                             </h2>
-                            <p className="mt-4 text-sm leading-relaxed text-laz-cream/85">
+                            <p className="mt-3 sm:mt-4 text-xs sm:text-sm leading-relaxed text-laz-cream/85">
                                 Sistem manajemen penghimpunan, verifikasi mustahik, dan penyaluran dana Zakat, Infak, Sedekah, serta Wakaf yang amanah, akuntabel, dan sesuai syariah.
                             </p>
 
-                            <ul className="mt-8 space-y-4">
+                            <ul className="mt-5 sm:mt-8 space-y-2.5 sm:space-y-4">
                                 {PILLARS.map((item) => (
-                                    <li key={item.title} className="flex items-start gap-3">
+                                    <li key={item.title} className="flex items-start gap-2.5 sm:gap-3">
                                         <CheckCircle2
-                                            className="w-5 h-5 text-laz-gold shrink-0 mt-0.5"
+                                            className="w-4 h-4 sm:w-5 sm:h-5 text-laz-gold shrink-0 mt-0.5"
                                             aria-hidden="true"
                                         />
                                         <div>
-                                            <p className="text-sm font-semibold text-laz-surface">
+                                            <p className="text-xs sm:text-sm font-semibold text-laz-surface">
                                                 {item.title}
                                             </p>
-                                            <p className="text-xs leading-relaxed text-laz-cream/75 mt-0.5">
+                                            <p className="hidden sm:block text-xs leading-relaxed text-laz-cream/75 mt-0.5">
                                                 {item.desc}
                                             </p>
                                         </div>
@@ -210,7 +210,7 @@ export default function Login() {
                             </ul>
                         </div>
 
-                        <div className="mt-8 pt-5 border-t border-laz-gold/20 text-xs text-laz-cream/70">
+                        <div className="mt-5 sm:mt-8 pt-4 sm:pt-5 border-t border-laz-gold/20 text-[11px] sm:text-xs text-laz-cream/70">
                             <p>
                                 Seluruh aktivitas pencatatan dana diawasi oleh kontrol sistem internal dan tercatat dalam log audit.
                             </p>
