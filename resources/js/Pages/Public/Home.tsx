@@ -3,13 +3,23 @@ import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, Calculator, Calendar, ChevronDown, Clock, Eye, HandHeart, Landmark, Mail, MapPin, MessageCircle, Phone, ReceiptText, ShieldCheck, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import DistribusiAsnafChart from '@/Components/zakat/DistribusiAsnafChart';
-import KalkulatorZakat from '@/Components/zakat/KalkulatorZakat';
-import LandasanHukumCards from '@/Components/zakat/LandasanHukumCards';
-import RekeningDirectory from '@/Components/zakat/RekeningDirectory';
-import TabelTransparansiPublik from '@/Components/zakat/TabelTransparansiPublik';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import PublicLayout from '@/Layouts/PublicLayout';
+
+const DistribusiAsnafChart = lazy(() => import('@/Components/zakat/DistribusiAsnafChart'));
+const KalkulatorZakat = lazy(() => import('@/Components/zakat/KalkulatorZakat'));
+const LandasanHukumCards = lazy(() => import('@/Components/zakat/LandasanHukumCards'));
+const RekeningDirectory = lazy(() => import('@/Components/zakat/RekeningDirectory'));
+const TabelTransparansiPublik = lazy(() => import('@/Components/zakat/TabelTransparansiPublik'));
+
+function SectionFallback({ minHeight = 'min-h-[240px]' }: { minHeight?: string }) {
+    return (
+        <div
+            aria-hidden="true"
+            className={`${minHeight} w-full rounded-[var(--radius-card)] border border-laz-gold/25 bg-laz-surface/60 animate-pulse`}
+        />
+    );
+}
 import { formatRupiah, formatTanggalId, KATEGORI_BADGE_STYLES, KATEGORI_INDUK_LABELS } from '@/lib/formatters';
 import { LAZ_KONTAK } from '@/lib/kontak';
 import type {
@@ -129,12 +139,11 @@ export default function Home({
             }
 
             gsap.from('.gsap-hero-item', {
-                y: 20,
-                opacity: 0,
-                duration: 0.65,
-                stagger: 0.1,
+                y: 10,
+                duration: 0.4,
+                stagger: 0.06,
                 ease: 'power2.out',
-                clearProps: 'transform,opacity',
+                clearProps: 'transform',
             });
 
             gsap.utils.toArray<HTMLElement>('.gsap-scroll-section').forEach((section) => {
@@ -543,7 +552,9 @@ export default function Home({
                         </div>
 
                         <div className="gsap-scroll-item">
-                            <RekeningDirectory rekeningResmi={rekeningResmi} />
+                            <Suspense fallback={<SectionFallback minHeight="min-h-[280px]" />}>
+                                <RekeningDirectory rekeningResmi={rekeningResmi} />
+                            </Suspense>
                         </div>
                     </div>
                 </section>
@@ -564,7 +575,9 @@ export default function Home({
                         </div>
 
                         <div className="gsap-scroll-item">
-                            <KalkulatorZakat onOpenSalurkan={() => setSalurkanModalOpen(true)} />
+                            <Suspense fallback={<SectionFallback minHeight="min-h-[340px]" />}>
+                                <KalkulatorZakat onOpenSalurkan={() => setSalurkanModalOpen(true)} />
+                            </Suspense>
                         </div>
                     </div>
                 </section>
@@ -691,7 +704,9 @@ export default function Home({
                         </div>
 
                         <div className="gsap-scroll-item">
-                            <LandasanHukumCards />
+                            <Suspense fallback={<SectionFallback minHeight="min-h-[240px]" />}>
+                                <LandasanHukumCards />
+                            </Suspense>
                         </div>
                     </div>
                 </section>
@@ -709,10 +724,14 @@ export default function Home({
                         </div>
 
                         <div className="gsap-scroll-item">
-                            <DistribusiAsnafChart porsiAsnaf={porsiAsnaf} />
+                            <Suspense fallback={<SectionFallback minHeight="min-h-[300px]" />}>
+                                <DistribusiAsnafChart porsiAsnaf={porsiAsnaf} />
+                            </Suspense>
                         </div>
                         <div className="gsap-scroll-item">
-                            <TabelTransparansiPublik laporanPublik={laporanPublik} />
+                            <Suspense fallback={<SectionFallback minHeight="min-h-[340px]" />}>
+                                <TabelTransparansiPublik laporanPublik={laporanPublik} />
+                            </Suspense>
                         </div>
                     </div>
                 </section>
@@ -850,7 +869,9 @@ export default function Home({
                                 </button>
                             </div>
 
-                            <RekeningDirectory rekeningResmi={rekeningResmi} />
+                            <Suspense fallback={<SectionFallback minHeight="min-h-[220px]" />}>
+                                <RekeningDirectory rekeningResmi={rekeningResmi} />
+                            </Suspense>
 
                             <p className="text-xs leading-relaxed text-laz-muted border-t border-laz-gold/25 pt-4">
                                 Setelah melakukan transfer, silakan konfirmasikan setoran Anda melalui layanan gerai LAZ Amanah Madani Kota Pekanbaru untuk pencatatan transaksi dan penerbitan kuitansi resmi.

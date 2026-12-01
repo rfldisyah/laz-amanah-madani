@@ -77,6 +77,9 @@ export default function Login() {
                             <img
                                 src="/images/logo-laz.png"
                                 alt="Logo LAZ Amanah Madani"
+                                width={64}
+                                height={64}
+                                decoding="async"
                                 className="w-12 h-12 sm:w-16 sm:h-16 object-contain shrink-0"
                             />
                             <div className="min-w-0">

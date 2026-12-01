@@ -121,27 +121,47 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
 
     useEffect(() => {
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReducedMotion) {
+        const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+        if (prefersReducedMotion || !hasFinePointer) {
             return;
         }
 
-        const lenis = new Lenis({
-            lerp: 0.08,
-            smoothWheel: true,
-        });
-        lenisRef.current = lenis;
+        let lenis: Lenis | null = null;
+        let tick: ((time: number) => void) | null = null;
+        let cancelled = false;
 
-        lenis.on('scroll', ScrollTrigger.update);
+        const initLenis = () => {
+            if (cancelled) return;
+            lenis = new Lenis({
+                lerp: 0.08,
+                smoothWheel: true,
+            });
+            lenisRef.current = lenis;
+            lenis.on('scroll', ScrollTrigger.update);
 
-        const tick = (time: number) => {
-            lenis.raf(time * 1000);
+            tick = (time: number) => {
+                lenis?.raf(time * 1000);
+            };
+            gsap.ticker.add(tick);
+            gsap.ticker.lagSmoothing(0);
         };
-        gsap.ticker.add(tick);
-        gsap.ticker.lagSmoothing(0);
+
+        const idleId =
+            typeof window.requestIdleCallback === 'function'
+                ? window.requestIdleCallback(initLenis, { timeout: 600 })
+                : window.setTimeout(initLenis, 120);
 
         return () => {
-            gsap.ticker.remove(tick);
-            lenis.destroy();
+            cancelled = true;
+            if (typeof window.cancelIdleCallback === 'function' && typeof window.requestIdleCallback === 'function') {
+                window.cancelIdleCallback(idleId);
+            } else {
+                window.clearTimeout(idleId);
+            }
+            if (tick) {
+                gsap.ticker.remove(tick);
+            }
+            lenis?.destroy();
             lenisRef.current = null;
         };
     }, []);
@@ -391,6 +411,9 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
                         <img
                             src="/images/logo-laz.png"
                             alt="Logo LAZ Amanah Madani"
+                            width={48}
+                            height={48}
+                            decoding="async"
                             className="h-10 w-10 sm:h-12 sm:w-12 object-contain shrink-0"
                         />
                         <div className="flex flex-col leading-tight min-w-0">
@@ -495,6 +518,9 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
                                     <img
                                         src="/images/logo-laz.png"
                                         alt="Logo LAZ Amanah Madani"
+                                        width={36}
+                                        height={36}
+                                        decoding="async"
                                         className="h-9 w-9 object-contain shrink-0"
                                     />
                                     <div className="leading-tight min-w-0">
@@ -616,6 +642,10 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
                             <img
                                 src="/images/logo-laz.png"
                                 alt="Logo LAZ Amanah Madani"
+                                width={56}
+                                height={56}
+                                loading="lazy"
+                                decoding="async"
                                 className="h-12 w-12 sm:h-14 sm:w-14 object-contain shrink-0"
                             />
                             <div>

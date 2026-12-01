@@ -229,6 +229,9 @@ export default function DashboardLayout({ title, printMeta, children }: Dashboar
                             <img
                                 src="/images/logo-laz.png"
                                 alt="Logo LAZ Amanah Madani"
+                                width={44}
+                                height={44}
+                                decoding="async"
                                 className="h-11 w-11 object-contain shrink-0"
                             />
                             <div className="min-w-0">
@@ -303,6 +306,9 @@ export default function DashboardLayout({ title, printMeta, children }: Dashboar
                                     <img
                                         src="/images/logo-laz.png"
                                         alt="Logo LAZ Amanah Madani"
+                                        width={36}
+                                        height={36}
+                                        decoding="async"
                                         className="h-9 w-9 object-contain shrink-0"
                                     />
                                     <div className="min-w-0">
