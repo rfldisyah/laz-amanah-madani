@@ -1,7 +1,4 @@
-import { useGSAP } from '@gsap/react';
 import { AnimatePresence, motion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, Calculator, Calendar, ChevronDown, Clock, Eye, HandHeart, Landmark, Mail, MapPin, MessageCircle, Phone, ReceiptText, ShieldCheck, X } from 'lucide-react';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import PublicLayout from '@/Layouts/PublicLayout';
@@ -30,8 +27,6 @@ import type {
     RekapIndukDana,
     RekeningLembaga,
 } from '@/types/database';
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type ProgramAktifRow = Program & {
     jenis_dana?: Pick<JenisDana, 'id_jenis_dana' | 'kode_dana' | 'nama_dana' | 'kategori_induk'>;
@@ -132,41 +127,63 @@ export default function Home({
         );
     }, [rekapDana]);
 
-    useGSAP(
-        () => {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                return;
-            }
+    useEffect(() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
 
-            gsap.from('.gsap-hero-item', {
-                y: 10,
-                duration: 0.4,
-                stagger: 0.06,
-                ease: 'power2.out',
-                clearProps: 'transform',
-            });
+        let cancelled = false;
+        let ctx: { revert: () => void } | null = null;
 
-            gsap.utils.toArray<HTMLElement>('.gsap-scroll-section').forEach((section) => {
-                const items = section.querySelectorAll('.gsap-scroll-item');
-                if (items.length === 0) return;
+        const initAnimations = async () => {
+            const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+                import('gsap'),
+                import('gsap/ScrollTrigger'),
+            ]);
+            if (cancelled || !containerRef.current) return;
 
-                gsap.from(items, {
-                    y: 20,
-                    opacity: 0,
-                    duration: 0.65,
-                    stagger: 0.1,
-                    ease: 'power2.out',
-                    clearProps: 'transform,opacity',
-                    scrollTrigger: {
-                        trigger: section,
-                        start: 'top 90%',
-                        once: true,
-                    },
+            gsap.registerPlugin(ScrollTrigger);
+            ctx = gsap.context(() => {
+                gsap.utils.toArray<HTMLElement>('.gsap-scroll-section').forEach((section) => {
+                    const items = section.querySelectorAll('.gsap-scroll-item');
+                    if (items.length === 0) return;
+
+                    gsap.from(items, {
+                        y: 16,
+                        opacity: 0,
+                        duration: 0.5,
+                        stagger: 0.08,
+                        ease: 'power2.out',
+                        clearProps: 'transform,opacity',
+                        scrollTrigger: {
+                            trigger: section,
+                            start: 'top 90%',
+                            once: true,
+                        },
+                    });
                 });
-            });
-        },
-        { scope: containerRef },
-    );
+            }, containerRef);
+        };
+
+        const idleId =
+            typeof window.requestIdleCallback === 'function'
+                ? window.requestIdleCallback(() => {
+                      void initAnimations();
+                  }, { timeout: 500 })
+                : window.setTimeout(() => {
+                      void initAnimations();
+                  }, 150);
+
+        return () => {
+            cancelled = true;
+            if (typeof window.cancelIdleCallback === 'function' && typeof window.requestIdleCallback === 'function') {
+                window.cancelIdleCallback(idleId);
+            } else {
+                window.clearTimeout(idleId);
+            }
+            ctx?.revert();
+        };
+    }, []);
 
     useEffect(() => {
         if (!salurkanModalOpen && !programModalOpen) {

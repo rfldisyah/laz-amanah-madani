@@ -1,15 +1,11 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { AnimatePresence, motion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
+import type Lenis from 'lenis';
 import { ArrowUp, ChevronDown, ChevronRight, Clock, LayoutDashboard, LogIn, Mail, MapPin, MessageCircle, X } from 'lucide-react';
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import ThemeToggle from '@/Components/ui/ThemeToggle';
 import { LAZ_KONTAK } from '@/lib/kontak';
 import type { SharedPageProps } from '@/types/database';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface PublicLayoutProps {
     title: string;
@@ -128,11 +124,22 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
 
         let lenis: Lenis | null = null;
         let tick: ((time: number) => void) | null = null;
+        let gsapInstance: typeof import('gsap').default | null = null;
         let cancelled = false;
 
-        const initLenis = () => {
+        const initLenis = async () => {
             if (cancelled) return;
-            lenis = new Lenis({
+            const [{ default: LenisCtor }, { default: gsap }, { ScrollTrigger }] = await Promise.all([
+                import('lenis'),
+                import('gsap'),
+                import('gsap/ScrollTrigger'),
+            ]);
+            if (cancelled) return;
+
+            gsap.registerPlugin(ScrollTrigger);
+            gsapInstance = gsap;
+
+            lenis = new LenisCtor({
                 lerp: 0.08,
                 smoothWheel: true,
             });
@@ -148,8 +155,12 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
 
         const idleId =
             typeof window.requestIdleCallback === 'function'
-                ? window.requestIdleCallback(initLenis, { timeout: 600 })
-                : window.setTimeout(initLenis, 120);
+                ? window.requestIdleCallback(() => {
+                      void initLenis();
+                  }, { timeout: 600 })
+                : window.setTimeout(() => {
+                      void initLenis();
+                  }, 120);
 
         return () => {
             cancelled = true;
@@ -158,8 +169,8 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
             } else {
                 window.clearTimeout(idleId);
             }
-            if (tick) {
-                gsap.ticker.remove(tick);
+            if (tick && gsapInstance) {
+                gsapInstance.ticker.remove(tick);
             }
             lenis?.destroy();
             lenisRef.current = null;
