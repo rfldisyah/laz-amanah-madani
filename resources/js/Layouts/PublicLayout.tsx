@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { ArrowUp, ChevronRight, LayoutDashboard, LogIn, X } from 'lucide-react';
+import { ArrowUp, ChevronDown, ChevronRight, LayoutDashboard, LogIn, X } from 'lucide-react';
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import type { SharedPageProps } from '@/types/database';
 
@@ -14,23 +14,48 @@ interface PublicLayoutProps {
     children: ReactNode;
 }
 
-const NAV_LINKS = [
+const SCROLL_ANCHORS = [
+    '#program',
+    '#rekening',
+    '#kalkulator',
+    '#panduan',
+    '#landasan',
+    '#transparansi',
+] as const;
+
+type NavHref = (typeof SCROLL_ANCHORS)[number];
+
+const FLAT_NAV_LINKS: { href: NavHref; label: string }[] = [
     { href: '#program', label: 'Program' },
     { href: '#rekening', label: 'Rekening Resmi' },
     { href: '#kalkulator', label: 'Kalkulator Zakat' },
     { href: '#panduan', label: 'Tata Cara' },
+    { href: '#landasan', label: 'Dasar Hukum' },
     { href: '#transparansi', label: 'Transparansi Dana' },
-] as const;
+];
 
-type NavHref = (typeof NAV_LINKS)[number]['href'];
+const PANDUAN_SUBLINKS: { href: NavHref; label: string; desc: string }[] = [
+    {
+        href: '#panduan',
+        label: 'Tata Cara & FAQ',
+        desc: 'Langkah menunaikan ZISWAF & pertanyaan umum',
+    },
+    {
+        href: '#landasan',
+        label: 'Dasar Hukum & Syariah',
+        desc: 'Landasan Al-Qur’an, UUD 1945, dan UU No. 23/2011',
+    },
+];
 
 export default function PublicLayout({ title, children }: PublicLayoutProps) {
     const { auth } = usePage<SharedPageProps>().props;
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [panduanDropdownOpen, setPanduanDropdownOpen] = useState(false);
     const [activeSection, setActiveSection] = useState<NavHref | null>(null);
     const [showBackToTop, setShowBackToTop] = useState(false);
     const lenisRef = useRef<Lenis | null>(null);
     const menuButtonRef = useRef<HTMLButtonElement>(null);
+    const panduanMenuRef = useRef<HTMLDivElement>(null);
     const scrollLockUntilRef = useRef<number>(0);
 
     useEffect(() => {
@@ -83,10 +108,10 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
 
             const activationLine = Math.min(280, window.innerHeight * 0.35);
             let current: NavHref | null = null;
-            for (const item of NAV_LINKS) {
-                const el = document.querySelector(item.href);
+            for (const href of SCROLL_ANCHORS) {
+                const el = document.querySelector(href);
                 if (el instanceof HTMLElement && el.getBoundingClientRect().top <= activationLine) {
-                    current = item.href;
+                    current = href;
                 }
             }
             setActiveSection(current);
@@ -113,13 +138,39 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [mobileMenuOpen]);
 
+    useEffect(() => {
+        if (!panduanDropdownOpen) return;
+
+        const handleOutside = (event: globalThis.MouseEvent) => {
+            if (
+                panduanMenuRef.current &&
+                !panduanMenuRef.current.contains(event.target as Node)
+            ) {
+                setPanduanDropdownOpen(false);
+            }
+        };
+
+        const handleEscape = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setPanduanDropdownOpen(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handleOutside);
+        window.addEventListener('keydown', handleEscape);
+        return () => {
+            document.removeEventListener('mousedown', handleOutside);
+            window.removeEventListener('keydown', handleEscape);
+        };
+    }, [panduanDropdownOpen]);
+
     const scrollToTarget = (href: string) => {
         const target = document.querySelector(href);
         if (!(target instanceof HTMLElement)) {
             return;
         }
 
-        if (NAV_LINKS.some((link) => link.href === href)) {
+        if (SCROLL_ANCHORS.some((anchor) => anchor === href)) {
             scrollLockUntilRef.current = Date.now() + 750;
             setActiveSection(href as NavHref);
         }
@@ -189,8 +240,12 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
                         </div>
                     </Link>
 
-                    <nav aria-label="Navigasi Publik" className="hidden md:flex items-center gap-8">
-                        {NAV_LINKS.map((item) => {
+                    <nav aria-label="Navigasi Publik" className="hidden md:flex items-center gap-7 lg:gap-8">
+                        {[
+                            { href: '#program' as NavHref, label: 'Program' },
+                            { href: '#rekening' as NavHref, label: 'Rekening Resmi' },
+                            { href: '#kalkulator' as NavHref, label: 'Kalkulator Zakat' },
+                        ].map((item) => {
                             const isActive = activeSection === item.href;
                             return (
                                 <a
@@ -215,6 +270,115 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
                                 </a>
                             );
                         })}
+
+                        {/* Dropdown Panduan & Dasar Hukum */}
+                        <div ref={panduanMenuRef} className="relative">
+                            {(() => {
+                                const isPanduanActive =
+                                    activeSection === '#panduan' || activeSection === '#landasan';
+                                return (
+                                    <>
+                                        <button
+                                            type="button"
+                                            aria-expanded={panduanDropdownOpen}
+                                            aria-haspopup="menu"
+                                            onClick={() => setPanduanDropdownOpen((prev) => !prev)}
+                                            className={`relative inline-flex items-center gap-1 text-sm font-medium transition-colors py-2 ${
+                                                isPanduanActive || panduanDropdownOpen
+                                                    ? 'text-laz-forest font-semibold'
+                                                    : 'text-laz-forest/80 hover:text-laz-forest'
+                                            }`}
+                                        >
+                                            <span>Panduan</span>
+                                            <ChevronDown
+                                                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                                                    panduanDropdownOpen ? 'rotate-180' : ''
+                                                }`}
+                                                aria-hidden="true"
+                                            />
+                                            {isPanduanActive && (
+                                                <motion.span
+                                                    layoutId="public-nav-underline"
+                                                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                                                    className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-laz-forest"
+                                                />
+                                            )}
+                                        </button>
+
+                                        <AnimatePresence>
+                                            {panduanDropdownOpen && (
+                                                <motion.div
+                                                    role="menu"
+                                                    initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                                                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                                                    exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                                                    transition={{ duration: 0.15 }}
+                                                    className="absolute left-1/2 -translate-x-1/2 mt-2 w-64 rounded-[var(--radius-card)] border border-laz-gold/45 bg-laz-surface p-1.5 shadow-xl z-50"
+                                                >
+                                                    {PANDUAN_SUBLINKS.map((sub) => {
+                                                        const isSubActive = activeSection === sub.href;
+                                                        return (
+                                                            <a
+                                                                key={sub.href}
+                                                                role="menuitem"
+                                                                href={sub.href}
+                                                                onClick={(e) => {
+                                                                    setPanduanDropdownOpen(false);
+                                                                    handleAnchorClick(e, sub.href);
+                                                                }}
+                                                                className={`block rounded-[var(--radius-button)] px-3.5 py-2.5 transition-colors ${
+                                                                    isSubActive
+                                                                        ? 'bg-laz-forest text-laz-surface'
+                                                                        : 'text-laz-forest hover:bg-laz-cream'
+                                                                }`}
+                                                            >
+                                                                <p className="text-xs font-semibold">
+                                                                    {sub.label}
+                                                                </p>
+                                                                <p
+                                                                    className={`mt-0.5 text-[11px] leading-snug ${
+                                                                        isSubActive
+                                                                            ? 'text-laz-cream/80'
+                                                                            : 'text-laz-muted'
+                                                                    }`}
+                                                                >
+                                                                    {sub.desc}
+                                                                </p>
+                                                            </a>
+                                                        );
+                                                    })}
+                                                </motion.div>
+                                            )}
+                                        </AnimatePresence>
+                                    </>
+                                );
+                            })()}
+                        </div>
+
+                        {(() => {
+                            const isActive = activeSection === '#transparansi';
+                            return (
+                                <a
+                                    href="#transparansi"
+                                    onClick={(e) => handleAnchorClick(e, '#transparansi')}
+                                    aria-current={isActive ? 'location' : undefined}
+                                    className={`relative text-sm font-medium transition-colors py-2 ${
+                                        isActive
+                                            ? 'text-laz-forest font-semibold'
+                                            : 'text-laz-forest/80 hover:text-laz-forest'
+                                    }`}
+                                >
+                                    Transparansi Dana
+                                    {isActive && (
+                                        <motion.span
+                                            layoutId="public-nav-underline"
+                                            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                                            className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-laz-forest"
+                                        />
+                                    )}
+                                </a>
+                            );
+                        })()}
                     </nav>
 
                     <div className="flex items-center gap-3">
@@ -328,7 +492,7 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
                             </p>
 
                             <nav className="mt-2 flex flex-col gap-1.5">
-                                {NAV_LINKS.map((item) => {
+                                {FLAT_NAV_LINKS.map((item) => {
                                     const isActive = activeSection === item.href;
                                     return (
                                         <a
@@ -419,7 +583,7 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
                             aria-label="Navigasi Footer"
                             className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap items-center gap-x-6 gap-y-3 text-xs sm:text-sm"
                         >
-                            {NAV_LINKS.map((item) => (
+                            {FLAT_NAV_LINKS.map((item) => (
                                 <a
                                     key={item.href}
                                     href={item.href}
