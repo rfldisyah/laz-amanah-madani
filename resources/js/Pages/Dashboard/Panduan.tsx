@@ -10,6 +10,7 @@ import {
     ShieldAlert,
 } from 'lucide-react';
 
+import LandasanHukumCards from '@/Components/zakat/LandasanHukumCards';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import type { PeranPengguna, SharedPageProps } from '@/types/database';
 
@@ -267,15 +268,15 @@ export default function Panduan() {
                 </section>
 
                 {/* Guardrails */}
-                <section className="rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-6 space-y-4">
+                <section className="rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-4 sm:p-6 space-y-4">
                     <div className="flex items-center gap-2.5">
-                        <ShieldAlert className="h-5 w-5 text-laz-warning" aria-hidden="true" />
+                        <ShieldAlert className="h-5 w-5 text-laz-warning shrink-0" aria-hidden="true" />
                         <h2 className="text-base font-bold text-laz-forest">
                             Aturan Otomatis Sistem (Mengapa Transaksi Bisa Ditolak?)
                         </h2>
                     </div>
 
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid gap-3 sm:gap-4 sm:grid-cols-2">
                         {GUARDRAILS.map((rule) => (
                             <div
                                 key={rule.title}
@@ -296,6 +297,23 @@ export default function Panduan() {
                             </div>
                         ))}
                     </div>
+                </section>
+
+                {/* Landasan Syariat & Dasar Hukum Negara */}
+                <section className="rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-4 sm:p-6 space-y-4">
+                    <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-widest text-laz-sage">
+                            Legitimasi &amp; Tata Kelola
+                        </p>
+                        <h2 className="mt-1 text-base sm:text-lg font-bold text-laz-forest">
+                            Landasan Syariat Islam &amp; Dasar Hukum Negara
+                        </h2>
+                        <p className="mt-1 text-xs sm:text-sm text-laz-muted">
+                            Acuan syariah Al-Qur&apos;an dan regulasi perundang-undangan RI yang menjadi dasar aturan operasional di atas.
+                        </p>
+                    </div>
+
+                    <LandasanHukumCards />
                 </section>
             </div>
         </DashboardLayout>

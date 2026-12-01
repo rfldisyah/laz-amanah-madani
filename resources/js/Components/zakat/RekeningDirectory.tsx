@@ -11,7 +11,7 @@ interface RekeningDirectoryProps {
 const KATEGORI_ORDER: KategoriInduk[] = ['ZAKAT', 'INFAK_SEDEKAH', 'WAKAF'];
 
 const KATEGORI_DESKRIPSI: Record<KategoriInduk, string> = {
-    ZAKAT: 'Khusus penerimaan Zakat Maal, Zakat Penghasilan, dan Zakat Fitrah. Terpisah penuh dari dana non-zakat.',
+    ZAKAT: 'Khusus penerimaan Zakat Maal, Zakat Penghasilan, dan Zakat Fitrah. Terpisah penuh dari dana non\u2011zakat.',
     INFAK_SEDEKAH: 'Penghimpunan Infak, Sedekah umum, dan dana kemanusiaan yang fleksibel untuk program sosial.',
     WAKAF: 'Rekening amanah Wakaf uang dan aset produktif yang pokok dananya dijaga kekal.',
 };
@@ -119,7 +119,7 @@ export default function RekeningDirectory({ rekeningResmi }: RekeningDirectoryPr
                 })}
             </div>
 
-            <p className="text-sm text-laz-muted max-w-2xl">
+            <p className="text-sm text-laz-muted max-w-3xl">
                 {KATEGORI_DESKRIPSI[activeKategori]}
             </p>
 
