@@ -242,7 +242,7 @@ export default function Home({
         <PublicLayout title="Portal Publik">
             <div ref={containerRef}>
                 {/* Hero Section */}
-                <section className="relative overflow-hidden py-8 sm:py-16 lg:py-24 border-b border-laz-gold/30 bg-[radial-gradient(ellipse_at_top_right,_rgba(200,180,138,0.18),_transparent_60%)]">
+                <section className="relative overflow-hidden pt-6 pb-10 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-20 border-b border-laz-gold/30 bg-[radial-gradient(ellipse_at_top_right,_rgba(200,180,138,0.18),_transparent_60%)]">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start lg:items-center">
                         <div className="lg:col-span-7 space-y-4 sm:space-y-6">
                             <div className="gsap-hero-item inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-laz-gold/50 bg-laz-surface/90 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-semibold text-laz-forest shadow-xs">
@@ -250,8 +250,12 @@ export default function Home({
                                 <span>Lembaga Amil Zakat &bull; Kota Pekanbaru</span>
                             </div>
 
-                            <h1 className="gsap-hero-item text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-laz-forest leading-[1.16]">
-                                Amanah Pengelolaan Zakat, Infak, dan Wakaf Kota Pekanbaru.
+                            <h1 className="gsap-hero-item text-3xl sm:text-4xl lg:text-[3.35rem] font-bold tracking-tight text-laz-forest leading-[1.15]">
+                                Amanah Pengelolaan{' '}
+                                <span className="font-serif italic font-semibold text-laz-sage pr-1.5 sm:pr-2">
+                                    Zakat, Infak, dan Wakaf
+                                </span>{' '}
+                                Kota Pekanbaru.
                             </h1>
                             <p className="gsap-hero-item text-xs sm:text-lg text-laz-muted max-w-2xl leading-relaxed">
                                 Setiap rupiah terhimpun dicatat pada rekening terpisah sesuai akad syariah, diawasi batas maksimal hak Amil 12,5%, dan disalurkan kepada 8 golongan Asnaf yang terverifikasi.
@@ -351,7 +355,7 @@ export default function Home({
                 </section>
 
                 {/* Rekapitulasi per Akad */}
-                <section className="gsap-scroll-section py-10 sm:py-20 bg-laz-surface border-b border-laz-gold/30">
+                <section className="gsap-scroll-section py-8 sm:py-12 lg:py-14 bg-laz-surface border-b border-laz-gold/30">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
                         <div className="gsap-scroll-item max-w-2xl">
                             <h2 className="text-xl sm:text-3xl font-bold tracking-tight text-laz-forest">
@@ -407,7 +411,7 @@ export default function Home({
                 </section>
 
                 {/* Etalase Program Penyaluran Aktif */}
-                <section id="program" className="gsap-scroll-section scroll-mt-16 sm:scroll-mt-18 py-10 sm:py-20 lg:py-24 bg-laz-surface border-b border-laz-gold/30">
+                <section id="program" className="gsap-scroll-section scroll-mt-16 sm:scroll-mt-18 py-8 sm:py-12 lg:py-14 bg-laz-surface border-b border-laz-gold/30">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
                         <div className="gsap-scroll-item flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
                             <div className="max-w-2xl">
@@ -463,7 +467,7 @@ export default function Home({
                 </section>
 
                 {/* Direktori Rekening Resmi */}
-                <section id="rekening" className="gsap-scroll-section scroll-mt-16 sm:scroll-mt-18 py-14 sm:py-20 lg:py-24 border-b border-laz-gold/30">
+                <section id="rekening" className="gsap-scroll-section scroll-mt-16 sm:scroll-mt-18 py-8 sm:py-12 lg:py-14 border-b border-laz-gold/30">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
                         <div className="gsap-scroll-item max-w-2xl">
                             <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-laz-sage">
@@ -484,7 +488,7 @@ export default function Home({
                 </section>
 
                 {/* Kalkulator Zakat */}
-                <section id="kalkulator" className="gsap-scroll-section scroll-mt-16 sm:scroll-mt-18 py-14 sm:py-20 lg:py-24 bg-laz-surface border-b border-laz-gold/30">
+                <section id="kalkulator" className="gsap-scroll-section scroll-mt-16 sm:scroll-mt-18 py-8 sm:py-12 lg:py-14 bg-laz-surface border-b border-laz-gold/30">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
                         <div className="gsap-scroll-item max-w-2xl">
                             <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-laz-sage">
@@ -505,7 +509,7 @@ export default function Home({
                 </section>
 
                 {/* Panduan & Tata Cara Donatur */}
-                <section id="panduan" className="gsap-scroll-section scroll-mt-16 sm:scroll-mt-18 py-14 sm:py-20 lg:py-24 bg-laz-cream border-b border-laz-gold/30">
+                <section id="panduan" className="gsap-scroll-section scroll-mt-16 sm:scroll-mt-18 py-8 sm:py-12 lg:py-14 bg-laz-cream border-b border-laz-gold/30">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
                         <div className="gsap-scroll-item max-w-2xl">
                             <p className="text-xs font-semibold uppercase tracking-widest text-laz-sage">
@@ -611,7 +615,7 @@ export default function Home({
                 </section>
 
                 {/* Transparansi Publik: 8 Asnaf & Tabel Tersamar */}
-                <section id="transparansi" className="gsap-scroll-section scroll-mt-16 sm:scroll-mt-18 py-14 sm:py-20 lg:py-24">
+                <section id="transparansi" className="gsap-scroll-section scroll-mt-16 sm:scroll-mt-18 py-8 sm:py-12 lg:py-14">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
                         <div className="gsap-scroll-item max-w-2xl">
                             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-laz-forest">

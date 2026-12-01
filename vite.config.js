@@ -19,6 +19,10 @@ export default defineConfig({
                 bunny('JetBrains Mono', {
                     weights: [400, 500, 600],
                 }),
+                bunny('Playfair Display', {
+                    weights: [600, 700],
+                    styles: ['italic'],
+                }),
             ],
         }),
         react(),
