@@ -166,3 +166,67 @@ html.dark .focus\:border-laz-forest:focus {
 html.dark :focus-visible {
     outline-color: #D4C096;
 }
+
+@page {
+    size: A4 portrait;
+    margin: 14mm 12mm 16mm 12mm;
+}
+
+@media print {
+    html,
+    html.dark,
+    body {
+        background-color: #ffffff !important;
+        color: #1e3b2f !important;
+        color-scheme: light !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    html.dark {
+        --color-laz-cream: #ffffff;
+        --color-laz-surface: #ffffff;
+        --color-laz-muted: #4b5563;
+        --color-laz-sage: #5c6b53;
+        --color-laz-gold: #b89f6d;
+        --color-laz-danger: #9e3b33;
+        --color-laz-warning: #926625;
+    }
+
+    html.dark .text-laz-forest,
+    html.dark .text-laz-forest\/90,
+    html.dark .text-laz-forest\/85,
+    html.dark .text-laz-forest\/80 {
+        color: #1e3b2f !important;
+    }
+
+    html.dark .text-laz-surface {
+        color: #ffffff !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-shadow: none !important;
+        text-shadow: none !important;
+        backdrop-filter: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .gsap-dash-card,
+    .gsap-amil-bar {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .print-avoid-break,
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+}

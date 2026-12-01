@@ -20,11 +20,17 @@ import {
     X,
 } from 'lucide-react';
 import { type ComponentType, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import {
+    PrintReportFooter,
+    PrintReportHeader,
+    type PrintReportMeta,
+} from '@/Components/ui/PrintReportChrome';
 import ThemeToggle from '@/Components/ui/ThemeToggle';
 import type { PeranPengguna, SharedPageProps } from '@/types/database';
 
 interface DashboardLayoutProps {
     title: string;
+    printMeta?: PrintReportMeta;
     children: ReactNode;
 }
 
@@ -79,7 +85,7 @@ function getRoleNavItems(peran: PeranPengguna): NavItem[] {
     }
 }
 
-export default function DashboardLayout({ title, children }: DashboardLayoutProps) {
+export default function DashboardLayout({ title, printMeta, children }: DashboardLayoutProps) {
     const { auth } = usePage<SharedPageProps>().props;
     const user = auth.user;
     const currentUrl = usePage().url;
@@ -207,13 +213,13 @@ export default function DashboardLayout({ title, children }: DashboardLayoutProp
     };
 
     return (
-        <div className="min-h-screen bg-laz-cream text-laz-forest flex overflow-x-clip">
+        <div className="min-h-screen bg-laz-cream text-laz-forest flex overflow-x-clip print:block print:min-h-0 print:bg-white">
             <Head title={title} />
 
             {/* Desktop Sidebar */}
             <aside
                 aria-label="Navigasi Operasional"
-                className={`hidden lg:flex lg:flex-col lg:sticky lg:top-0 lg:h-screen bg-laz-forest text-laz-cream shrink-0 border-r border-laz-gold/20 transition-[width] duration-200 ${
+                className={`hidden lg:flex lg:flex-col lg:sticky lg:top-0 lg:h-screen bg-laz-forest text-laz-cream shrink-0 border-r border-laz-gold/20 transition-[width] duration-200 print:hidden ${
                     collapsed ? 'lg:w-20' : 'lg:w-72'
                 }`}
             >
@@ -274,7 +280,7 @@ export default function DashboardLayout({ title, children }: DashboardLayoutProp
             {/* Mobile Drawer */}
             <AnimatePresence>
                 {mobileMenuOpen && (
-                    <div className="fixed inset-0 z-50 lg:hidden flex">
+                    <div className="fixed inset-0 z-50 lg:hidden flex print:hidden">
                         <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
@@ -350,7 +356,7 @@ export default function DashboardLayout({ title, children }: DashboardLayoutProp
 
             {/* Main Content Column */}
             <div className="flex-1 flex flex-col min-w-0">
-                <header className="sticky top-0 z-30 bg-laz-surface/90 backdrop-blur-md border-b border-laz-gold/35 shadow-[0_1px_12px_-4px_rgba(30,59,47,0.08)] px-4 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-3 sm:gap-4">
+                <header className="print:hidden sticky top-0 z-30 bg-laz-surface/90 backdrop-blur-md border-b border-laz-gold/35 shadow-[0_1px_12px_-4px_rgba(30,59,47,0.08)] px-4 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-3 sm:gap-4">
                     <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
                         <motion.button
                             ref={menuButtonRef}
@@ -428,9 +434,11 @@ export default function DashboardLayout({ title, children }: DashboardLayoutProp
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.22, ease: 'easeOut' }}
-                    className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto"
+                    className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto print:p-0 print:max-w-none"
                 >
+                    {printMeta && <PrintReportHeader meta={printMeta} user={user} />}
                     {children}
+                    {printMeta && <PrintReportFooter meta={printMeta} user={user} />}
                 </motion.main>
             </div>
         </div>

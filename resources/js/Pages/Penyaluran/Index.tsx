@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 
 import CustomSelect from '@/Components/ui/CustomSelect';
+import { PrintButton } from '@/Components/ui/PrintReportChrome';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import {
     formatRupiah,
@@ -718,11 +719,18 @@ export default function PenyaluranIndex({
     };
 
     return (
-        <DashboardLayout title="Draft SK">
+        <DashboardLayout
+            title="Draft SK"
+            printMeta={{
+                title: 'Laporan Daftar Pengajuan SK Penyaluran',
+                subtitle: 'Rekapitulasi dokumen SK penyaluran dana ZISWAF dan jumlah penerima manfaat',
+                filterSummary: `Status SK: ${localStatus}`,
+            }}
+        >
             <Head title="Draft SK" />
 
             <div className="space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="print:hidden flex flex-wrap items-center justify-between gap-4">
                     <div>
                         <h1 className="text-2xl font-bold text-laz-forest">
                             Pengajuan SK & Rincian Penyaluran
@@ -732,15 +740,18 @@ export default function PenyaluranIndex({
                             daftar penerima terverifikasi layak.
                         </p>
                     </div>
-                    <motion.button
-                        type="button"
-                        onClick={() => setModalDraft(true)}
-                        whileTap={{ scale: 0.97 }}
-                        className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] bg-laz-forest px-5 py-2.5 text-sm font-semibold text-laz-surface shadow-sm transition-colors hover:bg-laz-forest-hover"
-                    >
-                        <FilePlus2 className="h-4 w-4" aria-hidden="true" />
-                        Buat Draft SK
-                    </motion.button>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                        <PrintButton label="Cetak Daftar SK" />
+                        <motion.button
+                            type="button"
+                            onClick={() => setModalDraft(true)}
+                            whileTap={{ scale: 0.97 }}
+                            className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] bg-laz-forest px-5 py-2.5 text-sm font-semibold text-laz-surface shadow-sm transition-colors hover:bg-laz-forest-hover"
+                        >
+                            <FilePlus2 className="h-4 w-4" aria-hidden="true" />
+                            Buat Draft SK
+                        </motion.button>
+                    </div>
                 </div>
 
                 {/* Amil Quota Banner */}
@@ -811,7 +822,7 @@ export default function PenyaluranIndex({
                     )}
                 </AnimatePresence>
 
-                <div className="flex flex-col gap-2.5 rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-3 sm:p-4">
+                <div className="print:hidden flex flex-col gap-2.5 rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-3 sm:p-4">
                     <div className="relative min-w-0 flex-1 sm:min-w-52">
                         <Search
                             className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-laz-muted"
@@ -856,7 +867,7 @@ export default function PenyaluranIndex({
 
                 <div className="overflow-hidden rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface">
                     {/* Mobile Card View */}
-                    <div className="divide-y divide-laz-gold/20 md:hidden">
+                    <div className="divide-y divide-laz-gold/20 md:hidden print:hidden">
                         {penyaluran.data.length === 0 ? (
                             <p className="px-4 py-10 text-center text-sm text-laz-muted">
                                 Tidak ada dokumen SK penyaluran.
@@ -930,7 +941,7 @@ export default function PenyaluranIndex({
                     </div>
 
                     {/* Desktop Table View */}
-                    <div className="hidden overflow-x-auto md:block">
+                    <div className="hidden overflow-x-auto md:block print:block print:overflow-visible">
                         <table className="w-full text-sm">
                             <thead>
                                 <tr className="border-b border-laz-gold/25 bg-laz-cream/60">
@@ -949,7 +960,7 @@ export default function PenyaluranIndex({
                                     <th className="px-4 py-3 text-left font-semibold text-laz-forest">
                                         Status
                                     </th>
-                                    <th className="px-4 py-3 text-left font-semibold text-laz-forest">
+                                    <th className="px-4 py-3 text-left font-semibold text-laz-forest print:hidden">
                                         Aksi
                                     </th>
                                 </tr>
@@ -1006,7 +1017,7 @@ export default function PenyaluranIndex({
                                                     }
                                                 />
                                             </td>
-                                            <td className="px-4 py-3">
+                                            <td className="px-4 py-3 print:hidden">
                                                 <motion.button
                                                     type="button"
                                                     onClick={() =>
@@ -1035,7 +1046,7 @@ export default function PenyaluranIndex({
                     </div>
 
                     {penyaluran.last_page > 1 && (
-                        <div className="flex flex-col gap-2 border-t border-laz-gold/25 px-4 py-3 text-xs text-laz-muted sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
+                        <div className="print:hidden flex flex-col gap-2 border-t border-laz-gold/25 px-4 py-3 text-xs text-laz-muted sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
                             <span>
                                 Halaman {penyaluran.current_page} dari{' '}
                                 {penyaluran.last_page} (total {penyaluran.total}{' '}

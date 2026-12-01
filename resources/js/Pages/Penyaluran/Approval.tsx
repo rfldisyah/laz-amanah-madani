@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 
 import CustomSelect from '@/Components/ui/CustomSelect';
+import { PrintButton } from '@/Components/ui/PrintReportChrome';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { formatRupiah, formatTanggalId } from '@/lib/formatters';
 import type {
@@ -169,11 +170,18 @@ export default function PenyaluranApproval({
     };
 
     return (
-        <DashboardLayout title="Otorisasi SK">
+        <DashboardLayout
+            title="Otorisasi SK"
+            printMeta={{
+                title: 'Laporan Otorisasi Pimpinan & Pencairan Dana SK',
+                subtitle: 'Rekapitulasi status persetujuan dan realisasi pencairan SK penyaluran ZISWAF',
+                filterSummary: `Status SK: ${localStatus}`,
+            }}
+        >
             <Head title="Otorisasi SK" />
 
             <div className="space-y-6">
-                <div>
+                <div className="print:hidden">
                     <h1 className="text-2xl font-bold text-laz-forest">
                         Otorisasi Pimpinan & Pencairan Dana
                     </h1>
@@ -248,7 +256,7 @@ export default function PenyaluranApproval({
                 </AnimatePresence>
 
                 {/* Filters */}
-                <div className="flex flex-col gap-2.5 rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-3 sm:p-4">
+                <div className="print:hidden flex flex-col gap-2.5 rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-3 sm:p-4">
                     <div className="relative min-w-0 flex-1 sm:min-w-52">
                         <Search
                             className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-laz-muted"
@@ -288,13 +296,15 @@ export default function PenyaluranApproval({
                         >
                             Terapkan
                         </button>
+
+                        <PrintButton label="Cetak SK" />
                     </div>
                 </div>
 
                 {/* Table */}
                 <div className="overflow-hidden rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface">
                     {/* Mobile Card View */}
-                    <div className="divide-y divide-laz-gold/20 md:hidden">
+                    <div className="divide-y divide-laz-gold/20 md:hidden print:hidden">
                         {penyaluran.data.length === 0 ? (
                             <p className="px-4 py-10 text-center text-sm text-laz-muted">
                                 Tidak ada dokumen SK ditemukan.
@@ -430,7 +440,7 @@ export default function PenyaluranApproval({
                     </div>
 
                     {/* Desktop Table View */}
-                    <div className="hidden overflow-x-auto md:block">
+                    <div className="hidden overflow-x-auto md:block print:block print:overflow-visible">
                         <table className="w-full text-sm">
                             <thead>
                                 <tr className="border-b border-laz-gold/25 bg-laz-cream/60">
@@ -446,7 +456,7 @@ export default function PenyaluranApproval({
                                     <th className="px-4 py-3 text-left font-semibold text-laz-forest">
                                         Status
                                     </th>
-                                    <th className="px-4 py-3 text-left font-semibold text-laz-forest">
+                                    <th className="px-4 py-3 text-left font-semibold text-laz-forest print:hidden">
                                         Otorisasi & Aksi
                                     </th>
                                 </tr>
@@ -535,7 +545,7 @@ export default function PenyaluranApproval({
                                                         </p>
                                                     )}
                                                 </td>
-                                                <td className="px-4 py-3 whitespace-nowrap">
+                                                <td className="px-4 py-3 whitespace-nowrap print:hidden">
                                                     <div className="flex items-center gap-2">
                                                         <button
                                                             type="button"
@@ -618,7 +628,7 @@ export default function PenyaluranApproval({
                     </div>
 
                     {penyaluran.last_page > 1 && (
-                        <div className="flex flex-col gap-2 border-t border-laz-gold/25 px-4 py-3 text-xs text-laz-muted sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
+                        <div className="print:hidden flex flex-col gap-2 border-t border-laz-gold/25 px-4 py-3 text-xs text-laz-muted sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
                             <span>
                                 Halaman {penyaluran.current_page} dari{' '}
                                 {penyaluran.last_page} (total {penyaluran.total}{' '}

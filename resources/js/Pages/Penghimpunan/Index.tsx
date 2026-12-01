@@ -2,6 +2,7 @@ import { Link, useForm, usePage } from '@inertiajs/react';
 import { AlertCircle, CheckCircle2, Info } from 'lucide-react';
 import { type FormEvent, useMemo } from 'react';
 import CustomSelect from '@/Components/ui/CustomSelect';
+import { PrintButton } from '@/Components/ui/PrintReportChrome';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { formatRupiah, formatTanggalId, KATEGORI_INDUK_LABELS } from '@/lib/formatters';
 import type {
@@ -107,7 +108,13 @@ export default function PenghimpunanIndex({
     const dbError = pageErrors.db_error;
 
     return (
-        <DashboardLayout title="Penghimpunan">
+        <DashboardLayout
+            title="Penghimpunan"
+            printMeta={{
+                title: 'Laporan Riwayat Transaksi Penghimpunan ZISWAF',
+                subtitle: 'Daftar setoran masuk muzaki beserta nomor kuitansi dan rekening tujuan',
+            }}
+        >
             <div className="space-y-8">
                 {flash.success && (
                     <div
@@ -135,7 +142,7 @@ export default function PenghimpunanIndex({
                 {/* Form Pencatatan via sp_catat_penghimpunan */}
                 <section
                     aria-labelledby="form-penghimpunan-heading"
-                    className="bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-6 sm:p-8"
+                    className="print:hidden bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-6 sm:p-8"
                 >
                     <div className="pb-5 border-b border-laz-gold/25 flex flex-wrap items-center justify-between gap-4">
                         <div>
@@ -322,13 +329,16 @@ export default function PenghimpunanIndex({
                     aria-labelledby="riwayat-penghimpunan-heading"
                     className="bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 overflow-hidden"
                 >
-                    <div className="p-4 sm:p-6 border-b border-laz-gold/25">
-                        <h3 id="riwayat-penghimpunan-heading" className="text-base font-bold text-laz-forest">
-                            Riwayat Transaksi Penghimpunan Terbaru
-                        </h3>
-                        <p className="mt-1 text-xs sm:text-sm text-laz-muted">
-                            Diurutkan dari kuitansi terbaru (paginasi 15 baris per halaman).
-                        </p>
+                    <div className="p-4 sm:p-6 border-b border-laz-gold/25 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h3 id="riwayat-penghimpunan-heading" className="text-base font-bold text-laz-forest">
+                                Riwayat Transaksi Penghimpunan Terbaru
+                            </h3>
+                            <p className="mt-1 text-xs sm:text-sm text-laz-muted">
+                                Diurutkan dari kuitansi terbaru (paginasi 15 baris per halaman).
+                            </p>
+                        </div>
+                        <PrintButton label="Cetak Riwayat" />
                     </div>
 
                     {riwayat.data.length === 0 ? (
@@ -338,7 +348,7 @@ export default function PenghimpunanIndex({
                     ) : (
                         <>
                             {/* Mobile Card View */}
-                            <div className="md:hidden divide-y divide-laz-gold/20">
+                            <div className="md:hidden print:hidden divide-y divide-laz-gold/20">
                                 {riwayat.data.map((row) => (
                                     <article key={`mob-${row.id_penghimpunan}`} className="p-4 space-y-2.5">
                                         <div className="flex items-start justify-between gap-2.5">
@@ -379,7 +389,7 @@ export default function PenghimpunanIndex({
                             </div>
 
                             {/* Desktop Table View */}
-                            <div className="hidden md:block overflow-x-auto">
+                            <div className="hidden md:block print:block print:overflow-visible overflow-x-auto">
                                 <table className="w-full text-left border-collapse text-sm">
                                     <thead>
                                         <tr className="bg-laz-cream/70 border-b border-laz-gold/30 text-xs font-semibold uppercase tracking-wider text-laz-muted">
@@ -439,7 +449,7 @@ export default function PenghimpunanIndex({
                     )}
 
                     {riwayat.last_page > 1 && (
-                        <div className="px-5 py-4 border-t border-laz-gold/25 flex items-center justify-between text-xs text-laz-muted">
+                        <div className="print:hidden px-5 py-4 border-t border-laz-gold/25 flex items-center justify-between text-xs text-laz-muted">
                             <span>
                                 Halaman {riwayat.current_page} dari {riwayat.last_page} (total {riwayat.total} transaksi)
                             </span>

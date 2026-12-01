@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { AlertCircle, CheckCircle2, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { type FormEvent, useEffect, useState } from 'react';
 import CustomSelect from '@/Components/ui/CustomSelect';
+import { PrintButton } from '@/Components/ui/PrintReportChrome';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import type { Muzaki, Paginator, SharedPageProps, TipeMuzaki } from '@/types/database';
 
@@ -96,7 +97,14 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
     };
 
     return (
-        <DashboardLayout title="Data Muzaki">
+        <DashboardLayout
+            title="Data Muzaki"
+            printMeta={{
+                title: 'Laporan Direktori Data Muzaki',
+                subtitle: 'Daftar wajib zakat dan donatur terdaftar di LAZ Amanah Madani',
+                filterSummary: `Tipe: ${tipeFilter}`,
+            }}
+        >
             <div className="space-y-6">
                 {flash.success && (
                     <div
@@ -119,7 +127,7 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
                 )}
 
                 {/* Filter & Tambah */}
-                <div className="bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
+                <div className="print:hidden bg-laz-surface rounded-[var(--radius-card)] border border-laz-gold/35 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
                     <form
                         onSubmit={(e) => {
                             e.preventDefault();
@@ -167,14 +175,17 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
                         </div>
                     </form>
 
-                    <button
-                        type="button"
-                        onClick={openCreateModal}
-                        className="min-h-10 sm:min-h-11 px-4 sm:px-5 py-2 rounded-[var(--radius-button)] bg-laz-forest hover:bg-laz-forest-hover text-laz-surface text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
-                    >
-                        <Plus className="w-4 h-4" aria-hidden="true" />
-                        <span>Tambah Muzaki</span>
-                    </button>
+                    <div className="flex items-center gap-2.5">
+                        <PrintButton label="Cetak Data" />
+                        <button
+                            type="button"
+                            onClick={openCreateModal}
+                            className="min-h-10 sm:min-h-11 px-4 sm:px-5 py-2 rounded-[var(--radius-button)] bg-laz-forest hover:bg-laz-forest-hover text-laz-surface text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                        >
+                            <Plus className="w-4 h-4" aria-hidden="true" />
+                            <span>Tambah Muzaki</span>
+                        </button>
+                    </div>
                 </div>
 
                 {/* Tabel Muzaki */}
@@ -186,7 +197,7 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
                     ) : (
                         <>
                             {/* Mobile Card View */}
-                            <div className="md:hidden divide-y divide-laz-gold/20">
+                            <div className="md:hidden print:hidden divide-y divide-laz-gold/20">
                                 {muzaki.data.map((item) => (
                                     <article key={`mob-${item.id_muzaki}`} className="p-4 space-y-2.5">
                                         <div className="flex items-start justify-between gap-2.5">
@@ -241,7 +252,7 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
                             </div>
 
                             {/* Desktop Table View */}
-                            <div className="hidden md:block overflow-x-auto">
+                            <div className="hidden md:block print:block print:overflow-visible overflow-x-auto">
                                 <table className="w-full text-left border-collapse text-sm">
                                     <thead>
                                         <tr className="bg-laz-cream/70 border-b border-laz-gold/30 text-xs font-semibold uppercase tracking-wider text-laz-muted">
@@ -249,7 +260,7 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
                                             <th className="py-3.5 px-5">Tipe</th>
                                             <th className="py-3.5 px-5">NIK / NPWP</th>
                                             <th className="py-3.5 px-5">Kontak &amp; Alamat</th>
-                                            <th className="py-3.5 px-5 text-right">Aksi</th>
+                                            <th className="py-3.5 px-5 text-right print:hidden">Aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-laz-gold/20">
@@ -282,7 +293,7 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
                                                         {item.alamat ?? '-'}
                                                     </p>
                                                 </td>
-                                                <td className="py-4 px-5 whitespace-nowrap text-right">
+                                                <td className="py-4 px-5 whitespace-nowrap text-right print:hidden">
                                                     <div className="inline-flex items-center gap-2">
                                                         <button
                                                             type="button"
@@ -311,7 +322,7 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
                     )}
 
                     {muzaki.last_page > 1 && (
-                        <div className="px-5 py-4 border-t border-laz-gold/25 flex items-center justify-between text-xs text-laz-muted">
+                        <div className="print:hidden px-5 py-4 border-t border-laz-gold/25 flex items-center justify-between text-xs text-laz-muted">
                             <span>
                                 Halaman {muzaki.current_page} dari {muzaki.last_page} (total {muzaki.total} muzaki)
                             </span>

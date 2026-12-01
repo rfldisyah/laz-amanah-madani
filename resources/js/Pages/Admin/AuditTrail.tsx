@@ -3,6 +3,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { Lock, Search } from 'lucide-react';
 
 import CustomSelect from '@/Components/ui/CustomSelect';
+import { PrintButton } from '@/Components/ui/PrintReportChrome';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { formatTanggalId } from '@/lib/formatters';
 import type { AksiAudit, LogAudit, Paginator } from '@/types/database';
@@ -31,11 +32,18 @@ export default function AuditTrail({ logs, filters }: AuditTrailProps) {
     };
 
     return (
-        <DashboardLayout title="Audit Trail">
+        <DashboardLayout
+            title="Audit Trail"
+            printMeta={{
+                title: 'Laporan Audit Trail Sistem (Read-Only)',
+                subtitle: 'Rekam jejak perubahan data penting yang tercatat otomatis oleh sistem',
+                filterSummary: `Aksi: ${aksi}`,
+            }}
+        >
             <Head title="Audit Trail" />
 
             <div className="space-y-4 sm:space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+                <div className="print:hidden flex flex-wrap items-center justify-between gap-3 sm:gap-4">
                     <div>
                         <h1 className="text-xl font-bold text-laz-forest sm:text-2xl">
                             Audit Trail Sistem (Read-Only)
@@ -52,7 +60,7 @@ export default function AuditTrail({ logs, filters }: AuditTrailProps) {
                 </div>
 
                 {/* Filter Bar */}
-                <div className="flex flex-col gap-2.5 rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-3 sm:p-4">
+                <div className="print:hidden flex flex-col gap-2.5 rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-3 sm:p-4">
                     <div className="relative min-w-0 flex-1 sm:min-w-52">
                         <Search
                             className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-laz-muted"
@@ -91,13 +99,15 @@ export default function AuditTrail({ logs, filters }: AuditTrailProps) {
                         >
                             Terapkan
                         </button>
+
+                        <PrintButton label="Cetak Audit" />
                     </div>
                 </div>
 
                 {/* Read-only Audit Table */}
                 <div className="overflow-hidden rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface">
                     {/* Mobile Card View */}
-                    <div className="divide-y divide-laz-gold/20 md:hidden">
+                    <div className="divide-y divide-laz-gold/20 md:hidden print:hidden">
                         {logs.data.length === 0 ? (
                             <p className="px-4 py-10 text-center text-sm text-laz-muted">
                                 Tidak ada log audit sesuai filter.
@@ -148,7 +158,7 @@ export default function AuditTrail({ logs, filters }: AuditTrailProps) {
                     </div>
 
                     {/* Desktop Table View */}
-                    <div className="hidden overflow-x-auto md:block">
+                    <div className="hidden overflow-x-auto md:block print:block print:overflow-visible">
                         <table className="w-full text-sm">
                             <thead>
                                 <tr className="border-b border-laz-gold/25 bg-laz-cream/60">
@@ -225,7 +235,7 @@ export default function AuditTrail({ logs, filters }: AuditTrailProps) {
                     </div>
 
                     {logs.last_page > 1 && (
-                        <div className="flex flex-col gap-2 border-t border-laz-gold/25 px-4 py-3 text-xs text-laz-muted sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
+                        <div className="print:hidden flex flex-col gap-2 border-t border-laz-gold/25 px-4 py-3 text-xs text-laz-muted sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
                             <span>
                                 Halaman {logs.current_page} dari{' '}
                                 {logs.last_page} (total {logs.total} entri)

@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ShieldAlert, ShieldCheck } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
+import { PrintButton } from '@/Components/ui/PrintReportChrome';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { formatRupiah, formatTanggalId, KATEGORI_BADGE_STYLES, KATEGORI_INDUK_LABELS } from '@/lib/formatters';
 import type {
@@ -89,7 +90,14 @@ export default function DashboardIndex({
               : 'AMAN';
 
     return (
-        <DashboardLayout title="Dashboard">
+        <DashboardLayout
+            title="Dashboard"
+            printMeta={{
+                title: 'Laporan Ringkasan Saldo & Operasional ZISWAF',
+                subtitle: 'Rekapitulasi Induk Dana, Status Batas Hak Amil (12,5%), dan Saldo Kantong Dana Aktif',
+                filterSummary: `Akad: ${FILTER_OPTIONS.find((opt) => opt.value === kategoriFilter)?.label ?? 'Semua Akad'}`,
+            }}
+        >
             <div ref={containerRef} className="space-y-5 sm:space-y-8">
                 {/* Identitas Staf & Antrian Operasional Nyata */}
                 <section
@@ -289,37 +297,40 @@ export default function DashboardIndex({
                             </p>
                         </div>
 
-                        <div
-                            role="tablist"
-                            aria-label="Filter Kantong Saldo per Akad"
-                            className="grid grid-cols-2 sm:inline-flex gap-1.5 p-1 rounded-[var(--radius-card)] bg-laz-cream border border-laz-gold/40 w-full sm:w-auto"
-                        >
-                            {FILTER_OPTIONS.map((opt) => {
-                                const isActive = kategoriFilter === opt.value;
-                                return (
-                                    <button
-                                        key={opt.value}
-                                        type="button"
-                                        role="tab"
-                                        aria-selected={isActive}
-                                        onClick={() => setKategoriFilter(opt.value)}
-                                        className={`relative min-h-9 sm:min-h-10 px-3 py-1.5 rounded-[var(--radius-button)] text-[11px] sm:text-xs font-semibold transition-colors text-center whitespace-nowrap ${
-                                            isActive
-                                                ? 'text-laz-surface'
-                                                : 'text-laz-forest hover:text-laz-sage'
-                                        }`}
-                                    >
-                                        {isActive && (
-                                            <motion.span
-                                                layoutId="kantong-filter-tab"
-                                                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                                                className="absolute inset-0 rounded-[var(--radius-button)] bg-laz-forest"
-                                            />
-                                        )}
-                                        <span className="relative z-10">{opt.label}</span>
-                                    </button>
-                                );
-                            })}
+                        <div className="print:hidden flex flex-col sm:flex-row sm:items-center gap-2.5">
+                            <div
+                                role="tablist"
+                                aria-label="Filter Kantong Saldo per Akad"
+                                className="grid grid-cols-2 sm:inline-flex gap-1.5 p-1 rounded-[var(--radius-card)] bg-laz-cream border border-laz-gold/40 w-full sm:w-auto"
+                            >
+                                {FILTER_OPTIONS.map((opt) => {
+                                    const isActive = kategoriFilter === opt.value;
+                                    return (
+                                        <button
+                                            key={opt.value}
+                                            type="button"
+                                            role="tab"
+                                            aria-selected={isActive}
+                                            onClick={() => setKategoriFilter(opt.value)}
+                                            className={`relative min-h-9 sm:min-h-10 px-3 py-1.5 rounded-[var(--radius-button)] text-[11px] sm:text-xs font-semibold transition-colors text-center whitespace-nowrap ${
+                                                isActive
+                                                    ? 'text-laz-surface'
+                                                    : 'text-laz-forest hover:text-laz-sage'
+                                            }`}
+                                        >
+                                            {isActive && (
+                                                <motion.span
+                                                    layoutId="kantong-filter-tab"
+                                                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                                                    className="absolute inset-0 rounded-[var(--radius-button)] bg-laz-forest"
+                                                />
+                                            )}
+                                            <span className="relative z-10">{opt.label}</span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                            <PrintButton label="Cetak Laporan" />
                         </div>
                     </div>
 

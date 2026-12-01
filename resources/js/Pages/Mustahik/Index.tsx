@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 
 import CustomSelect from '@/Components/ui/CustomSelect';
+import { PrintButton } from '@/Components/ui/PrintReportChrome';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { formatTanggalId } from '@/lib/formatters';
 import type {
@@ -590,11 +591,18 @@ export default function MustahikIndex({
     };
 
     return (
-        <DashboardLayout title="Mustahik">
+        <DashboardLayout
+            title="Mustahik"
+            printMeta={{
+                title: 'Laporan Data Mustahik & Status Verifikasi',
+                subtitle: 'Daftar calon penerima bantuan 8 asnaf beserta status kelayakan survei',
+                filterSummary: `Status: ${localStatus}`,
+            }}
+        >
             <Head title="Mustahik" />
 
             <div className="space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="print:hidden flex flex-wrap items-center justify-between gap-4">
                     <div>
                         <h1 className="text-2xl font-bold text-laz-forest">
                             Mustahik & Survei Lapangan
@@ -604,15 +612,18 @@ export default function MustahikIndex({
                             acara verifikasi lapangan.
                         </p>
                     </div>
-                    <motion.button
-                        type="button"
-                        onClick={() => setModalDaftar(true)}
-                        whileTap={{ scale: 0.97 }}
-                        className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] bg-laz-forest px-5 py-2.5 text-sm font-semibold text-laz-surface shadow-sm transition-colors hover:bg-laz-forest-hover"
-                    >
-                        <UserPlus className="h-4 w-4" aria-hidden="true" />
-                        Daftar Mustahik Baru
-                    </motion.button>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                        <PrintButton label="Cetak Data" />
+                        <motion.button
+                            type="button"
+                            onClick={() => setModalDaftar(true)}
+                            whileTap={{ scale: 0.97 }}
+                            className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-button)] bg-laz-forest px-5 py-2.5 text-sm font-semibold text-laz-surface shadow-sm transition-colors hover:bg-laz-forest-hover"
+                        >
+                            <UserPlus className="h-4 w-4" aria-hidden="true" />
+                            Daftar Mustahik Baru
+                        </motion.button>
+                    </div>
                 </div>
 
                 <AnimatePresence>
@@ -652,7 +663,7 @@ export default function MustahikIndex({
                     )}
                 </AnimatePresence>
 
-                <div className="flex flex-col lg:flex-row lg:items-end gap-3 rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-4">
+                <div className="print:hidden flex flex-col lg:flex-row lg:items-end gap-3 rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface p-4">
                     <div className="relative flex-1">
                         <Search
                             className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-laz-muted"
@@ -711,7 +722,7 @@ export default function MustahikIndex({
 
                 <div className="overflow-hidden rounded-[var(--radius-card)] border border-laz-gold/35 bg-laz-surface">
                     {/* Mobile Card View */}
-                    <div className="md:hidden divide-y divide-laz-gold/20">
+                    <div className="md:hidden print:hidden divide-y divide-laz-gold/20">
                         {mustahik.data.length === 0 ? (
                             <p className="px-4 py-8 text-center text-xs text-laz-muted">
                                 Tidak ada data mustahik sesuai filter.
@@ -757,7 +768,7 @@ export default function MustahikIndex({
                     </div>
 
                     {/* Desktop Table View */}
-                    <div className="hidden md:block overflow-x-auto">
+                    <div className="hidden md:block print:block print:overflow-visible overflow-x-auto">
                         <table className="w-full text-sm">
                             <thead>
                                 <tr className="border-b border-laz-gold/25 bg-laz-cream/60">
@@ -776,7 +787,7 @@ export default function MustahikIndex({
                                     <th className="px-4 py-3 text-left font-semibold text-laz-forest">
                                         Berlaku s/d
                                     </th>
-                                    <th className="px-4 py-3 text-left font-semibold text-laz-forest">
+                                    <th className="px-4 py-3 text-left font-semibold text-laz-forest print:hidden">
                                         Aksi
                                     </th>
                                 </tr>
@@ -826,7 +837,7 @@ export default function MustahikIndex({
                                                       )
                                                     : '—'}
                                             </td>
-                                            <td className="px-4 py-3">
+                                            <td className="px-4 py-3 print:hidden">
                                                 <motion.button
                                                     type="button"
                                                     onClick={() =>
@@ -850,7 +861,7 @@ export default function MustahikIndex({
                     </div>
 
                     {mustahik.last_page > 1 && (
-                        <div className="flex items-center justify-between border-t border-laz-gold/25 px-5 py-4 text-xs text-laz-muted">
+                        <div className="print:hidden flex items-center justify-between border-t border-laz-gold/25 px-5 py-4 text-xs text-laz-muted">
                             <span>
                                 Halaman {mustahik.current_page} dari{' '}
                                 {mustahik.last_page} (total {mustahik.total}{' '}
