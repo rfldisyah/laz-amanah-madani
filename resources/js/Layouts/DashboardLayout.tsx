@@ -20,6 +20,7 @@ import {
     X,
 } from 'lucide-react';
 import { type ComponentType, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import ThemeToggle from '@/Components/ui/ThemeToggle';
 import type { PeranPengguna, SharedPageProps } from '@/types/database';
 
 interface DashboardLayoutProps {
@@ -393,6 +394,8 @@ export default function DashboardLayout({ title, children }: DashboardLayoutProp
                                     }).format(new Date())}
                                 </span>
                             </span>
+
+                            <ThemeToggle />
 
                             <Link
                                 href="/dashboard/panduan"

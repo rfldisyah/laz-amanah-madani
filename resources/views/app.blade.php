@@ -5,6 +5,15 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" type="image/png" href="/images/logo-laz.png" />
         <title inertia>{{ config('app.name', 'LAZ Amanah Madani') }}</title>
+        <script>
+            (function () {
+                try {
+                    if (localStorage.getItem('laz-theme') === 'dark') {
+                        document.documentElement.classList.add('dark');
+                    }
+                } catch (e) {}
+            })();
+        </script>
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx'])
         @inertiaHead

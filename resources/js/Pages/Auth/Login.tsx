@@ -9,6 +9,7 @@ import {
     ShieldCheck,
 } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
+import ThemeToggle from '@/Components/ui/ThemeToggle';
 
 const PILLARS = [
     {
@@ -51,10 +52,13 @@ export default function Login() {
                     <span>Kembali ke Portal Publik</span>
                 </Link>
 
-                <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-laz-sage shrink-0">
-                    <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
-                    <span>Akses Internal</span>
-                </span>
+                <div className="flex items-center gap-2.5 shrink-0">
+                    <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-laz-sage shrink-0">
+                        <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+                        <span>Akses Internal</span>
+                    </span>
+                    <ThemeToggle />
+                </div>
             </header>
 
             <main className="max-w-5xl w-full mx-auto my-auto py-4 sm:py-6">

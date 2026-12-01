@@ -2,7 +2,7 @@ import { useGSAP } from '@gsap/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, Calculator, Calendar, ChevronDown, Eye, HandHeart, Landmark, ReceiptText, ShieldCheck, X } from 'lucide-react';
+import { ArrowDown, Calculator, Calendar, ChevronDown, Clock, Eye, HandHeart, Landmark, Mail, MapPin, MessageCircle, Phone, ReceiptText, ShieldCheck, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import DistribusiAsnafChart from '@/Components/zakat/DistribusiAsnafChart';
 import KalkulatorZakat from '@/Components/zakat/KalkulatorZakat';
@@ -11,6 +11,7 @@ import RekeningDirectory from '@/Components/zakat/RekeningDirectory';
 import TabelTransparansiPublik from '@/Components/zakat/TabelTransparansiPublik';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { formatRupiah, formatTanggalId, KATEGORI_BADGE_STYLES, KATEGORI_INDUK_LABELS } from '@/lib/formatters';
+import { LAZ_KONTAK } from '@/lib/kontak';
 import type {
     JenisDana,
     LaporanPublikZis,
@@ -242,8 +243,8 @@ export default function Home({
     return (
         <PublicLayout title="Portal Publik">
             <div ref={containerRef}>
-                {/* Hero Section */}
-                <section className="relative overflow-hidden pt-6 pb-10 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-20 border-b border-laz-gold/30 bg-[radial-gradient(ellipse_at_top_right,_rgba(200,180,138,0.18),_transparent_60%)]">
+                {/* Hero Section (Profil Lembaga) */}
+                <section id="profil" className="scroll-mt-16 sm:scroll-mt-18 relative overflow-hidden pt-6 pb-10 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-20 border-b border-laz-gold/30 bg-[radial-gradient(ellipse_at_top_right,_rgba(200,180,138,0.18),_transparent_60%)]">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start lg:items-center">
                         <div className="lg:col-span-7 space-y-4 sm:space-y-6">
                             <div className="gsap-hero-item inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-laz-gold/50 bg-laz-surface/90 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-semibold text-laz-forest shadow-xs">
@@ -351,6 +352,65 @@ export default function Home({
                                     </div>
                                 );
                             })()}
+                        </div>
+                    </div>
+                </section>
+
+                {/* Visi & Misi Lembaga */}
+                <section id="visi-misi" className="gsap-scroll-section scroll-mt-16 sm:scroll-mt-18 py-8 sm:py-12 lg:py-14 bg-laz-surface border-b border-laz-gold/30">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+                        <div className="gsap-scroll-item max-w-2xl">
+                            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-laz-sage">
+                                Profil &amp; Arah Lembaga
+                            </p>
+                            <h2 className="mt-1.5 sm:mt-2 text-xl sm:text-3xl font-bold tracking-tight text-laz-forest">
+                                Visi &amp; Misi LAZ Amanah Madani
+                            </h2>
+                            <p className="mt-1.5 sm:mt-2 text-xs sm:text-base text-laz-muted">
+                                Berkhidmat di Kota Pekanbaru dan Riau dalam menghimpun serta mendayagunakan dana ZISWAF secara amanah dan transparan.
+                            </p>
+                        </div>
+
+                        <div className="gsap-scroll-item grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+                            <article className="lg:col-span-5 rounded-[var(--radius-card)] border border-laz-gold/40 bg-laz-forest text-laz-cream p-5 sm:p-7 flex flex-col justify-between gap-5">
+                                <div className="space-y-3">
+                                    <span className="inline-flex items-center rounded-full bg-laz-forest-hover border border-laz-gold/35 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-laz-gold">
+                                        Visi Lembaga
+                                    </span>
+                                    <p className="text-base sm:text-lg font-semibold leading-relaxed text-laz-surface">
+                                        &ldquo;Menjadi lembaga amil zakat terpercaya di Kota Pekanbaru yang mengelola dana ZISWAF secara amanah, profesional, dan berdampak nyata bagi kemandirian mustahik.&rdquo;
+                                    </p>
+                                </div>
+                                <p className="pt-3 border-t border-laz-gold/25 text-xs text-laz-cream/80">
+                                    Wilayah Layanan: Kota Pekanbaru &amp; Provinsi Riau
+                                </p>
+                            </article>
+
+                            <article className="lg:col-span-7 rounded-[var(--radius-card)] border border-laz-gold/40 bg-laz-cream/55 p-5 sm:p-7 space-y-4">
+                                <span className="inline-flex items-center rounded-full bg-laz-surface border border-laz-gold/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-laz-sage">
+                                    Misi Utama
+                                </span>
+                                <ul className="space-y-3 text-xs sm:text-sm text-laz-forest">
+                                    <li className="rounded-[var(--radius-button)] bg-laz-surface border border-laz-gold/30 p-3.5">
+                                        <p className="font-semibold">1. Pemisahan Rekening &amp; Kepatuhan Akad</p>
+                                        <p className="mt-1 text-laz-muted leading-relaxed">
+                                            Menjaga akuntabilitas penghimpunan dengan memisahkan rekening Zakat, Infak/Sedekah, dan Wakaf sesuai syariat Islam.
+                                        </p>
+                                    </li>
+                                    <li className="rounded-[var(--radius-button)] bg-laz-surface border border-laz-gold/30 p-3.5">
+                                        <p className="font-semibold">2. Penyaluran Tepat Sasaran &amp; Terverifikasi</p>
+                                        <p className="mt-1 text-laz-muted leading-relaxed">
+                                            Menyalurkan bantuan kepada 8 golongan Asnaf melalui survei lapangan yang terukur serta pembatasan hak Amil maksimal 12,5%.
+                                        </p>
+                                    </li>
+                                    <li className="rounded-[var(--radius-button)] bg-laz-surface border border-laz-gold/30 p-3.5">
+                                        <p className="font-semibold">3. Transparansi Publik yang Bermartabat</p>
+                                        <p className="mt-1 text-laz-muted leading-relaxed">
+                                            Menyajikan laporan saldo dan distribusi dana secara terbuka sambil menjaga privasi dan kehormatan penerima manfaat.
+                                        </p>
+                                    </li>
+                                </ul>
+                            </article>
                         </div>
                     </div>
                 </section>
@@ -653,6 +713,91 @@ export default function Home({
                         </div>
                         <div className="gsap-scroll-item">
                             <TabelTransparansiPublik laporanPublik={laporanPublik} />
+                        </div>
+                    </div>
+                </section>
+
+                {/* Kontak & Layanan WhatsApp */}
+                <section id="kontak" className="gsap-scroll-section scroll-mt-16 sm:scroll-mt-18 py-8 sm:py-12 lg:py-14 bg-laz-surface border-t border-laz-gold/30">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+                        <div className="gsap-scroll-item max-w-2xl">
+                            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-laz-sage">
+                                Layanan &amp; Konsultasi
+                            </p>
+                            <h2 className="mt-1.5 sm:mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-laz-forest">
+                                Hubungi Kami
+                            </h2>
+                            <p className="mt-2 text-sm sm:text-base text-laz-muted">
+                                Punya pertanyaan seputar perhitungan zakat, konfirmasi transfer, atau pengajuan bantuan mustahik? Tim kami siap membantu langsung via WhatsApp.
+                            </p>
+                        </div>
+
+                        <div className="gsap-scroll-item grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+                            <article className="lg:col-span-6 rounded-[var(--radius-card)] border border-laz-gold/40 bg-laz-forest text-laz-cream p-5 sm:p-7 flex flex-col justify-between gap-6">
+                                <div className="space-y-3">
+                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-laz-forest-hover border border-laz-gold/35 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-laz-gold">
+                                        <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                                        Konsultasi Langsung
+                                    </span>
+                                    <h3 className="text-lg sm:text-xl font-bold text-laz-surface">
+                                        Layanan WhatsApp Resmi
+                                    </h3>
+                                    <p className="text-xs sm:text-sm text-laz-cream/85 leading-relaxed">
+                                        Hubungi narahubung kami (<span className="font-semibold text-laz-gold">{LAZ_KONTAK.pic}</span>) untuk konfirmasi setoran ZISWAF, permintaan kuitansi resmi, atau konsultasi zakat.
+                                    </p>
+                                    <div className="pt-1 flex items-center gap-2.5 font-mono text-sm sm:text-base font-bold text-laz-gold">
+                                        <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                                        <span>{LAZ_KONTAK.teleponDisplay}</span>
+                                        <span className="text-xs font-sans font-normal text-laz-cream/75">
+                                            ({LAZ_KONTAK.pic})
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <a
+                                    href={LAZ_KONTAK.whatsappUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-button)] bg-emerald-600 hover:bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors"
+                                >
+                                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                                    <span>Chat via WhatsApp Sekarang</span>
+                                </a>
+                            </article>
+
+                            <article className="lg:col-span-6 rounded-[var(--radius-card)] border border-laz-gold/40 bg-laz-cream/55 p-5 sm:p-7 space-y-4">
+                                <h3 className="text-base sm:text-lg font-bold text-laz-forest">
+                                    Kantor Layanan &amp; Informasi
+                                </h3>
+                                <ul className="space-y-3 text-xs sm:text-sm">
+                                    <li className="flex items-start gap-3 rounded-[var(--radius-button)] bg-laz-surface border border-laz-gold/30 p-3.5">
+                                        <MapPin className="w-4 h-4 text-laz-sage mt-0.5 shrink-0" aria-hidden="true" />
+                                        <div>
+                                            <p className="font-semibold text-laz-forest">Alamat Kantor</p>
+                                            <p className="mt-0.5 text-laz-muted">{LAZ_KONTAK.alamat}</p>
+                                        </div>
+                                    </li>
+                                    <li className="flex items-start gap-3 rounded-[var(--radius-button)] bg-laz-surface border border-laz-gold/30 p-3.5">
+                                        <Clock className="w-4 h-4 text-laz-sage mt-0.5 shrink-0" aria-hidden="true" />
+                                        <div>
+                                            <p className="font-semibold text-laz-forest">Jam Layanan</p>
+                                            <p className="mt-0.5 text-laz-muted">{LAZ_KONTAK.jamLayanan}</p>
+                                        </div>
+                                    </li>
+                                    <li className="flex items-start gap-3 rounded-[var(--radius-button)] bg-laz-surface border border-laz-gold/30 p-3.5">
+                                        <Mail className="w-4 h-4 text-laz-sage mt-0.5 shrink-0" aria-hidden="true" />
+                                        <div>
+                                            <p className="font-semibold text-laz-forest">Email Resmi</p>
+                                            <a
+                                                href={`mailto:${LAZ_KONTAK.email}`}
+                                                className="mt-0.5 inline-block text-laz-forest hover:underline font-medium"
+                                            >
+                                                {LAZ_KONTAK.email}
+                                            </a>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </article>
                         </div>
                     </div>
                 </section>

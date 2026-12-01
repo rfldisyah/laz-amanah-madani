@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
 @source "../../storage/framework/views/*.php";
@@ -74,4 +75,94 @@
             scroll-behavior: auto !important;
         }
     }
+}
+
+html.dark {
+    color-scheme: dark;
+    --color-laz-cream: #111312;
+    --color-laz-surface: #1A1D1B;
+    --color-laz-muted: #9FA8A3;
+    --color-laz-sage: #8FA379;
+    --color-laz-gold: #D4C096;
+    --color-laz-danger: #E5736A;
+    --color-laz-warning: #E0A854;
+}
+
+html.dark .text-laz-forest {
+    color: #EBF2EE;
+}
+
+html.dark .text-laz-forest\/90 {
+    color: rgba(235, 242, 238, 0.9);
+}
+
+html.dark .text-laz-forest\/85 {
+    color: rgba(235, 242, 238, 0.85);
+}
+
+html.dark .text-laz-forest\/80 {
+    color: rgba(235, 242, 238, 0.8);
+}
+
+html.dark .hover\:text-laz-forest:hover {
+    color: #FFFFFF;
+}
+
+html.dark .text-laz-surface {
+    color: #F6F8F6;
+}
+
+html.dark .hover\:text-laz-surface:hover {
+    color: #FFFFFF;
+}
+
+html.dark .bg-laz-forest,
+html.dark .bg-laz-forest .text-laz-cream,
+html.dark .bg-laz-forest-hover .text-laz-cream {
+    color: #F5F0E6;
+}
+
+html.dark .bg-laz-forest .text-laz-cream\/90,
+html.dark .bg-laz-forest-hover .text-laz-cream\/90 {
+    color: rgba(245, 240, 230, 0.9);
+}
+
+html.dark .bg-laz-forest .text-laz-cream\/85,
+html.dark .bg-laz-forest-hover .text-laz-cream\/85 {
+    color: rgba(245, 240, 230, 0.85);
+}
+
+html.dark .bg-laz-forest .text-laz-cream\/80,
+html.dark .bg-laz-forest-hover .text-laz-cream\/80 {
+    color: rgba(245, 240, 230, 0.8);
+}
+
+html.dark .bg-laz-forest .text-laz-cream\/75,
+html.dark .bg-laz-forest-hover .text-laz-cream\/75 {
+    color: rgba(245, 240, 230, 0.75);
+}
+
+html.dark .bg-laz-forest .text-laz-cream\/70,
+html.dark .bg-laz-forest-hover .text-laz-cream\/70 {
+    color: rgba(245, 240, 230, 0.7);
+}
+
+html.dark .bg-laz-forest .text-laz-cream\/65 {
+    color: rgba(245, 240, 230, 0.65);
+}
+
+html.dark .bg-laz-forest .text-laz-cream\/60 {
+    color: rgba(245, 240, 230, 0.6);
+}
+
+html.dark .bg-laz-forest .text-laz-cream\/50 {
+    color: rgba(245, 240, 230, 0.55);
+}
+
+html.dark .focus\:border-laz-forest:focus {
+    border-color: #96A67E;
+}
+
+html.dark :focus-visible {
+    outline-color: #D4C096;
 }

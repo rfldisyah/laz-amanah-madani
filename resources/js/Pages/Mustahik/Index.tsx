@@ -52,7 +52,7 @@ const STATUS_CONFIG: Record<
     },
     LAYAK: {
         label: 'Layak',
-        className: 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/40',
+        className: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/40',
     },
     TIDAK_LAYAK: {
         label: 'Tidak Layak',

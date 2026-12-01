@@ -102,11 +102,11 @@ const STATUS_SK_CONFIG: Record<
     },
     DISETUJUI: {
         label: 'Disetujui',
-        className: 'bg-amber-500/15 text-amber-800 border border-amber-500/40',
+        className: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/40',
     },
     DISALURKAN: {
         label: 'Disalurkan',
-        className: 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/40',
+        className: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/40',
     },
     DITOLAK: {
         label: 'Ditolak',
