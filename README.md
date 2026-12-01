@@ -1,58 +1,173 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# LAZ Amanah Madani Kota Pekanbaru
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem informasi pengelolaan **Zakat, Infak, Sedekah, dan Wakaf (ZISWAF)** berbasis **Database-Centric RDBMS** dengan **Portal Transparansi Publik** dan **Dashboard Operasional Internal** untuk **LAZ Amanah Madani Kota Pekanbaru**.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Ringkasan Proyek
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Aplikasi ini dibangun untuk menjaga akuntabilitas pengelolaan dana umat secara menyeluruh—mulai dari pencatatan setoran muzaki, verifikasi kelayakan mustahik 8 Asnaf melalui survei lapangan, pengajuan & otorisasi SK penyaluran, hingga pelaporan publik real-time dengan penyamaran identitas mustahik.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Fitur Utama
+- **Portal Transparansi Publik (`/`)**
+  - **Ringkasan Kas Lembaga Real-Time**: Total saldo tersedia, total terhimpun, total tersalurkan, serta rasio penyaluran lintas akad (*Zakat*, *Infak & Sedekah*, *Wakaf*).
+  - **Profil & Visi Misi Lembaga**: Pengenalan lembaga serta arah layanan wilayah Kota Pekanbaru dan Provinsi Riau.
+  - **Etalase Program Penyaluran Aktif**: Program yang terikat langsung dengan kantong dana dan akad syariahnya.
+  - **Direktori Rekening Resmi**: Pengelompokan rekening bank resmi per akad (*Zakat*, *Infak & Sedekah*, *Wakaf*) lengkap dengan tombol salin nomor rekening.
+  - **Kalkulator Zakat Interaktif**: Simulasi perhitungan Zakat Penghasilan dan Zakat Maal berbasis nisab setara 85 gram emas.
+  - **Tata Cara, FAQ & Landasan Syariah/Hukum**: Panduan berzakat, dalil Al-Qur'an, serta dasar hukum UUD 1945 & UU No. 23 Tahun 2011.
+  - **Grafik Distribusi 8 Asnaf & Tabel Transparansi**: Proporsi penyaluran 8 golongan Asnaf, pengawasan porsi Amil (maksimal 12,5%), dan riwayat penyaluran dengan penyamaran NIK/nama mustahik.
+  - **Layanan Konsultasi WhatsApp & Tema Gelap/Terang**: Tombol konsultasi langsung ke narahubung resmi serta dukungan mode terang/gelap di seluruh halaman.
 
-## Learning Laravel
+- **Dashboard Operasional Internal (`/dashboard`)**
+  - **Manajemen Data Muzaki (`/muzaki`)**: Pendaftaran dan pembaruan data donatur perorangan (NIK) maupun lembaga (NPWP).
+  - **Catat Penghimpunan (`/penghimpunan`)**: Pencatatan setoran masuk dengan validasi kesesuaian rekening & akad di RDBMS serta penerbitan nomor kuitansi.
+  - **Mustahik & Survei Verifikasi (`/mustahik`)**: Pendaftaran calon penerima manfaat dan pengesahan status kelayakan (`LAYAK` / `TIDAK_LAYAK`) beserta masa berlaku survei 1 tahun.
+  - **Draft SK & Otorisasi Penyaluran (`/penyaluran`, `/penyaluran/otorisasi`)**: Pembuatan Draft SK, penambahan daftar penerima layak, pengesahan SK oleh pejabat berbeda (*maker-checker*), hingga pencairan dana.
+  - **Administrasi & Pengawasan (`/admin/master`, `/admin/mutasi`, `/admin/audit`)**: Pengelolaan master program/rekening/jenis dana/staf, penelusuran buku besar mutasi kas terpartisi per tahun (`2024`, `2025`, `2026`, `2027+`), serta pemantauan Audit Trail *read-only*.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Alur Kerja & Arsitektur Database-Centric
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Seluruh aturan bisnis kritis dan transaksi finansial dieksekusi secara atomik di tingkat database (`db_laz_amanah_madani`) melalui **Stored Procedures**, **Triggers**, **Views**, dan **Partitioning**:
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```mermaid
+flowchart LR
+    A["1. Muzaki Setor ZISWAF"] --> B["sp_catat_penghimpunan()"]
+    B --> C["Saldo Kantong & Mutasi Kas Terpartisi"]
+    D["2. Calon Mustahik"] --> E["sp_verifikasi_mustahik()"]
+    E --> F["Status LAYAK (Berlaku 1 Tahun)"]
+    C --> G["3. Draft SK Penyaluran"]
+    F --> G
+    G --> H["sp_setujui_penyaluran() (Pengaju ≠ Penyetuju)"]
+    H --> I["sp_cairkan_penyaluran() (Anti-Minus & Cek Kuota Amil ≤ 12,5%)"]
+    I --> J["Portal Transparansi Publik & Log Audit"]
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Kontrol & Guardrail Otomatis
+1. **Pemisahan Rekening & Akad**: Dana Zakat tidak dapat dicatat atau dicairkan melalui rekening Infak/Wakaf (dan sebaliknya).
+2. **Validitas Mustahik**: Dana Zakat hanya dapat disalurkan kepada mustahik berstatus `LAYAK` yang masa surveinya masih aktif.
+3. **Batas Hak Amil Maksimal 12,5%**: Penyaluran untuk golongan `AMIL` ditolak otomatis oleh trigger/procedure apabila melebihi 12,5% dari total penghimpunan zakat.
+4. **Pemisahan Tugas (*Segregation of Duties*)**: Pembuat Draft SK (`id_pengaju`) tidak diperbolehkan menyetujui SK-nya sendiri.
+5. **Anti-Minus Saldo & Audit Otomatis**: Pencairan mengunci baris saldo (`saldo_dana`) dan seluruh perubahan sensitif tercatat otomatis di `log_audit`.
 
-## Contributing
+### Hak Akses Peran (RBAC)
+| Peran (`peran`) | Kewenangan Utama |
+| :--- | :--- |
+| `petugas_penghimpunan` | Kelola data muzaki, catat setoran penghimpunan, buat Draft SK & isi penerima |
+| `verifikator` | Daftarkan calon mustahik, input berita acara survei & verifikasi kelayakan, buat Draft SK |
+| `manajer_penyaluran` | Periksa rincian SK, setujui SK (`DRAFT` → `DISETUJUI`), dan eksekusi pencairan dana |
+| `admin_sistem` | Akses penuh seluruh modul operasional, Master Data Lembaga, Buku Besar Terpartisi, dan Audit Trail |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Tech Stack & Library
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Backend
+| Paket | Versi | Kegunaan |
+| :--- | :--- | :--- |
+| **PHP** | `^8.3` | Runtime bahasa sisi server |
+| **Laravel Framework** | `^13.17` | Framework web, routing, autentikasi, dan middleware RBAC |
+| **Inertia.js Laravel** | `^3.8` | Jembatan SPA monolith antara controller Laravel dan komponen React |
+| **PHPUnit** | `^12.5.12` | Pengujian fitur & integrasi |
+| **Laravel Pint** | `^1.27` | Formatter kode PHP |
 
-## Security Vulnerabilities
+### Frontend & UI
+| Paket | Versi | Kegunaan |
+| :--- | :--- | :--- |
+| **React & React DOM** | `^19.3.1` | Pustaka antarmuka pengguna berbasis komponen |
+| **@inertiajs/react** | `^2.3.29` | Adapter klien Inertia untuk navigasi dan manajemen form |
+| **TypeScript** | `^7.0.2` | Pengetikan statis untuk seluruh komponen dan tipe database |
+| **Tailwind CSS & @tailwindcss/vite** | `^4.0.0` | Utilitas CSS v4 berbasis `@theme` & mode gelap/terang |
+| **Vite & laravel-vite-plugin** | `^8.0.0` / `^3.1` | Bundler aset produksi & pengemasan font |
+| **Framer Motion** | `^14.14.0` | Animasi transisi halaman, modal, dropdown, dan micro-interactions |
+| **GSAP & @gsap/react** | `^3.15.1` / `^2.1.2` | Animasi masuk Hero dan *scroll-reveal* berbasis `ScrollTrigger` |
+| **Lenis** | `^1.3.29` | *Smooth scrolling* pada halaman publik |
+| **Lucide React** | `^1.82.0` | Set ikon vektor konsisten |
+| **Bunny Fonts** *(via Vite)* | — | Font `Plus Jakarta Sans`, `Inter`, `JetBrains Mono`, dan `Playfair Display` |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## Struktur Folder
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```text
+.
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Auth/LoginController.php
+│   │   │   ├── Public/LandingTransparansiController.php
+│   │   │   ├── AdminMasterController.php
+│   │   │   ├── DashboardController.php
+│   │   │   ├── MustahikVerifikasiController.php
+│   │   │   ├── PenghimpunanController.php
+│   │   │   └── PenyaluranController.php
+│   │   └── Middleware/
+│   │       ├── CheckLazRole.php
+│   │       └── HandleInertiaRequests.php
+│   └── Models/                       # Model Eloquent sesuai tabel db_laz_amanah_madani
+├── resources/
+│   ├── css/app.css                   # Konfigurasi Tailwind v4, token tema & mode gelap
+│   ├── views/app.blade.php           # Root template + inisialisasi tema awal
+│   └── js/
+│       ├── Components/
+│       │   ├── ui/                   # CustomSelect, ThemeToggle
+│       │   └── zakat/                # DistribusiAsnafChart, KalkulatorZakat,
+│       │                             # LandasanHukumCards, RekeningDirectory, TabelTransparansiPublik
+│       ├── Layouts/
+│       │   ├── PublicLayout.tsx      # Navbar dropdown, Lenis smooth scroll, WA & Footer
+│       │   └── DashboardLayout.tsx   # Sidebar sticky #1E3B2F & topbar operasional
+│       ├── Pages/
+│       │   ├── Public/Home.tsx       # Landing Page & Portal Transparansi Publik
+│       │   ├── Auth/Login.tsx        # Halaman login staf internal
+│       │   ├── Dashboard/            # Index (Ringkasan Saldo) & Panduan
+│       │   ├── Muzaki/Index.tsx
+│       │   ├── Penghimpunan/Index.tsx
+│       │   ├── Mustahik/Index.tsx
+│       │   ├── Penyaluran/           # Index (Draft SK) & Approval (Otorisasi & Pencairan)
+│       │   └── Admin/                # MasterData, BukuBesar, AuditTrail
+│       ├── lib/                      # formatters.ts & kontak.ts
+│       └── types/database.ts         # Interface TypeScript presisi kolom RDBMS
+├── routes/web.php                    # Definisi route publik & proteksi peran RBAC
+└── tests/Feature/                    # Pengujian fitur per modul & portal transparansi
+```
+
+---
+
+## Instalasi & Pengembangan
+
+### Prasyarat
+- PHP `>= 8.3` dengan ekstensi MySQL/PDO
+- Composer, Node.js, dan npm
+- Database MySQL/MariaDB `db_laz_amanah_madani` yang sudah terpasang beserta Stored Procedures, Triggers, Views, dan partisi `mutasi_dana`
+
+### Langkah Menjalankan Secara Lokal
+```bash
+# 1. Instal dependensi backend & frontend
+composer install
+npm install
+
+# 2. Salin konfigurasi lingkungan & sesuaikan koneksi DB
+cp .env.example .env
+php artisan key:generate
+
+# 3. Build aset produksi atau jalankan mode pengembangan
+npm run build
+# atau untuk development:
+npm run dev
+php artisan serve
+```
+
+---
+
+## Verifikasi & Pengujian
+
+```bash
+# Pemeriksaan tipe TypeScript & build aset Vite
+npx tsc --noEmit
+npm run build
+
+# Jalankan seluruh test fitur PHPUnit
+php artisan test
+```
