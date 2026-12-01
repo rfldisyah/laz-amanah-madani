@@ -187,6 +187,23 @@ php artisan serve
 
 ---
 
+## Akun Sistem (Login Staf Internal)
+
+Akses panel operasional melalui halaman **`/login`** menggunakan kredensial berikut:
+
+| Peran (`peran`) | Nama Lengkap | Username | Password | Akses Utama |
+| :--- | :--- | :--- | :--- | :--- |
+| `admin_sistem` | H. Ahmad Zulkarnain, M.Kom. | `ahmad.admin` | `ahmad123` | Master Data, Buku Besar, Audit Trail |
+| `petugas_penghimpunan` | Rizky Pratama, S.Ak. | `rizky.himpun` | `rizky123` | Data Muzaki, Penghimpunan Dana, Draft SK |
+| `petugas_penghimpunan` | Nadia Putri Utami, S.E.Sy. | `nadia.himpun` | `nadia123` | Data Muzaki, Penghimpunan Dana, Draft SK |
+| `verifikator` | Ust. Farhan Al-Hafidz, Lc. | `farhan.verif` | `farhan123` | Verifikasi Kelayakan & Status Mustahik |
+| `verifikator` | Siti Rahmawati, S.E. | `siti.verif` | `siti123` | Verifikasi Kelayakan & Status Mustahik |
+| `manajer_penyaluran` | Drs. H. Hendra Gunawan | `hendra.manajer` | `hendra123` | Approval SK Penyaluran & Pencairan Dana |
+
+> **Catatan Keamanan:** Kredensial di atas ditujukan untuk kebutuhan demo, pengujian, dan pengembangan lokal. Segera ganti seluruh password akun sebelum digunakan di lingkungan produksi.
+
+---
+
 ## Verifikasi & Pengujian
 
 ```bash
