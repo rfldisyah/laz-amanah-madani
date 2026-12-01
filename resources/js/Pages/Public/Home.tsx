@@ -2,7 +2,7 @@ import { useGSAP } from '@gsap/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, Calculator, Calendar, ChevronDown, Eye, HandHeart, Landmark, ReceiptText, ShieldCheck, X } from 'lucide-react';
+import { ArrowDown, BookOpen, Calculator, Calendar, ChevronDown, Eye, HandHeart, Landmark, ReceiptText, Scale, ShieldCheck, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import DistribusiAsnafChart from '@/Components/zakat/DistribusiAsnafChart';
 import KalkulatorZakat from '@/Components/zakat/KalkulatorZakat';
@@ -610,6 +610,117 @@ export default function Home({
                                     );
                                 })}
                             </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Dasar Hukum Negara & Landasan Syariat Islam */}
+                <section id="landasan" className="gsap-scroll-section scroll-mt-16 sm:scroll-mt-18 py-8 sm:py-12 lg:py-14 bg-laz-surface border-b border-laz-gold/30">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+                        <div className="gsap-scroll-item max-w-2xl">
+                            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-laz-sage">
+                                Legitimasi &amp; Tata Kelola
+                            </p>
+                            <h2 className="mt-1.5 sm:mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-laz-forest">
+                                Landasan Syariat Islam &amp; Dasar Hukum Negara
+                            </h2>
+                            <p className="mt-2 text-sm sm:text-base text-laz-muted">
+                                Pengelolaan zakat, infak, sedekah, dan wakaf di LAZ Amanah Madani berpedoman pada tuntunan Al-Qur&apos;an serta peraturan perundang-undangan Republik Indonesia.
+                            </p>
+                        </div>
+
+                        <div className="gsap-scroll-item grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+                            {/* Landasan Syariat Islam */}
+                            <article className="rounded-[var(--radius-card)] border border-laz-gold/40 bg-laz-forest text-laz-cream p-5 sm:p-7 space-y-4">
+                                <div className="flex items-center justify-between gap-3 pb-3 border-b border-laz-gold/25">
+                                    <div className="flex items-center gap-2.5">
+                                        <span className="w-9 h-9 rounded-[var(--radius-button)] bg-laz-forest-hover border border-laz-gold/35 flex items-center justify-center shrink-0">
+                                            <BookOpen className="w-4 h-4 text-laz-gold" aria-hidden="true" />
+                                        </span>
+                                        <div>
+                                            <p className="text-[11px] font-semibold uppercase tracking-wider text-laz-gold">
+                                                Dalil Al-Qur&apos;an
+                                            </p>
+                                            <h3 className="text-base sm:text-lg font-bold text-laz-surface">
+                                                Landasan Syariat Islam
+                                            </h3>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <ul className="space-y-3 text-xs sm:text-sm">
+                                    <li className="rounded-[var(--radius-button)] bg-laz-forest-hover/80 border border-laz-gold/25 p-3.5">
+                                        <p className="font-semibold text-laz-gold">
+                                            QS. At-Taubah [9]: 103
+                                        </p>
+                                        <p className="mt-1 text-laz-cream/85 leading-relaxed">
+                                            Perintah mengambil zakat dari sebagian harta untuk membersihkan dan menyucikan jiwa muzaki serta menumbuhkan keberkahan harta.
+                                        </p>
+                                    </li>
+                                    <li className="rounded-[var(--radius-button)] bg-laz-forest-hover/80 border border-laz-gold/25 p-3.5">
+                                        <p className="font-semibold text-laz-gold">
+                                            QS. At-Taubah [9]: 60
+                                        </p>
+                                        <p className="mt-1 text-laz-cream/85 leading-relaxed">
+                                            Penetapan 8 golongan (Asnaf) yang berhak menerima zakat: Fakir, Miskin, Amil, Muallaf, Riqab, Gharimin, Fisabilillah, dan Ibnu Sabil.
+                                        </p>
+                                    </li>
+                                    <li className="rounded-[var(--radius-button)] bg-laz-forest-hover/80 border border-laz-gold/25 p-3.5">
+                                        <p className="font-semibold text-laz-gold">
+                                            QS. Al-Baqarah [2]: 43 &amp; 267
+                                        </p>
+                                        <p className="mt-1 text-laz-cream/85 leading-relaxed">
+                                            Kewajiban menegakkan shalat, menunaikan zakat, serta menginfakkan sebagian dari hasil usaha dan rezeki yang baik.
+                                        </p>
+                                    </li>
+                                </ul>
+                            </article>
+
+                            {/* Dasar Hukum UUD 1945 & UU */}
+                            <article className="rounded-[var(--radius-card)] border border-laz-gold/40 bg-laz-cream/55 p-5 sm:p-7 space-y-4">
+                                <div className="flex items-center justify-between gap-3 pb-3 border-b border-laz-gold/25">
+                                    <div className="flex items-center gap-2.5">
+                                        <span className="w-9 h-9 rounded-[var(--radius-button)] bg-laz-surface border border-laz-gold/40 flex items-center justify-center shrink-0">
+                                            <Scale className="w-4 h-4 text-laz-forest" aria-hidden="true" />
+                                        </span>
+                                        <div>
+                                            <p className="text-[11px] font-semibold uppercase tracking-wider text-laz-sage">
+                                                Konstitusi &amp; Regulasi RI
+                                            </p>
+                                            <h3 className="text-base sm:text-lg font-bold text-laz-forest">
+                                                Dasar Hukum dalam UUD &amp; UU
+                                            </h3>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <ul className="space-y-3 text-xs sm:text-sm">
+                                    <li className="rounded-[var(--radius-button)] bg-laz-surface border border-laz-gold/30 p-3.5">
+                                        <p className="font-semibold text-laz-forest">
+                                            UUD 1945 Pasal 29 Ayat (1) &amp; (2)
+                                        </p>
+                                        <p className="mt-1 text-laz-muted leading-relaxed">
+                                            Negara berdasar atas Ketuhanan Yang Maha Esa dan menjamin kemerdekaan tiap penduduk untuk beribadat menurut agamanya, termasuk menunaikan zakat.
+                                        </p>
+                                    </li>
+                                    <li className="rounded-[var(--radius-button)] bg-laz-surface border border-laz-gold/30 p-3.5">
+                                        <p className="font-semibold text-laz-forest">
+                                            UUD 1945 Pasal 34 Ayat (1)
+                                        </p>
+                                        <p className="mt-1 text-laz-muted leading-relaxed">
+                                            Fakir miskin dan anak-anak yang terlantar dipelihara oleh negara, selaras dengan peran zakat dalam pengentasan kemiskinan.
+                                        </p>
+                                    </li>
+                                    <li className="rounded-[var(--radius-button)] bg-laz-surface border border-laz-gold/30 p-3.5">
+                                        <p className="font-semibold text-laz-forest">
+                                            UU No. 23 Tahun 2011 &amp; PP No. 14 Tahun 2014
+                                        </p>
+                                        <p className="mt-1 text-laz-muted leading-relaxed">
+                                            Mengatur pengelolaan zakat oleh BAZNAS dan Lembaga Amil Zakat (LAZ) secara terkoordinasi, transparan, akuntabel, serta terpisah antar-akad.
+                                        </p>
+                                    </li>
+                                </ul>
+                            </article>
                         </div>
                     </div>
                 </section>
