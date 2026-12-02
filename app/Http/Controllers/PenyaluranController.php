@@ -87,7 +87,7 @@ class PenyaluranController extends Controller
             ->where('status_kelayakan', 'LAYAK')
             ->whereNotNull('tgl_kedaluwarsa')
             ->whereDate('tgl_kedaluwarsa', '>=', $today)
-            ->orderBy('nama_lengkap')
+            ->orderByDesc('id_mustahik')
             ->get([
                 'id_mustahik',
                 'nik',

@@ -453,7 +453,7 @@ function ModalDetailPenyaluran({
         post(`/penyaluran/${sk.id_penyaluran}/detail`, {
             preserveScroll: true,
             onSuccess: () => {
-                reset();
+                handleClose();
             },
         });
     };
@@ -508,6 +508,8 @@ function ModalDetailPenyaluran({
                                     </label>
                                     <CustomSelect
                                         ariaLabel="Mustahik Terverifikasi Layak"
+                                        searchable
+                                        searchPlaceholder="Cari nama mustahik atau asnaf…"
                                         value={data.id_mustahik}
                                         onChange={(val) =>
                                             setData('id_mustahik', val)

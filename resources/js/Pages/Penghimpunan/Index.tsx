@@ -158,6 +158,19 @@ export default function PenghimpunanIndex({
         event.preventDefault();
         post('/penghimpunan', {
             preserveScroll: true,
+            onSuccess: (page) => {
+                const nextReceipt =
+                    (page.props as Partial<PenghimpunanIndexProps>).suggestedReceipt ?? suggestedReceipt;
+                setData({
+                    nomor_kuitansi: nextReceipt,
+                    id_muzaki: muzakiOptions[0]?.id_muzaki ? String(muzakiOptions[0].id_muzaki) : '',
+                    id_jenis_dana: '',
+                    id_rekening: '',
+                    tgl_setor: getLocalDatetimeDefault(),
+                    nominal: '',
+                    metode_bayar: 'TRANSFER_BANK',
+                });
+            },
         });
     };
 
@@ -255,6 +268,8 @@ export default function PenghimpunanIndex({
                             </label>
                             <CustomSelect
                                 ariaLabel="Muzaki (Donatur)"
+                                searchable
+                                searchPlaceholder="Cari nama atau kode muzaki…"
                                 value={data.id_muzaki}
                                 onChange={(val) => setData('id_muzaki', val)}
                                 placeholder="Pilih muzaki..."
