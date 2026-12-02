@@ -110,6 +110,37 @@ export default function PenghimpunanIndex({
         );
     }, [rekeningList, selectedJenisDana]);
 
+    const pickDefaultRekeningId = (
+        matchingRekening: PenghimpunanIndexProps['rekeningList'],
+        metodeBayar: MetodeBayar,
+    ): string => {
+        if (matchingRekening.length === 0) {
+            return '';
+        }
+        if (metodeBayar === 'TUNAI') {
+            const kasTunai = matchingRekening.find(
+                (r) =>
+                    r.nama_bank.toLowerCase().includes('kas') ||
+                    r.nomor_rekening.toUpperCase().startsWith('KAS'),
+            );
+            if (kasTunai) {
+                return String(kasTunai.id_rekening);
+            }
+        }
+        return String(matchingRekening[0].id_rekening);
+    };
+
+    const handleMetodeBayarChange = (nextMetode: MetodeBayar) => {
+        setData((prev) => ({
+            ...prev,
+            metode_bayar: nextMetode,
+            id_rekening:
+                nextMetode === 'TUNAI' && selectedJenisDana
+                    ? pickDefaultRekeningId(filteredRekening, 'TUNAI')
+                    : prev.id_rekening,
+        }));
+    };
+
     const handleJenisDanaChange = (nextJenisId: string) => {
         const nextJenis = jenisDanaList.find((j) => String(j.id_jenis_dana) === nextJenisId);
         const matchingRekening = nextJenis
@@ -119,7 +150,7 @@ export default function PenghimpunanIndex({
         setData((prev) => ({
             ...prev,
             id_jenis_dana: nextJenisId,
-            id_rekening: matchingRekening[0] ? String(matchingRekening[0].id_rekening) : '',
+            id_rekening: pickDefaultRekeningId(matchingRekening, prev.metode_bayar),
         }));
     };
 
@@ -247,7 +278,7 @@ export default function PenghimpunanIndex({
                             <CustomSelect
                                 ariaLabel="Metode Pembayaran"
                                 value={data.metode_bayar}
-                                onChange={(val) => setData('metode_bayar', val as MetodeBayar)}
+                                onChange={(val) => handleMetodeBayarChange(val as MetodeBayar)}
                                 options={METODE_OPTIONS.map((opt) => ({
                                     value: opt.value,
                                     label: opt.label,
@@ -283,7 +314,7 @@ export default function PenghimpunanIndex({
                             </label>
                             <CustomSelect
                                 ariaLabel="Rekening Tujuan"
-                                disabled={!selectedJenisDana}
+                                disabled={!selectedJenisDana || data.metode_bayar === 'TUNAI'}
                                 value={data.id_rekening}
                                 onChange={(val) => setData('id_rekening', val)}
                                 placeholder={
@@ -304,13 +335,24 @@ export default function PenghimpunanIndex({
                                     })),
                                 ]}
                             />
-                            {selectedJenisDana && (
+                            {data.metode_bayar === 'TUNAI' ? (
                                 <p className="mt-1.5 text-xs text-laz-muted flex items-center gap-1.5">
                                     <Info className="w-3.5 h-3.5 text-laz-sage shrink-0" aria-hidden="true" />
                                     <span>
-                                        Menampilkan rekening khusus akad {KATEGORI_INDUK_LABELS[selectedJenisDana.kategori_induk]}.
+                                        {selectedJenisDana
+                                            ? 'Pembayaran Tunai Gerai: akun kas/penampungan akad dipilih otomatis dan dikunci.'
+                                            : 'Pembayaran Tunai Gerai: pilih jenis dana terlebih dahulu (rekening dikunci otomatis).'}
                                     </span>
                                 </p>
+                            ) : (
+                                selectedJenisDana && (
+                                    <p className="mt-1.5 text-xs text-laz-muted flex items-center gap-1.5">
+                                        <Info className="w-3.5 h-3.5 text-laz-sage shrink-0" aria-hidden="true" />
+                                        <span>
+                                            Menampilkan rekening khusus akad {KATEGORI_INDUK_LABELS[selectedJenisDana.kategori_induk]}.
+                                        </span>
+                                    </p>
+                                )
                             )}
                             {errors.id_rekening && (
                                 <p className="mt-1 text-xs text-laz-danger">{errors.id_rekening}</p>
