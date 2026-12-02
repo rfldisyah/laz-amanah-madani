@@ -439,18 +439,70 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
                                 </div>
 
                                 <div>
-                                    <label htmlFor="nik_npwp" className="block text-sm font-medium text-laz-forest mb-1">
-                                        {data.tipe_muzaki === 'PERORANGAN' ? 'NIK (16 Digit)' : 'NPWP Lembaga'}
-                                    </label>
+                                    <div className="flex items-center justify-between gap-2 mb-1">
+                                        <label htmlFor="nik_npwp" className="block text-sm font-medium text-laz-forest">
+                                            {data.tipe_muzaki === 'PERORANGAN' ? 'NIK (16 Digit)' : 'NPWP Lembaga'}
+                                        </label>
+                                        <span
+                                            className={`text-xs font-mono tabular-nums ${
+                                                (data.tipe_muzaki === 'PERORANGAN'
+                                                    ? /^\d{16}$/.test(data.nik_npwp)
+                                                    : /^[0-9.\-]{15,20}$/.test(data.nik_npwp))
+                                                    ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
+                                                    : 'text-laz-muted'
+                                            }`}
+                                        >
+                                            {data.tipe_muzaki === 'PERORANGAN'
+                                                ? `${data.nik_npwp.length}/16 digit`
+                                                : `${data.nik_npwp.length}/15–20 karakter`}
+                                        </span>
+                                    </div>
                                     <input
                                         id="nik_npwp"
                                         type="text"
+                                        inputMode={data.tipe_muzaki === 'PERORANGAN' ? 'numeric' : 'text'}
+                                        maxLength={data.tipe_muzaki === 'PERORANGAN' ? 16 : 20}
                                         required
                                         value={data.nik_npwp}
-                                        onChange={(e) => setData('nik_npwp', e.target.value)}
+                                        onChange={(e) => {
+                                            const raw = e.target.value;
+                                            setData(
+                                                'nik_npwp',
+                                                data.tipe_muzaki === 'PERORANGAN'
+                                                    ? raw.replace(/\D/g, '').slice(0, 16)
+                                                    : raw.replace(/[^0-9.\-]/g, '').slice(0, 20),
+                                            );
+                                        }}
                                         placeholder={data.tipe_muzaki === 'PERORANGAN' ? '1471010101900001' : '01.234.567.8-211.000'}
-                                        className="w-full min-h-11 px-3.5 py-2 rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-surface font-mono text-sm text-laz-forest focus:border-laz-forest focus:outline-none"
+                                        className={`w-full min-h-11 px-3.5 py-2 rounded-[var(--radius-button)] border bg-laz-surface font-mono text-sm text-laz-forest focus:outline-none transition-colors ${
+                                            data.nik_npwp.length === 0
+                                                ? 'border-laz-gold/50 focus:border-laz-forest'
+                                                : (data.tipe_muzaki === 'PERORANGAN'
+                                                      ? /^\d{16}$/.test(data.nik_npwp)
+                                                      : /^[0-9.\-]{15,20}$/.test(data.nik_npwp))
+                                                  ? 'border-emerald-500/70 focus:border-emerald-600'
+                                                  : 'border-laz-warning/70 focus:border-laz-warning'
+                                        }`}
                                     />
+                                    {data.nik_npwp.length > 0 && (
+                                        <p
+                                            className={`mt-1 text-xs font-medium ${
+                                                (data.tipe_muzaki === 'PERORANGAN'
+                                                    ? /^\d{16}$/.test(data.nik_npwp)
+                                                    : /^[0-9.\-]{15,20}$/.test(data.nik_npwp))
+                                                    ? 'text-emerald-600 dark:text-emerald-400'
+                                                    : 'text-laz-warning'
+                                            }`}
+                                        >
+                                            {data.tipe_muzaki === 'PERORANGAN'
+                                                ? /^\d{16}$/.test(data.nik_npwp)
+                                                    ? '✓ NIK 16 digit sudah pas dan valid.'
+                                                    : `Kurang ${16 - data.nik_npwp.length} digit lagi agar tepat 16 digit.`
+                                                : /^[0-9.\-]{15,20}$/.test(data.nik_npwp)
+                                                  ? '✓ Format NPWP lembaga sudah valid.'
+                                                  : `Minimal 15 karakter angka/tanda baca (kurang ${Math.max(0, 15 - data.nik_npwp.length)}).`}
+                                        </p>
+                                    )}
                                     {errors.nik_npwp && (
                                         <p className="mt-1 text-xs text-laz-danger">{errors.nik_npwp}</p>
                                     )}

@@ -219,7 +219,7 @@ class PenghimpunanController extends Controller
             ])->withInput();
         }
 
-        return back()->with('success', "Setoran {$validated['nomor_kuitansi']} berhasil dicatat melalui sp_catat_penghimpunan.");
+        return back()->with('success', "Setoran {$validated['nomor_kuitansi']} berhasil dicatat.");
     }
 
     private function validateMuzaki(Request $request, ?int $ignoreId = null): array

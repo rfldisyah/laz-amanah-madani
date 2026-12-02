@@ -187,12 +187,23 @@ function ModalDaftarMustahik({
         >
             <form onSubmit={submit} className="space-y-4">
                 <div>
-                    <label
-                        htmlFor="nik"
-                        className="mb-1.5 block text-sm font-semibold text-laz-forest"
-                    >
-                        NIK (16 digit)
-                    </label>
+                    <div className="mb-1.5 flex items-center justify-between gap-2">
+                        <label
+                            htmlFor="nik"
+                            className="block text-sm font-semibold text-laz-forest"
+                        >
+                            NIK (16 digit)
+                        </label>
+                        <span
+                            className={`text-xs font-mono tabular-nums ${
+                                /^\d{16}$/.test(data.nik)
+                                    ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
+                                    : 'text-laz-muted'
+                            }`}
+                        >
+                            {data.nik.length}/16 digit
+                        </span>
+                    </div>
                     <input
                         id="nik"
                         type="text"
@@ -200,11 +211,30 @@ function ModalDaftarMustahik({
                         maxLength={16}
                         value={data.nik}
                         onChange={(e) =>
-                            setData('nik', e.target.value.replace(/\D/g, ''))
+                            setData('nik', e.target.value.replace(/\D/g, '').slice(0, 16))
                         }
                         placeholder="1471xxxxxxxxxxxx"
-                        className="min-h-11 w-full rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/50 px-4 py-2.5 font-mono text-sm text-laz-forest placeholder:text-laz-muted/70 focus:border-laz-forest focus:outline-none focus:ring-2 focus:ring-laz-forest/15"
+                        className={`min-h-11 w-full rounded-[var(--radius-button)] border bg-laz-cream/50 px-4 py-2.5 font-mono text-sm text-laz-forest placeholder:text-laz-muted/70 focus:outline-none focus:ring-2 transition-colors ${
+                            data.nik.length === 0
+                                ? 'border-laz-gold/45 focus:border-laz-forest focus:ring-laz-forest/15'
+                                : /^\d{16}$/.test(data.nik)
+                                  ? 'border-emerald-500/70 focus:border-emerald-600 focus:ring-emerald-500/15'
+                                  : 'border-laz-warning/70 focus:border-laz-warning focus:ring-laz-warning/15'
+                        }`}
                     />
+                    {data.nik.length > 0 && (
+                        <p
+                            className={`mt-1 text-xs font-medium ${
+                                /^\d{16}$/.test(data.nik)
+                                    ? 'text-emerald-600 dark:text-emerald-400'
+                                    : 'text-laz-warning'
+                            }`}
+                        >
+                            {/^\d{16}$/.test(data.nik)
+                                ? '✓ NIK 16 digit sudah pas dan valid.'
+                                : `Kurang ${16 - data.nik.length} digit lagi agar tepat 16 digit.`}
+                        </p>
+                    )}
                     {errors.nik && (
                         <p className="mt-1 text-xs text-laz-danger">
                             {errors.nik}

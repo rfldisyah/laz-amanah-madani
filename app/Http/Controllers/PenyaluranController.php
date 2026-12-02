@@ -296,7 +296,7 @@ class PenyaluranController extends Controller
 
         return back()->with(
             'success',
-            "SK {$penyaluran->nomor_sk_salur} berhasil disahkan (DISETUJUI) melalui sp_setujui_penyaluran.",
+            "SK {$penyaluran->nomor_sk_salur} berhasil disahkan (DISETUJUI).",
         );
     }
 
@@ -317,7 +317,7 @@ class PenyaluranController extends Controller
 
         return back()->with(
             'success',
-            "Dana SK {$penyaluran->nomor_sk_salur} berhasil dicairkan (DISALURKAN) melalui sp_cairkan_penyaluran.",
+            "Dana SK {$penyaluran->nomor_sk_salur} berhasil dicairkan (DISALURKAN).",
         );
     }
 

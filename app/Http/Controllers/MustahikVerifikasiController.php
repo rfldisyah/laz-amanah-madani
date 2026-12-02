@@ -155,7 +155,7 @@ class MustahikVerifikasiController extends Controller
 
         return back()->with(
             'success',
-            "Berita acara survei untuk {$mustahik->nama_lengkap} ({$validated['hasil_verifikasi']}) berhasil disimpan melalui sp_verifikasi_mustahik.",
+            "Berita acara survei untuk {$mustahik->nama_lengkap} ({$validated['hasil_verifikasi']}) berhasil disimpan.",
         );
     }
 }
