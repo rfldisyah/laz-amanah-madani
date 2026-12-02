@@ -702,6 +702,7 @@ export default function PenyaluranIndex({
 
     const [localSearch, setLocalSearch] = useState(filters.search);
     const [localStatus, setLocalStatus] = useState(filters.status);
+    const [localSort, setLocalSort] = useState((filters as { sort?: string }).sort ?? 'prioritas');
 
     const selectedSk = useMemo(
         () =>
@@ -713,7 +714,7 @@ export default function PenyaluranIndex({
     const applyFilters = () => {
         router.get(
             '/penyaluran',
-            { search: localSearch, status: localStatus },
+            { search: localSearch, status: localStatus, sort: localSort },
             { preserveState: true, replace: true },
         );
     };
@@ -852,6 +853,20 @@ export default function PenyaluranIndex({
                                 { value: 'DISETUJUI', label: 'Disetujui' },
                                 { value: 'DISALURKAN', label: 'Disalurkan' },
                                 { value: 'DITOLAK', label: 'Ditolak' },
+                            ]}
+                        />
+
+                        <CustomSelect
+                            ariaLabel="Urutkan SK penyaluran"
+                            value={localSort}
+                            onChange={setLocalSort}
+                            className="w-full sm:w-44"
+                            options={[
+                                { value: 'prioritas', label: 'Prioritas Status' },
+                                { value: 'terbaru', label: 'Terbaru' },
+                                { value: 'terlama', label: 'Terlama' },
+                                { value: 'nominal_tertinggi', label: 'Nominal Tertinggi' },
+                                { value: 'nominal_terendah', label: 'Nominal Terendah' },
                             ]}
                         />
 

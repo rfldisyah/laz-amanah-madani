@@ -209,6 +209,7 @@ class AdminMasterController extends Controller
         $jenisMutasi = (string) $request->query('jenis_mutasi', 'SEMUA');
         $idJenisDana = (string) $request->query('id_jenis_dana', '');
         $search = trim((string) $request->query('search', ''));
+        $sort = (string) $request->query('sort', 'terbaru');
 
         $mutasi = MutasiDana::query()
             ->with([
@@ -236,8 +237,10 @@ class AdminMasterController extends Controller
                         ->orWhere('keterangan', 'like', "%{$search}%");
                 });
             })
-            ->orderByDesc('waktu_mutasi')
-            ->orderByDesc('id_mutasi')
+            ->when($sort === 'terlama', fn ($q) => $q->orderBy('waktu_mutasi')->orderBy('id_mutasi'))
+            ->when($sort === 'nominal_tertinggi', fn ($q) => $q->orderByDesc('nominal_mutasi'))
+            ->when($sort === 'nominal_terendah', fn ($q) => $q->orderBy('nominal_mutasi'))
+            ->when(! in_array($sort, ['terlama', 'nominal_tertinggi', 'nominal_terendah'], true), fn ($q) => $q->orderByDesc('waktu_mutasi')->orderByDesc('id_mutasi'))
             ->paginate(20)
             ->withQueryString();
 
@@ -266,6 +269,7 @@ class AdminMasterController extends Controller
                 'jenis_mutasi' => $jenisMutasi,
                 'id_jenis_dana' => $idJenisDana,
                 'search' => $search,
+                'sort' => $sort,
             ],
         ]);
     }
@@ -274,6 +278,7 @@ class AdminMasterController extends Controller
     {
         $search = trim((string) $request->query('search', ''));
         $aksi = (string) $request->query('aksi', 'SEMUA');
+        $sort = (string) $request->query('sort', 'terbaru');
 
         $logs = LogAudit::query()
             ->when(in_array($aksi, ['INSERT', 'UPDATE', 'DELETE'], true), function ($query) use ($aksi): void {
@@ -287,7 +292,8 @@ class AdminMasterController extends Controller
                         ->orWhere('id_record', 'like', "%{$search}%");
                 });
             })
-            ->orderByDesc('id_audit')
+            ->when($sort === 'terlama', fn ($q) => $q->orderBy('id_audit'))
+            ->when($sort !== 'terlama', fn ($q) => $q->orderByDesc('id_audit'))
             ->paginate(20)
             ->withQueryString();
 
@@ -296,6 +302,7 @@ class AdminMasterController extends Controller
             'filters' => [
                 'search' => $search,
                 'aksi' => $aksi,
+                'sort' => $sort,
             ],
         ]);
     }

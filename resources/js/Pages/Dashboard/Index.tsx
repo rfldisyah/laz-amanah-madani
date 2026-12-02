@@ -2,8 +2,9 @@ import { useGSAP } from '@gsap/react';
 import { usePage } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
-import { ShieldAlert, ShieldCheck } from 'lucide-react';
+import { Search, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
+import CustomSelect from '@/Components/ui/CustomSelect';
 import { PrintButton } from '@/Components/ui/PrintReportChrome';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import { formatRupiah, formatTanggalId, KATEGORI_BADGE_STYLES, KATEGORI_INDUK_LABELS } from '@/lib/formatters';
@@ -26,6 +27,8 @@ interface DashboardIndexProps {
 }
 
 type KategoriFilter = 'SEMUA' | KategoriInduk;
+type SifatFilter = 'SEMUA' | 'TERIKAT' | 'TIDAK_TERIKAT';
+type SortOption = 'TERBARU' | 'TERLAMA' | 'SALDO_TERTINGGI' | 'SALDO_TERENDAH' | 'NAMA_AZ';
 
 const FILTER_OPTIONS: { value: KategoriFilter; label: string }[] = [
     { value: 'SEMUA', label: 'Semua Akad' },
@@ -33,6 +36,14 @@ const FILTER_OPTIONS: { value: KategoriFilter; label: string }[] = [
     { value: 'INFAK_SEDEKAH', label: 'Infak & Sedekah' },
     { value: 'WAKAF', label: 'Wakaf' },
 ];
+
+const SORT_LABELS: Record<SortOption, string> = {
+    TERBARU: 'Terbaru Diperbarui',
+    TERLAMA: 'Terlama Diperbarui',
+    SALDO_TERTINGGI: 'Saldo Tertinggi',
+    SALDO_TERENDAH: 'Saldo Terendah',
+    NAMA_AZ: 'Nama A–Z',
+};
 
 export default function DashboardIndex({
     rekapDana,
@@ -44,6 +55,9 @@ export default function DashboardIndex({
     const user = auth.user;
     const containerRef = useRef<HTMLDivElement>(null);
     const [kategoriFilter, setKategoriFilter] = useState<KategoriFilter>('SEMUA');
+    const [searchQuery, setSearchQuery] = useState('');
+    const [sifatFilter, setSifatFilter] = useState<SifatFilter>('SEMUA');
+    const [sortBy, setSortBy] = useState<SortOption>('TERBARU');
 
     useGSAP(
         () => {
@@ -73,11 +87,43 @@ export default function DashboardIndex({
     );
 
     const filteredKantong = useMemo(() => {
-        if (kategoriFilter === 'SEMUA') {
-            return kantongSaldo;
-        }
-        return kantongSaldo.filter((item) => item.kategori_induk === kategoriFilter);
-    }, [kantongSaldo, kategoriFilter]);
+        const keyword = searchQuery.trim().toLowerCase();
+
+        const list = kantongSaldo.filter((item) => {
+            if (kategoriFilter !== 'SEMUA' && item.kategori_induk !== kategoriFilter) {
+                return false;
+            }
+            if (sifatFilter === 'TERIKAT' && !item.is_terikat) {
+                return false;
+            }
+            if (sifatFilter === 'TIDAK_TERIKAT' && item.is_terikat) {
+                return false;
+            }
+            if (
+                keyword !== '' &&
+                !item.nama_dana.toLowerCase().includes(keyword) &&
+                !item.kode_dana.toLowerCase().includes(keyword)
+            ) {
+                return false;
+            }
+            return true;
+        });
+
+        return [...list].sort((a, b) => {
+            switch (sortBy) {
+                case 'TERBARU':
+                    return new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime();
+                case 'TERLAMA':
+                    return new Date(a.updated_at).getTime() - new Date(b.updated_at).getTime();
+                case 'SALDO_TERTINGGI':
+                    return Number(b.saldo_aktif) - Number(a.saldo_aktif);
+                case 'SALDO_TERENDAH':
+                    return Number(a.saldo_aktif) - Number(b.saldo_aktif);
+                case 'NAMA_AZ':
+                    return a.nama_dana.localeCompare(b.nama_dana, 'id-ID');
+            }
+        });
+    }, [kantongSaldo, kategoriFilter, searchQuery, sifatFilter, sortBy]);
 
     const amilPersen = Number(amilQuota?.persentase_terhadap_zakat ?? 0);
     const amilMaks = Number(amilQuota?.batas_maks_persen ?? 12.5);
@@ -95,7 +141,7 @@ export default function DashboardIndex({
             printMeta={{
                 title: 'Laporan Ringkasan Saldo & Operasional ZISWAF',
                 subtitle: 'Rekapitulasi Induk Dana, Status Batas Hak Amil (12,5%), dan Saldo Kantong Dana Aktif',
-                filterSummary: `Akad: ${FILTER_OPTIONS.find((opt) => opt.value === kategoriFilter)?.label ?? 'Semua Akad'}`,
+                filterSummary: `Akad: ${FILTER_OPTIONS.find((opt) => opt.value === kategoriFilter)?.label ?? 'Semua Akad'} • Urut: ${SORT_LABELS[sortBy]}`,
             }}
         >
             <div ref={containerRef} className="space-y-5 sm:space-y-8">
@@ -334,6 +380,52 @@ export default function DashboardIndex({
                         </div>
                     </div>
 
+                    {/* Search, Sifat & Sort Bar */}
+                    <div className="print:hidden px-4 sm:px-6 py-3.5 bg-laz-cream/40 border-b border-laz-gold/25 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5">
+                        <div className="relative flex-1 min-w-0 sm:min-w-52">
+                            <Search
+                                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-laz-muted"
+                                aria-hidden="true"
+                            />
+                            <input
+                                type="search"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                placeholder="Cari kode atau nama kantong dana…"
+                                aria-label="Cari kode atau nama kantong dana"
+                                className="min-h-10 w-full rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-surface py-2 pl-9 pr-3 text-xs text-laz-forest placeholder:text-laz-muted/70 focus:border-laz-forest focus:outline-none focus:ring-2 focus:ring-laz-forest/15 sm:text-sm"
+                            />
+                        </div>
+
+                        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5">
+                            <CustomSelect
+                                ariaLabel="Filter sifat dana"
+                                value={sifatFilter}
+                                onChange={(val) => setSifatFilter(val as SifatFilter)}
+                                className="w-full sm:w-44"
+                                options={[
+                                    { value: 'SEMUA', label: 'Semua Sifat' },
+                                    { value: 'TERIKAT', label: 'Terikat' },
+                                    { value: 'TIDAK_TERIKAT', label: 'Tidak Terikat' },
+                                ]}
+                            />
+
+                            <CustomSelect
+                                ariaLabel="Urutkan kantong saldo"
+                                value={sortBy}
+                                onChange={(val) => setSortBy(val as SortOption)}
+                                className="w-full sm:w-48"
+                                options={[
+                                    { value: 'TERBARU', label: 'Terbaru Diperbarui' },
+                                    { value: 'TERLAMA', label: 'Terlama Diperbarui' },
+                                    { value: 'SALDO_TERTINGGI', label: 'Saldo Tertinggi' },
+                                    { value: 'SALDO_TERENDAH', label: 'Saldo Terendah' },
+                                    { value: 'NAMA_AZ', label: 'Nama Kantong (A–Z)' },
+                                ]}
+                            />
+                        </div>
+                    </div>
+
                     {filteredKantong.length === 0 ? (
                         <div className="p-8 text-center text-sm text-laz-muted">
                             Tidak ada kantong saldo aktif pada kategori akad yang dipilih.
@@ -341,7 +433,7 @@ export default function DashboardIndex({
                     ) : (
                         <>
                             {/* Mobile Card View */}
-                            <div className="md:hidden divide-y divide-laz-gold/20">
+                            <div className="md:hidden print:hidden divide-y divide-laz-gold/20">
                                 {filteredKantong.map((row) => (
                                     <article key={`mob-${row.id_saldo}`} className="p-4 space-y-3">
                                         <div className="flex items-start justify-between gap-2.5">
@@ -386,7 +478,7 @@ export default function DashboardIndex({
                             </div>
 
                             {/* Desktop Table View */}
-                            <div className="hidden md:block overflow-x-auto">
+                            <div className="hidden md:block print:block print:overflow-visible overflow-x-auto">
                                 <table className="w-full text-left border-collapse text-sm">
                                     <thead>
                                         <tr className="bg-laz-cream/70 border-b border-laz-gold/30 text-xs font-semibold uppercase tracking-wider text-laz-muted">

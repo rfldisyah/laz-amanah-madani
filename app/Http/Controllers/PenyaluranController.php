@@ -23,6 +23,7 @@ class PenyaluranController extends Controller
     {
         $search = trim((string) $request->query('search', ''));
         $status = (string) $request->query('status', 'SEMUA');
+        $sort = (string) $request->query('sort', 'prioritas');
 
         $penyaluran = Penyaluran::query()
             ->with([
@@ -50,8 +51,14 @@ class PenyaluranController extends Controller
             ->when(in_array($status, ['DRAFT', 'DISETUJUI', 'DISALURKAN', 'DITOLAK'], true), function ($query) use ($status): void {
                 $query->where('status_penyaluran', $status);
             })
-            ->orderByRaw("FIELD(status_penyaluran, 'DRAFT', 'DISETUJUI', 'DISALURKAN', 'DITOLAK')")
-            ->orderByDesc('id_penyaluran')
+            ->when($sort === 'terbaru', fn ($q) => $q->orderByDesc('id_penyaluran'))
+            ->when($sort === 'terlama', fn ($q) => $q->orderBy('id_penyaluran'))
+            ->when($sort === 'nominal_tertinggi', fn ($q) => $q->orderByDesc('total_nominal'))
+            ->when($sort === 'nominal_terendah', fn ($q) => $q->orderBy('total_nominal'))
+            ->when(! in_array($sort, ['terbaru', 'terlama', 'nominal_tertinggi', 'nominal_terendah'], true), function ($q): void {
+                $q->orderByRaw("FIELD(status_penyaluran, 'DRAFT', 'DISETUJUI', 'DISALURKAN', 'DITOLAK')")
+                    ->orderByDesc('id_penyaluran');
+            })
             ->paginate(12)
             ->withQueryString();
 
@@ -118,6 +125,7 @@ class PenyaluranController extends Controller
             'filters' => [
                 'search' => $search,
                 'status' => $status,
+                'sort' => $sort,
             ],
         ]);
     }
@@ -210,6 +218,7 @@ class PenyaluranController extends Controller
     {
         $search = trim((string) $request->query('search', ''));
         $status = (string) $request->query('status', 'SEMUA');
+        $sort = (string) $request->query('sort', 'prioritas');
 
         $penyaluran = Penyaluran::query()
             ->with([
@@ -237,8 +246,14 @@ class PenyaluranController extends Controller
             ->when(in_array($status, ['DRAFT', 'DISETUJUI', 'DISALURKAN', 'DITOLAK'], true), function ($query) use ($status): void {
                 $query->where('status_penyaluran', $status);
             })
-            ->orderByRaw("FIELD(status_penyaluran, 'DRAFT', 'DISETUJUI', 'DISALURKAN', 'DITOLAK')")
-            ->orderByDesc('id_penyaluran')
+            ->when($sort === 'terbaru', fn ($q) => $q->orderByDesc('id_penyaluran'))
+            ->when($sort === 'terlama', fn ($q) => $q->orderBy('id_penyaluran'))
+            ->when($sort === 'nominal_tertinggi', fn ($q) => $q->orderByDesc('total_nominal'))
+            ->when($sort === 'nominal_terendah', fn ($q) => $q->orderBy('total_nominal'))
+            ->when(! in_array($sort, ['terbaru', 'terlama', 'nominal_tertinggi', 'nominal_terendah'], true), function ($q): void {
+                $q->orderByRaw("FIELD(status_penyaluran, 'DRAFT', 'DISETUJUI', 'DISALURKAN', 'DITOLAK')")
+                    ->orderByDesc('id_penyaluran');
+            })
             ->paginate(12)
             ->withQueryString();
 
@@ -259,6 +274,7 @@ class PenyaluranController extends Controller
             'filters' => [
                 'search' => $search,
                 'status' => $status,
+                'sort' => $sort,
             ],
         ]);
     }

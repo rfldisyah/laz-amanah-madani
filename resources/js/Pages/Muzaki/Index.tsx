@@ -12,6 +12,7 @@ interface MuzakiIndexProps {
     filters: {
         search: string;
         tipe: string;
+        sort?: string;
     };
 }
 
@@ -20,6 +21,7 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
 
     const [search, setSearch] = useState(filters.search);
     const [tipeFilter, setTipeFilter] = useState(filters.tipe || 'SEMUA');
+    const [sortBy, setSortBy] = useState(filters.sort || 'terbaru');
     const [modalOpen, setModalOpen] = useState(false);
     const [editingItem, setEditingItem] = useState<Muzaki | null>(null);
 
@@ -45,10 +47,10 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [modalOpen]);
 
-    const applyFilter = (nextSearch: string, nextTipe: string) => {
+    const applyFilter = (nextSearch: string, nextTipe: string, nextSort = sortBy) => {
         router.get(
             '/muzaki',
-            { search: nextSearch, tipe: nextTipe },
+            { search: nextSearch, tipe: nextTipe, sort: nextSort },
             { preserveState: true, replace: true },
         );
     };
@@ -156,14 +158,29 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
                                 value={tipeFilter}
                                 onChange={(val) => {
                                     setTipeFilter(val);
-                                    applyFilter(search, val);
+                                    applyFilter(search, val, sortBy);
                                 }}
                                 options={[
                                     { value: 'SEMUA', label: 'Semua Tipe' },
                                     { value: 'PERORANGAN', label: 'Perorangan (NIK)' },
                                     { value: 'LEMBAGA', label: 'Lembaga (NPWP)' },
                                 ]}
-                                className="flex-1 sm:w-48"
+                                className="flex-1 sm:w-44"
+                            />
+
+                            <CustomSelect
+                                ariaLabel="Urutkan data muzaki"
+                                value={sortBy}
+                                onChange={(val) => {
+                                    setSortBy(val);
+                                    applyFilter(search, tipeFilter, val);
+                                }}
+                                options={[
+                                    { value: 'terbaru', label: 'Terbaru' },
+                                    { value: 'terlama', label: 'Terlama' },
+                                    { value: 'nama_az', label: 'Nama (A–Z)' },
+                                ]}
+                                className="flex-1 sm:w-40"
                             />
 
                             <button

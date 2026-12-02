@@ -22,11 +22,12 @@ const AKSI_STYLES: Record<AksiAudit, string> = {
 export default function AuditTrail({ logs, filters }: AuditTrailProps) {
     const [search, setSearch] = useState(filters.search);
     const [aksi, setAksi] = useState(filters.aksi);
+    const [sortBy, setSortBy] = useState((filters as { sort?: string }).sort ?? 'terbaru');
 
     const applyFilters = () => {
         router.get(
             '/admin/audit',
-            { search, aksi },
+            { search, aksi, sort: sortBy },
             { preserveState: true, replace: true },
         );
     };
@@ -89,6 +90,17 @@ export default function AuditTrail({ logs, filters }: AuditTrailProps) {
                                 { value: 'INSERT', label: 'INSERT' },
                                 { value: 'UPDATE', label: 'UPDATE' },
                                 { value: 'DELETE', label: 'DELETE' },
+                            ]}
+                        />
+
+                        <CustomSelect
+                            ariaLabel="Urutkan log audit"
+                            value={sortBy}
+                            onChange={setSortBy}
+                            className="w-full sm:w-36"
+                            options={[
+                                { value: 'terbaru', label: 'Terbaru' },
+                                { value: 'terlama', label: 'Terlama' },
                             ]}
                         />
 

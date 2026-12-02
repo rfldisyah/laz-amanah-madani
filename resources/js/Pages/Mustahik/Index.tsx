@@ -577,6 +577,7 @@ export default function MustahikIndex({
     const [localSearch, setLocalSearch] = useState(filters.search);
     const [localStatus, setLocalStatus] = useState(filters.status);
     const [localAsnaf, setLocalAsnaf] = useState(filters.id_asnaf);
+    const [localSort, setLocalSort] = useState((filters as { sort?: string }).sort ?? 'prioritas');
 
     const applyFilters = () => {
         router.get(
@@ -585,6 +586,7 @@ export default function MustahikIndex({
                 search: localSearch,
                 status: localStatus,
                 id_asnaf: localAsnaf,
+                sort: localSort,
             },
             { preserveState: true, replace: true },
         );
@@ -708,6 +710,19 @@ export default function MustahikIndex({
                                 })),
                             ]}
                             className="sm:w-48"
+                        />
+
+                        <CustomSelect
+                            ariaLabel="Urutkan data mustahik"
+                            value={localSort}
+                            onChange={setLocalSort}
+                            options={[
+                                { value: 'prioritas', label: 'Prioritas Verifikasi' },
+                                { value: 'terbaru', label: 'Terbaru' },
+                                { value: 'terlama', label: 'Terlama' },
+                                { value: 'nama_az', label: 'Nama (A–Z)' },
+                            ]}
+                            className="sm:w-44"
                         />
 
                         <button

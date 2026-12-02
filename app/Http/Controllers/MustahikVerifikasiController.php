@@ -22,6 +22,7 @@ class MustahikVerifikasiController extends Controller
         $search = trim((string) $request->query('search', ''));
         $status = (string) $request->query('status', 'SEMUA');
         $asnafId = (string) $request->query('id_asnaf', '');
+        $sort = (string) $request->query('sort', 'prioritas');
 
         $mustahik = Mustahik::query()
             ->with([
@@ -41,8 +42,13 @@ class MustahikVerifikasiController extends Controller
             ->when($asnafId !== '' && ctype_digit($asnafId), function ($query) use ($asnafId): void {
                 $query->where('id_asnaf', (int) $asnafId);
             })
-            ->orderByRaw("FIELD(status_kelayakan, 'BELUM_VERIFIKASI', 'LAYAK', 'KEDALUWARSA', 'TIDAK_LAYAK')")
-            ->orderByDesc('id_mustahik')
+            ->when($sort === 'terbaru', fn ($q) => $q->orderByDesc('id_mustahik'))
+            ->when($sort === 'terlama', fn ($q) => $q->orderBy('id_mustahik'))
+            ->when($sort === 'nama_az', fn ($q) => $q->orderBy('nama_lengkap'))
+            ->when(! in_array($sort, ['terbaru', 'terlama', 'nama_az'], true), function ($q): void {
+                $q->orderByRaw("FIELD(status_kelayakan, 'BELUM_VERIFIKASI', 'LAYAK', 'KEDALUWARSA', 'TIDAK_LAYAK')")
+                    ->orderByDesc('id_mustahik');
+            })
             ->paginate(15)
             ->withQueryString();
 
@@ -68,6 +74,7 @@ class MustahikVerifikasiController extends Controller
                 'search' => $search,
                 'status' => $status,
                 'id_asnaf' => $asnafId,
+                'sort' => $sort,
             ],
         ]);
     }

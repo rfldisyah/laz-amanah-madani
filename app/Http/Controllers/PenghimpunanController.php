@@ -22,6 +22,7 @@ class PenghimpunanController extends Controller
     {
         $search = trim((string) $request->query('search', ''));
         $tipe = (string) $request->query('tipe', 'SEMUA');
+        $sort = (string) $request->query('sort', 'terbaru');
 
         $muzaki = Muzaki::query()
             ->when($search !== '', function ($query) use ($search): void {
@@ -34,7 +35,9 @@ class PenghimpunanController extends Controller
             ->when(in_array($tipe, ['PERORANGAN', 'LEMBAGA'], true), function ($query) use ($tipe): void {
                 $query->where('tipe_muzaki', $tipe);
             })
-            ->orderByDesc('id_muzaki')
+            ->when($sort === 'terlama', fn ($q) => $q->orderBy('id_muzaki'))
+            ->when($sort === 'nama_az', fn ($q) => $q->orderBy('nama_muzaki'))
+            ->when(! in_array($sort, ['terlama', 'nama_az'], true), fn ($q) => $q->orderByDesc('id_muzaki'))
             ->paginate(15)
             ->withQueryString();
 
@@ -43,6 +46,7 @@ class PenghimpunanController extends Controller
             'filters' => [
                 'search' => $search,
                 'tipe' => $tipe,
+                'sort' => $sort,
             ],
         ]);
     }
@@ -108,6 +112,9 @@ class PenghimpunanController extends Controller
     public function index(Request $request): Response
     {
         $search = trim((string) $request->query('search', ''));
+        $metode = (string) $request->query('metode', 'SEMUA');
+        $idJenisDana = (string) $request->query('id_jenis_dana', '');
+        $sort = (string) $request->query('sort', 'terbaru');
 
         $riwayat = Penghimpunan::query()
             ->with([
@@ -117,12 +124,23 @@ class PenghimpunanController extends Controller
                 'petugas:id_pengguna,nama_lengkap',
             ])
             ->when($search !== '', function ($query) use ($search): void {
-                $query->where('nomor_kuitansi', 'like', "%{$search}%")
-                    ->orWhereHas('muzaki', function ($sub) use ($search): void {
-                        $sub->where('nama_muzaki', 'like', "%{$search}%");
-                    });
+                $query->where(function ($sub) use ($search): void {
+                    $sub->where('nomor_kuitansi', 'like', "%{$search}%")
+                        ->orWhereHas('muzaki', function ($muz) use ($search): void {
+                            $muz->where('nama_muzaki', 'like', "%{$search}%");
+                        });
+                });
             })
-            ->orderByDesc('id_penghimpunan')
+            ->when(in_array($metode, ['TRANSFER_BANK', 'TUNAI', 'QRIS', 'POTONG_GAJI'], true), function ($query) use ($metode): void {
+                $query->where('metode_bayar', $metode);
+            })
+            ->when($idJenisDana !== '' && ctype_digit($idJenisDana), function ($query) use ($idJenisDana): void {
+                $query->where('id_jenis_dana', (int) $idJenisDana);
+            })
+            ->when($sort === 'terlama', fn ($q) => $q->orderBy('tgl_setor')->orderBy('id_penghimpunan'))
+            ->when($sort === 'nominal_tertinggi', fn ($q) => $q->orderByDesc('nominal'))
+            ->when($sort === 'nominal_terendah', fn ($q) => $q->orderBy('nominal'))
+            ->when(! in_array($sort, ['terlama', 'nominal_tertinggi', 'nominal_terendah'], true), fn ($q) => $q->orderByDesc('tgl_setor')->orderByDesc('id_penghimpunan'))
             ->paginate(15)
             ->withQueryString();
 
@@ -153,6 +171,9 @@ class PenghimpunanController extends Controller
             'suggestedReceipt' => $suggestedReceipt,
             'filters' => [
                 'search' => $search,
+                'metode' => $metode,
+                'id_jenis_dana' => $idJenisDana,
+                'sort' => $sort,
             ],
         ]);
     }

@@ -1,6 +1,6 @@
-import { Link, useForm, usePage } from '@inertiajs/react';
-import { AlertCircle, CheckCircle2, Info } from 'lucide-react';
-import { type FormEvent, useMemo } from 'react';
+import { Link, router, useForm, usePage } from '@inertiajs/react';
+import { AlertCircle, CheckCircle2, Info, Search } from 'lucide-react';
+import { type FormEvent, useMemo, useState } from 'react';
 import CustomSelect from '@/Components/ui/CustomSelect';
 import { PrintButton } from '@/Components/ui/PrintReportChrome';
 import DashboardLayout from '@/Layouts/DashboardLayout';
@@ -30,6 +30,12 @@ interface PenghimpunanIndexProps {
     jenisDanaList: Pick<JenisDana, 'id_jenis_dana' | 'kode_dana' | 'nama_dana' | 'kategori_induk' | 'is_terikat'>[];
     rekeningList: Pick<RekeningLembaga, 'id_rekening' | 'nomor_rekening' | 'nama_bank' | 'atas_nama' | 'kategori_induk'>[];
     suggestedReceipt: string;
+    filters: {
+        search: string;
+        metode: string;
+        id_jenis_dana: string;
+        sort: string;
+    };
 }
 
 const METODE_OPTIONS: { value: MetodeBayar; label: string }[] = [
@@ -58,8 +64,27 @@ export default function PenghimpunanIndex({
     jenisDanaList,
     rekeningList,
     suggestedReceipt,
+    filters,
 }: PenghimpunanIndexProps) {
     const { flash, errors: pageErrors } = usePage<SharedPageProps>().props;
+
+    const [filterSearch, setFilterSearch] = useState(filters?.search ?? '');
+    const [filterMetode, setFilterMetode] = useState(filters?.metode ?? 'SEMUA');
+    const [filterJenisDana, setFilterJenisDana] = useState(filters?.id_jenis_dana ?? '');
+    const [filterSort, setFilterSort] = useState(filters?.sort ?? 'terbaru');
+
+    const applyFilters = () => {
+        router.get(
+            '/penghimpunan',
+            {
+                search: filterSearch,
+                metode: filterMetode,
+                id_jenis_dana: filterJenisDana,
+                sort: filterSort,
+            },
+            { preserveState: true, preserveScroll: true, replace: true },
+        );
+    };
 
     const { data, setData, post, processing, errors } = useForm({
         nomor_kuitansi: suggestedReceipt,
@@ -339,6 +364,73 @@ export default function PenghimpunanIndex({
                             </p>
                         </div>
                         <PrintButton label="Cetak Riwayat" />
+                    </div>
+
+                    {/* Filter & Sort Bar */}
+                    <div className="print:hidden px-4 sm:px-6 py-3.5 bg-laz-cream/40 border-b border-laz-gold/25 flex flex-col lg:flex-row lg:items-center gap-2.5">
+                        <div className="relative flex-1 min-w-0">
+                            <Search
+                                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-laz-muted"
+                                aria-hidden="true"
+                            />
+                            <input
+                                type="search"
+                                value={filterSearch}
+                                onChange={(e) => setFilterSearch(e.target.value)}
+                                onKeyDown={(e) => e.key === 'Enter' && applyFilters()}
+                                placeholder="Cari nomor kuitansi atau nama muzaki…"
+                                aria-label="Cari nomor kuitansi atau nama muzaki"
+                                className="min-h-10 w-full rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-surface py-2 pl-9 pr-3 text-xs text-laz-forest placeholder:text-laz-muted/70 focus:border-laz-forest focus:outline-none focus:ring-2 focus:ring-laz-forest/15 sm:text-sm"
+                            />
+                        </div>
+
+                        <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2.5">
+                            <CustomSelect
+                                ariaLabel="Filter metode bayar"
+                                value={filterMetode}
+                                onChange={setFilterMetode}
+                                className="w-full sm:w-44"
+                                options={[
+                                    { value: 'SEMUA', label: 'Semua Metode' },
+                                    ...METODE_OPTIONS.map((m) => ({ value: m.value, label: m.label })),
+                                ]}
+                            />
+
+                            <CustomSelect
+                                ariaLabel="Filter jenis dana"
+                                value={filterJenisDana}
+                                onChange={setFilterJenisDana}
+                                className="w-full sm:w-52"
+                                options={[
+                                    { value: '', label: 'Semua Kantong Dana' },
+                                    ...jenisDanaList.map((jd) => ({
+                                        value: String(jd.id_jenis_dana),
+                                        label: `${jd.kode_dana} — ${jd.nama_dana}`,
+                                    })),
+                                ]}
+                            />
+
+                            <CustomSelect
+                                ariaLabel="Urutkan riwayat penghimpunan"
+                                value={filterSort}
+                                onChange={setFilterSort}
+                                className="w-full sm:w-44"
+                                options={[
+                                    { value: 'terbaru', label: 'Terbaru' },
+                                    { value: 'terlama', label: 'Terlama' },
+                                    { value: 'nominal_tertinggi', label: 'Nominal Tertinggi' },
+                                    { value: 'nominal_terendah', label: 'Nominal Terendah' },
+                                ]}
+                            />
+
+                            <button
+                                type="button"
+                                onClick={applyFilters}
+                                className="min-h-10 w-full sm:w-auto px-4 py-2 rounded-[var(--radius-button)] border border-laz-gold/55 bg-laz-gold/20 text-laz-forest hover:bg-laz-forest hover:text-laz-surface hover:border-laz-forest active:scale-[0.98] text-xs sm:text-sm font-semibold transition-all"
+                            >
+                                Terapkan
+                            </button>
+                        </div>
                     </div>
 
                     {riwayat.data.length === 0 ? (

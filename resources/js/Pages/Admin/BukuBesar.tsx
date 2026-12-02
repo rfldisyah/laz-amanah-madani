@@ -52,6 +52,7 @@ export default function BukuBesar({
     const [jenisMutasi, setJenisMutasi] = useState(filters.jenis_mutasi);
     const [idJenisDana, setIdJenisDana] = useState(filters.id_jenis_dana);
     const [search, setSearch] = useState(filters.search);
+    const [sortBy, setSortBy] = useState((filters as { sort?: string }).sort ?? 'terbaru');
 
     const applyFilters = (overrideTahun?: string) => {
         const nextTahun = overrideTahun ?? tahun;
@@ -64,6 +65,7 @@ export default function BukuBesar({
                 jenis_mutasi: jenisMutasi,
                 id_jenis_dana: idJenisDana,
                 search,
+                sort: sortBy,
             },
             { preserveState: true, replace: true },
         );
@@ -192,6 +194,19 @@ export default function BukuBesar({
                                     value: String(jd.id_jenis_dana),
                                     label: `${jd.kode_dana} — ${jd.nama_dana}`,
                                 })),
+                            ]}
+                        />
+
+                        <CustomSelect
+                            ariaLabel="Urutkan mutasi dana"
+                            value={sortBy}
+                            onChange={setSortBy}
+                            className="col-span-2 w-full sm:w-44"
+                            options={[
+                                { value: 'terbaru', label: 'Terbaru' },
+                                { value: 'terlama', label: 'Terlama' },
+                                { value: 'nominal_tertinggi', label: 'Nominal Tertinggi' },
+                                { value: 'nominal_terendah', label: 'Nominal Terendah' },
                             ]}
                         />
 
