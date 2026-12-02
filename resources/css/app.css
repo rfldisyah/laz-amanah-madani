@@ -77,6 +77,56 @@
     }
 }
 
+@keyframes lazHeroFadeUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.gsap-hero-item {
+    animation: lazHeroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: transform, opacity;
+}
+
+.gsap-hero-item:nth-child(2) {
+    animation-delay: 90ms;
+}
+
+.gsap-hero-item:nth-child(3) {
+    animation-delay: 180ms;
+}
+
+.gsap-hero-item:nth-child(4) {
+    animation-delay: 270ms;
+}
+
+.gsap-hero-item:nth-child(5) {
+    animation-delay: 360ms;
+}
+
+.lg\:col-span-5.gsap-hero-item {
+    animation-delay: 200ms;
+}
+
+.gsap-scroll-item {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+        opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+}
+
+.gsap-scroll-item.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
 html.dark {
     color-scheme: dark;
     --color-laz-cream: #111312;

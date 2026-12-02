@@ -128,61 +128,46 @@ export default function Home({
     }, [rekapDana]);
 
     useEffect(() => {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const root = containerRef.current;
+        if (!root) return;
+
+        const items = Array.from(root.querySelectorAll<HTMLElement>('.gsap-scroll-item'));
+        if (items.length === 0) return;
+
+        const revealItem = (el: HTMLElement, delayMs = 0) => {
+            if (delayMs > 0) {
+                el.style.transitionDelay = `${delayMs}ms`;
+            }
+            el.classList.add('is-visible');
+        };
+
+        if (
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+            typeof IntersectionObserver === 'undefined'
+        ) {
+            items.forEach((el) => revealItem(el));
             return;
         }
 
-        let cancelled = false;
-        let ctx: { revert: () => void } | null = null;
-
-        const initAnimations = async () => {
-            const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
-                import('gsap'),
-                import('gsap/ScrollTrigger'),
-            ]);
-            if (cancelled || !containerRef.current) return;
-
-            gsap.registerPlugin(ScrollTrigger);
-            ctx = gsap.context(() => {
-                gsap.utils.toArray<HTMLElement>('.gsap-scroll-section').forEach((section) => {
-                    const items = section.querySelectorAll('.gsap-scroll-item');
-                    if (items.length === 0) return;
-
-                    gsap.from(items, {
-                        y: 16,
-                        opacity: 0,
-                        duration: 0.5,
-                        stagger: 0.08,
-                        ease: 'power2.out',
-                        clearProps: 'transform,opacity',
-                        scrollTrigger: {
-                            trigger: section,
-                            start: 'top 90%',
-                            once: true,
-                        },
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    const section = entry.target as HTMLElement;
+                    const sectionItems = section.querySelectorAll<HTMLElement>('.gsap-scroll-item');
+                    sectionItems.forEach((item, index) => {
+                        revealItem(item, Math.min(index * 80, 320));
                     });
+                    observer.unobserve(section);
                 });
-            }, containerRef);
-        };
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -40px 0px' },
+        );
 
-        const idleId =
-            typeof window.requestIdleCallback === 'function'
-                ? window.requestIdleCallback(() => {
-                      void initAnimations();
-                  }, { timeout: 500 })
-                : window.setTimeout(() => {
-                      void initAnimations();
-                  }, 150);
+        const sections = root.querySelectorAll<HTMLElement>('.gsap-scroll-section');
+        sections.forEach((section) => observer.observe(section));
 
-        return () => {
-            cancelled = true;
-            if (typeof window.cancelIdleCallback === 'function' && typeof window.requestIdleCallback === 'function') {
-                window.cancelIdleCallback(idleId);
-            } else {
-                window.clearTimeout(idleId);
-            }
-            ctx?.revert();
-        };
+        return () => observer.disconnect();
     }, []);
 
     useEffect(() => {
