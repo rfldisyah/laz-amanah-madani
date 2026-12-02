@@ -52,9 +52,11 @@ class LandingTransparansiController extends Controller
                 'keterangan_bantuan',
                 'tanggal_penyaluran',
             ])
-            ->orderByDesc('tanggal_penyaluran')
-            ->limit(50)
-            ->get();
+            ->get()
+            ->reverse()
+            ->sortByDesc('tanggal_penyaluran')
+            ->take(50)
+            ->values();
 
         $rekeningResmi = RekeningLembaga::query()
             ->where('is_aktif', true)
