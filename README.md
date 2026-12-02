@@ -31,11 +31,13 @@ Aplikasi ini dibangun untuk menjaga akuntabilitas pengelolaan dana umat secara m
   - **Layanan Konsultasi WhatsApp & Tema Gelap/Terang**: Tombol konsultasi langsung ke narahubung resmi serta dukungan mode terang/gelap di seluruh halaman.
 
 - **Dashboard Operasional Internal (`/dashboard`)**
-  - **Manajemen Data Muzaki (`/muzaki`)**: Pendaftaran dan pembaruan data donatur perorangan (NIK) maupun lembaga (NPWP).
-  - **Catat Penghimpunan (`/penghimpunan`)**: Pencatatan setoran masuk dengan validasi kesesuaian rekening & akad di RDBMS serta penerbitan nomor kuitansi.
+  - **Ringkasan Saldo & Aksi Cepat Peran (`/dashboard`)**: Rekapitulasi induk dana, indikator batas kuota Hak Amil 12,5%, filter/urutkan kantong saldo (*Terbaru*, *Terlama*, *Saldo Tertinggi/Terendah*, *Nama A–Z*, *Sifat Terikat*), serta tombol **Aksi Cepat Peran Anda**.
+  - **Manajemen Data Muzaki (`/muzaki`)**: Pendaftaran dan pembaruan data donatur perorangan (NIK) maupun lembaga (NPWP) dengan filter tipe & urutan.
+  - **Catat Penghimpunan (`/penghimpunan`)**: Pencatatan setoran masuk dengan validasi kesesuaian rekening & akad di RDBMS, penerbitan nomor kuitansi, serta filter kuitansi/metode/dana/urutan.
   - **Mustahik & Survei Verifikasi (`/mustahik`)**: Pendaftaran calon penerima manfaat dan pengesahan status kelayakan (`LAYAK` / `TIDAK_LAYAK`) beserta masa berlaku survei 1 tahun.
   - **Draft SK & Otorisasi Penyaluran (`/penyaluran`, `/penyaluran/otorisasi`)**: Pembuatan Draft SK, penambahan daftar penerima layak, pengesahan SK oleh pejabat berbeda (*maker-checker*), hingga pencairan dana.
-  - **Administrasi & Pengawasan (`/admin/master`, `/admin/mutasi`, `/admin/audit`)**: Pengelolaan master program/rekening/jenis dana/staf, penelusuran buku besar mutasi kas terpartisi per tahun (`2024`, `2025`, `2026`, `2027+`), serta pemantauan Audit Trail *read-only*.
+  - **Administrasi & Pengawasan (`/admin/master`, `/admin/mutasi`, `/admin/audit`)**: Pengelolaan master program/rekening/jenis dana/staf, penelusuran buku besar mutasi kas terpartisi per tahun (`2024`, `2025`, `2026`, `2027+`), serta pemantauan Audit Trail *read-only* (zona waktu `Asia/Jakarta`).
+  - **Cetak / Simpan PDF Laporan Resmi A4**: Tersedia langsung pada header tabel di setiap modul operasional lengkap dengan kop surat resmi lembaga dan blok tanda tangan pengesahan (otomatis mode terang saat dicetak).
 
 ---
 
@@ -106,12 +108,11 @@ flowchart LR
 | **@inertiajs/react** | `^2.3.29` | Adapter klien Inertia untuk navigasi dan manajemen form |
 | **TypeScript** | `^7.0.2` | Pengetikan statis untuk seluruh komponen dan tipe database |
 | **Tailwind CSS & @tailwindcss/vite** | `^4.0.0` | Utilitas CSS v4 berbasis `@theme` & mode gelap/terang |
-| **Vite & laravel-vite-plugin** | `^8.0.0` / `^3.1` | Bundler aset produksi & pengemasan font |
+| **Vite & laravel-vite-plugin** | `^8.0.0` / `^3.1` | Bundler aset produksi dengan pemisahan chunk vendor & pengemasan font |
 | **Framer Motion** | `^14.14.0` | Animasi transisi halaman, modal, dropdown, dan micro-interactions |
-| **GSAP & @gsap/react** | `^3.15.1` / `^2.1.2` | Animasi masuk Hero dan *scroll-reveal* berbasis `ScrollTrigger` |
-| **Lenis** | `^1.3.29` | *Smooth scrolling* pada halaman publik |
+| **Lenis** | `^1.3.29` | *Smooth scrolling* asinkron pada halaman publik (khusus desktop *pointer: fine*) |
 | **Lucide React** | `^1.82.0` | Set ikon vektor konsisten |
-| **Bunny Fonts** *(via Vite)* | — | Font `Plus Jakarta Sans`, `Inter`, `JetBrains Mono`, dan `Playfair Display` |
+| **Bunny Fonts** *(via Vite)* | — | Font `Plus Jakarta Sans`, `JetBrains Mono`, dan `Playfair Display` |
 
 ---
 
@@ -131,14 +132,15 @@ flowchart LR
 │   │   │   └── PenyaluranController.php
 │   │   └── Middleware/
 │   │       ├── CheckLazRole.php
-│   │       └── HandleInertiaRequests.php
+│   │       ├── HandleInertiaRequests.php
+│   │       └── SecurityHeaders.php
 │   └── Models/                       # Model Eloquent sesuai tabel db_laz_amanah_madani
 ├── resources/
-│   ├── css/app.css                   # Konfigurasi Tailwind v4, token tema & mode gelap
-│   ├── views/app.blade.php           # Root template + inisialisasi tema awal
+│   ├── css/app.css                   # Konfigurasi Tailwind v4, animasi CSS GPU, mode gelap & @media print A4
+│   ├── views/app.blade.php           # Root template, meta SEO & inisialisasi tema awal
 │   └── js/
 │       ├── Components/
-│       │   ├── ui/                   # CustomSelect, ThemeToggle
+│       │   ├── ui/                   # CustomSelect, PrintReportChrome, ThemeToggle
 │       │   └── zakat/                # DistribusiAsnafChart, KalkulatorZakat,
 │       │                             # LandasanHukumCards, RekeningDirectory, TabelTransparansiPublik
 │       ├── Layouts/
@@ -205,28 +207,6 @@ Akses panel operasional melalui halaman **`/login`** menggunakan kredensial beri
 ---
 
 ## Panduan Alur Tambah Data Manual (Sesuai Peran)
-
-Untuk menguji atau mengoperasikan sistem secara manual melalui antarmuka Dashboard (`/login` → `/dashboard`), ikuti urutan peran berikut:
-
-1. **Tahap 1 — Petugas Penghimpunan (`rizky.himpun` / `rizky123`):**
-   - Buka menu **Data Muzaki (`/muzaki`)** → klik **Tambah Muzaki** untuk mendaftarkan donatur/wajib zakat baru.
-   - Buka menu **Catat Penghimpunan (`/penghimpunan`)** → isi formulir setoran masuk (Nomor Kuitansi, Muzaki, Jenis Dana, Rekening Tujuan, Nominal) → klik **Catat Penghimpunan** (`CALL sp_catat_penghimpunan`).
-2. **Tahap 2 — Tim Survei & Verifikasi (`farhan.verif` / `farhan123`):**
-   - Buka menu **Mustahik & Survei (`/mustahik`)** → klik **Daftar Mustahik Baru** (isi NIK 16 digit, Nama Lengkap, Golongan Asnaf, Kecamatan).
-   - Klik tombol **Survei** pada baris mustahik berstatus `BELUM_VERIFIKASI` → isi skor kelayakan dan pilih keputusan **`LAYAK`** (`CALL sp_verifikasi_mustahik`).
-3. **Tahap 3 — Pengajuan Draft SK Penyaluran (`/penyaluran`):**
-   - Dapat dilakukan oleh `petugas_penghimpunan` atau `verifikator` (tidak boleh disetujui oleh akun pengaju yang sama).
-   - Klik **Buat Draft SK**, lalu klik **Isi Penerima** pada baris SK berstatus `DRAFT` untuk memilih mustahik `LAYAK` dan mengisi nominal bantuan.
-4. **Tahap 4 — Manajer Penyaluran (`hendra.manajer` / `hendra123`):**
-   - Buka menu **Otorisasi & Pencairan (`/penyaluran/otorisasi`)**.
-   - Klik **Setujui SK** (`CALL sp_setujui_penyaluran`) pada SK berstatus `DRAFT`, lalu klik **Cairkan Dana** (`CALL sp_cairkan_penyaluran`) pada SK berstatus `DISETUJUI`.
-   - Setelah dicairkan, saldo kantong dana di Dashboard otomatis terpotong dan penyaluran langsung tampil di **Portal Transparansi Publik (`/`)** dengan nama & NIK mustahik tersamar otomatis.
-
-> **Tips:** Di halaman utama **`/dashboard`**, kartu **Sesi Operasional Aktif** juga menyediakan tombol **Aksi Cepat Peran Anda** untuk langsung melompat ke halaman tambah data sesuai peran akun yang sedang login.
-
----
-
-## Panduan Alur Tambah Data (Sesuai Peran)
 
 Untuk menguji atau mengoperasikan sistem secara manual melalui antarmuka Dashboard (`/login` → `/dashboard`), ikuti urutan peran berikut:
 
