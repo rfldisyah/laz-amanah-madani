@@ -1,8 +1,8 @@
 import { useGSAP } from '@gsap/react';
-import { usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
-import { Search, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { Plus, Search, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import CustomSelect from '@/Components/ui/CustomSelect';
 import { PrintButton } from '@/Components/ui/PrintReportChrome';
@@ -11,6 +11,7 @@ import { formatRupiah, formatTanggalId, KATEGORI_BADGE_STYLES, KATEGORI_INDUK_LA
 import type {
     KantongSaldoItem,
     KategoriInduk,
+    PeranPengguna,
     PorsiAsnaf,
     RekapIndukDana,
     RingkasanOperasional,
@@ -43,6 +44,29 @@ const SORT_LABELS: Record<SortOption, string> = {
     SALDO_TERTINGGI: 'Saldo Tertinggi',
     SALDO_TERENDAH: 'Saldo Terendah',
     NAMA_AZ: 'Nama A–Z',
+};
+
+const ROLE_QUICK_ACTIONS: Record<PeranPengguna, { label: string; href: string }[]> = {
+    petugas_penghimpunan: [
+        { label: 'Data Muzaki', href: '/muzaki' },
+        { label: 'Catat Penghimpunan', href: '/penghimpunan' },
+        { label: 'Draft SK', href: '/penyaluran' },
+    ],
+    verifikator: [
+        { label: 'Daftar & Survei Mustahik', href: '/mustahik' },
+        { label: 'Draft SK', href: '/penyaluran' },
+    ],
+    manajer_penyaluran: [
+        { label: 'Otorisasi & Pencairan SK', href: '/penyaluran/otorisasi' },
+    ],
+    admin_sistem: [
+        { label: 'Muzaki', href: '/muzaki' },
+        { label: 'Penghimpunan', href: '/penghimpunan' },
+        { label: 'Mustahik', href: '/mustahik' },
+        { label: 'Draft SK', href: '/penyaluran' },
+        { label: 'Otorisasi SK', href: '/penyaluran/otorisasi' },
+        { label: 'Master Data', href: '/admin/master' },
+    ],
 };
 
 export default function DashboardIndex({
@@ -183,6 +207,26 @@ export default function DashboardIndex({
                                 </p>
                             </div>
                         </div>
+
+                        {user && (
+                            <div className="print:hidden pt-3 border-t border-laz-gold/25">
+                                <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-laz-muted mb-2">
+                                    Aksi Cepat Peran Anda
+                                </p>
+                                <div className="flex flex-wrap gap-1.5">
+                                    {ROLE_QUICK_ACTIONS[user.peran].map((action) => (
+                                        <Link
+                                            key={action.href}
+                                            href={action.href}
+                                            className="inline-flex items-center gap-1 rounded-[var(--radius-button)] border border-laz-gold/45 bg-laz-cream/65 hover:bg-laz-forest hover:border-laz-forest hover:text-laz-surface px-2.5 py-1.5 text-[11px] font-semibold text-laz-forest transition-colors"
+                                        >
+                                            <Plus className="w-3 h-3 shrink-0" aria-hidden="true" />
+                                            <span>{action.label}</span>
+                                        </Link>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
                     </div>
 
                     {/* Indikator Kuota Hak Amil 12.5% */}

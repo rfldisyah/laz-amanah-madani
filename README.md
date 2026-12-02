@@ -204,6 +204,50 @@ Akses panel operasional melalui halaman **`/login`** menggunakan kredensial beri
 
 ---
 
+## Panduan Alur Tambah Data Manual (Sesuai Peran)
+
+Untuk menguji atau mengoperasikan sistem secara manual melalui antarmuka Dashboard (`/login` → `/dashboard`), ikuti urutan peran berikut:
+
+1. **Tahap 1 — Petugas Penghimpunan (`rizky.himpun` / `rizky123`):**
+   - Buka menu **Data Muzaki (`/muzaki`)** → klik **Tambah Muzaki** untuk mendaftarkan donatur/wajib zakat baru.
+   - Buka menu **Catat Penghimpunan (`/penghimpunan`)** → isi formulir setoran masuk (Nomor Kuitansi, Muzaki, Jenis Dana, Rekening Tujuan, Nominal) → klik **Catat Penghimpunan** (`CALL sp_catat_penghimpunan`).
+2. **Tahap 2 — Tim Survei & Verifikasi (`farhan.verif` / `farhan123`):**
+   - Buka menu **Mustahik & Survei (`/mustahik`)** → klik **Daftar Mustahik Baru** (isi NIK 16 digit, Nama Lengkap, Golongan Asnaf, Kecamatan).
+   - Klik tombol **Survei** pada baris mustahik berstatus `BELUM_VERIFIKASI` → isi skor kelayakan dan pilih keputusan **`LAYAK`** (`CALL sp_verifikasi_mustahik`).
+3. **Tahap 3 — Pengajuan Draft SK Penyaluran (`/penyaluran`):**
+   - Dapat dilakukan oleh `petugas_penghimpunan` atau `verifikator` (tidak boleh disetujui oleh akun pengaju yang sama).
+   - Klik **Buat Draft SK**, lalu klik **Isi Penerima** pada baris SK berstatus `DRAFT` untuk memilih mustahik `LAYAK` dan mengisi nominal bantuan.
+4. **Tahap 4 — Manajer Penyaluran (`hendra.manajer` / `hendra123`):**
+   - Buka menu **Otorisasi & Pencairan (`/penyaluran/otorisasi`)**.
+   - Klik **Setujui SK** (`CALL sp_setujui_penyaluran`) pada SK berstatus `DRAFT`, lalu klik **Cairkan Dana** (`CALL sp_cairkan_penyaluran`) pada SK berstatus `DISETUJUI`.
+   - Setelah dicairkan, saldo kantong dana di Dashboard otomatis terpotong dan penyaluran langsung tampil di **Portal Transparansi Publik (`/`)** dengan nama & NIK mustahik tersamar otomatis.
+
+> **Tips:** Di halaman utama **`/dashboard`**, kartu **Sesi Operasional Aktif** juga menyediakan tombol **Aksi Cepat Peran Anda** untuk langsung melompat ke halaman tambah data sesuai peran akun yang sedang login.
+
+---
+
+## Panduan Alur Tambah Data (Sesuai Peran)
+
+Untuk menguji atau mengoperasikan sistem secara manual melalui antarmuka Dashboard (`/login` → `/dashboard`), ikuti urutan peran berikut:
+
+1. **Tahap 1 — Petugas Penghimpunan (`rizky.himpun` / `rizky123`):**
+   - Buka menu **Data Muzaki (`/muzaki`)** → klik **Tambah Muzaki** untuk mendaftarkan donatur/wajib zakat baru.
+   - Buka menu **Catat Penghimpunan (`/penghimpunan`)** → isi formulir setoran masuk (Nomor Kuitansi, Muzaki, Jenis Dana, Rekening Tujuan, Nominal) → klik **Catat Penghimpunan** (`CALL sp_catat_penghimpunan`).
+2. **Tahap 2 — Tim Survei & Verifikasi (`farhan.verif` / `farhan123`):**
+   - Buka menu **Mustahik & Survei (`/mustahik`)** → klik **Daftar Mustahik Baru** (isi NIK 16 digit, Nama Lengkap, Golongan Asnaf, Kecamatan).
+   - Klik tombol **Survei** pada baris mustahik berstatus `BELUM_VERIFIKASI` → isi skor kelayakan dan pilih keputusan **`LAYAK`** (`CALL sp_verifikasi_mustahik`).
+3. **Tahap 3 — Pengajuan Draft SK Penyaluran (`/penyaluran`):**
+   - Dapat dilakukan oleh `petugas_penghimpunan` atau `verifikator` (tidak boleh disetujui oleh akun pengaju yang sama).
+   - Klik **Buat Draft SK**, lalu klik **Isi Penerima** pada baris SK berstatus `DRAFT` untuk memilih mustahik `LAYAK` dan mengisi nominal bantuan.
+4. **Tahap 4 — Manajer Penyaluran (`hendra.manajer` / `hendra123`):**
+   - Buka menu **Otorisasi & Pencairan (`/penyaluran/otorisasi`)**.
+   - Klik **Setujui SK** (`CALL sp_setujui_penyaluran`) pada SK berstatus `DRAFT`, lalu klik **Cairkan Dana** (`CALL sp_cairkan_penyaluran`) pada SK berstatus `DISETUJUI`.
+   - Setelah dicairkan, saldo kantong dana di Dashboard otomatis terpotong dan penyaluran langsung tampil di **Portal Transparansi Publik (`/`)** dengan nama & NIK mustahik tersamar otomatis.
+
+> **Tips:** Di halaman utama **`/dashboard`**, kartu **Sesi Operasional Aktif** juga menyediakan tombol **Aksi Cepat Peran Anda** untuk langsung melompat ke halaman tambah data sesuai peran akun yang sedang login.
+
+---
+
 ## Verifikasi & Pengujian
 
 ```bash
