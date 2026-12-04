@@ -24,6 +24,8 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
     const [sortBy, setSortBy] = useState(filters.sort || 'terbaru');
     const [modalOpen, setModalOpen] = useState(false);
     const [editingItem, setEditingItem] = useState<Muzaki | null>(null);
+    const [deletingItem, setDeletingItem] = useState<Muzaki | null>(null);
+    const [isDeleting, setIsDeleting] = useState(false);
 
     const { data, setData, post, put, processing, errors, reset, clearErrors } = useForm({
         kode_muzaki: '',
@@ -35,17 +37,20 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
     });
 
     useEffect(() => {
-        if (!modalOpen) {
+        if (!modalOpen && !deletingItem) {
             return;
         }
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key === 'Escape') {
                 setModalOpen(false);
+                if (!isDeleting) {
+                    setDeletingItem(null);
+                }
             }
         };
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [modalOpen]);
+    }, [modalOpen, deletingItem, isDeleting]);
 
     const applyFilter = (nextSearch: string, nextTipe: string, nextSort = sortBy) => {
         router.get(
@@ -90,11 +95,20 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
     };
 
     const handleDelete = (item: Muzaki) => {
-        if (!window.confirm(`Hapus data muzaki "${item.nama_muzaki}"?`)) {
+        setDeletingItem(item);
+    };
+
+    const confirmDelete = () => {
+        if (!deletingItem || isDeleting) {
             return;
         }
-        router.delete(`/muzaki/${item.id_muzaki}`, {
+        setIsDeleting(true);
+        router.delete(`/muzaki/${deletingItem.id_muzaki}`, {
             preserveScroll: true,
+            onFinish: () => {
+                setIsDeleting(false);
+                setDeletingItem(null);
+            },
         });
     };
 
@@ -554,6 +568,76 @@ export default function MuzakiIndex({ muzaki, filters }: MuzakiIndexProps) {
                                     </button>
                                 </div>
                             </form>
+                        </motion.div>
+                    </div>
+                )}
+            </AnimatePresence>
+
+            {/* Modal Konfirmasi Hapus Muzaki */}
+            <AnimatePresence>
+                {deletingItem && (
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="muzaki-delete-title"
+                        className="fixed inset-0 z-50 flex items-center justify-center p-4"
+                    >
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            onClick={() => !isDeleting && setDeletingItem(null)}
+                            className="fixed inset-0 bg-laz-forest/55 backdrop-blur-[1px]"
+                        />
+
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.96, y: 8 }}
+                            transition={{ duration: 0.18 }}
+                            className="relative z-10 w-full max-w-md bg-laz-surface rounded-[var(--radius-card)] border border-laz-danger/35 p-5 sm:p-6 shadow-xl space-y-4"
+                        >
+                            <div className="flex items-start gap-3.5">
+                                <div className="w-10 h-10 rounded-full bg-laz-danger/10 border border-laz-danger/25 text-laz-danger flex items-center justify-center shrink-0">
+                                    <Trash2 className="w-5 h-5" aria-hidden="true" />
+                                </div>
+                                <div className="min-w-0 flex-1">
+                                    <h3
+                                        id="muzaki-delete-title"
+                                        className="text-base sm:text-lg font-bold text-laz-forest"
+                                    >
+                                        Hapus Data Muzaki?
+                                    </h3>
+                                    <p className="mt-1 text-xs sm:text-sm text-laz-muted leading-relaxed">
+                                        Anda akan menghapus data{' '}
+                                        <span className="font-semibold text-laz-forest">
+                                            {deletingItem.nama_muzaki}
+                                        </span>{' '}
+                                        (<span className="font-mono">{deletingItem.kode_muzaki}</span>).
+                                        Tindakan ini tidak dapat dibatalkan.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="pt-2 flex items-center justify-end gap-2.5">
+                                <button
+                                    type="button"
+                                    disabled={isDeleting}
+                                    onClick={() => setDeletingItem(null)}
+                                    className="min-h-10 sm:min-h-11 px-4 py-2 rounded-[var(--radius-button)] border border-laz-gold/50 bg-laz-cream text-xs sm:text-sm font-semibold text-laz-forest hover:bg-laz-gold/20 disabled:opacity-60 transition-colors"
+                                >
+                                    Batal
+                                </button>
+                                <button
+                                    type="button"
+                                    disabled={isDeleting}
+                                    onClick={confirmDelete}
+                                    className="min-h-10 sm:min-h-11 px-4 sm:px-5 py-2 rounded-[var(--radius-button)] bg-laz-danger hover:opacity-90 disabled:opacity-60 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-opacity"
+                                >
+                                    <Trash2 className="w-4 h-4" aria-hidden="true" />
+                                    <span>{isDeleting ? 'Menghapus...' : 'Ya, Hapus Data'}</span>
+                                </button>
+                            </div>
                         </motion.div>
                     </div>
                 )}
