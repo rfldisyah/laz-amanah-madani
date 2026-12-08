@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import type Lenis from 'lenis';
 import { ArrowUp, ChevronDown, ChevronRight, Clock, LayoutDashboard, LogIn, Mail, MapPin, MessageCircle, X } from 'lucide-react';
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react';
+import PwaInstallButton from '@/Components/ui/PwaInstallButton';
 import ThemeToggle from '@/Components/ui/ThemeToggle';
 import { LAZ_KONTAK } from '@/lib/kontak';
 import type { SharedPageProps } from '@/types/database';
@@ -448,6 +449,8 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
                     <div className="flex items-center gap-2 sm:gap-3">
                         <ThemeToggle />
 
+                        <PwaInstallButton variant="navbar" />
+
                         <Link
                             href={auth.user ? '/dashboard' : '/login'}
                             className="hidden sm:inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2 rounded-[var(--radius-button)] bg-laz-forest hover:bg-laz-forest-hover text-laz-surface text-sm font-semibold shadow-sm transition-colors"
@@ -587,6 +590,7 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
                             </nav>
 
                             <div className="mt-auto pt-5 border-t border-laz-gold/25 space-y-3">
+                                <PwaInstallButton variant="mobile" />
                                 <p className="text-[11px] text-laz-muted text-center">
                                     Akses khusus petugas &amp; pimpinan lembaga
                                 </p>
@@ -666,6 +670,9 @@ export default function PublicLayout({ title, children }: PublicLayoutProps) {
                                 <p className="mt-1.5 text-xs sm:text-sm text-laz-cream/80 max-w-md leading-relaxed">
                                     Pengelolaan dana Zakat, Infak, Sedekah, dan Wakaf dengan pemisahan rekening akad syariah serta pelaporan publik yang menjaga martabat mustahik.
                                 </p>
+                                <div className="mt-4">
+                                    <PwaInstallButton variant="footer" />
+                                </div>
                             </div>
                         </div>
 

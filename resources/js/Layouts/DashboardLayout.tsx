@@ -25,6 +25,7 @@ import {
     PrintReportHeader,
     type PrintReportMeta,
 } from '@/Components/ui/PrintReportChrome';
+import PwaInstallButton from '@/Components/ui/PwaInstallButton';
 import ThemeToggle from '@/Components/ui/ThemeToggle';
 import type { PeranPengguna, SharedPageProps } from '@/types/database';
 
@@ -408,6 +409,8 @@ export default function DashboardLayout({ title, printMeta, children }: Dashboar
                             </span>
 
                             <ThemeToggle />
+
+                            <PwaInstallButton variant="topbar" />
 
                             <Link
                                 href="/dashboard/panduan"
