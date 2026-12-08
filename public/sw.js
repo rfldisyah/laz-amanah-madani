@@ -1,4 +1,4 @@
-const CACHE_NAME = 'laz-amanah-static-v1';
+const CACHE_NAME = 'laz-amanah-static-v2';
 const STATIC_PREFIXES = ['/build/assets/', '/images/'];
 
 self.addEventListener('install', (event) => {
